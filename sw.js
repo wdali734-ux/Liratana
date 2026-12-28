@@ -1,5 +1,5 @@
-// v12
-const CACHE_NAME = 'liratna-shell-v12';
+// v13
+const CACHE_NAME = 'liratna-shell-v13';
 const APP_URL = new URL('./', self.location).href;
 const APP_SHELL = [
   './',
