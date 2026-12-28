@@ -86,8 +86,8 @@ python3 -m http.server 8080
 
 ## الأتمتة
 
-`.github/workflows/update-prices.yml` يعمل عبر cron `0 7,15 * * *` (07:00 و15:00 UTC =
-10:00 و18:00 بتوقيت دمشق UTC+3) + تشغيل يدوي `workflow_dispatch`، ثم يرفع تغييرات `data/`
+`.github/workflows/update-prices.yml` يعمل عبر cron `7 7 * * *` و`11 15 * * *` (07:07 و15:11 UTC =
+10:07 و18:11 بتوقيت دمشق UTC+3؛ دقائق غير مستديرة لتفادي تأخير الجدولة) + تشغيل يدوي `workflow_dispatch`، ثم يرفع تغييرات `data/`
 تلقائياً إلى المستودع ويُنشر الموقع على GitHub Pages.
 
 ## النشر على GitHub Pages (مجاني، بدون خادم)
