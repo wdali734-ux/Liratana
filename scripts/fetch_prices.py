@@ -1267,7 +1267,7 @@ def _ensure_gold_items(items: list[dict], gold: dict,
 
 def _sort_rates(rates: list[dict]) -> list[dict]:
     city_order = {city: idx for idx, city in enumerate(CITIES)}
-    indexed = list(enumerate(rates))
+    indexed = list(enumerate(rate for rate in rates if isinstance(rate, dict)))
     indexed.sort(key=lambda pair: (city_order.get(pair[1].get("city"), len(CITIES)), pair[0]))
     return [rate for _idx, rate in indexed]
 

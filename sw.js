@@ -1,5 +1,5 @@
-// v13
-const CACHE_NAME = 'liratna-shell-v13';
+// v14
+const CACHE_NAME = 'liratna-shell-v14';
 const APP_URL = new URL('./', self.location).href;
 const APP_SHELL = [
   './',
@@ -20,7 +20,7 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => Promise.all(APP_SHELL.map(url =>
-        // El archivo faltante no debe impedir la instalación del Service Worker
+        // عدم توفر ملف لا يجب أن يمنع تثبيت Service Worker
         cache.add(url).catch(() => null)
       )))
       .then(() => self.skipWaiting())
@@ -47,14 +47,16 @@ self.addEventListener('fetch', event => {
   const cacheKey = dataRequest ? new Request(url.origin + url.pathname) : request;
 
   let cacheUpdate = Promise.resolve();
-  const networkPromise = fetch(request, fetchOptions).then(response => {
+  const networkPromise = fetch(request, fetchOptions).then(async response => {
     if(response.ok) {
       const copy = response.clone();
       cacheUpdate = caches.open(CACHE_NAME)
         .then(cache => cache.put(cacheKey, copy))
         .catch(() => null);
+      return response;
     }
-    return response;
+    const cached = await caches.match(cacheKey, {ignoreSearch: true});
+    return cached || response;
   });
 
   // waitUntil يُستدعى متزامناً مع حدث fetch، ويشارك نفس وعد الشبكة مع respondWith

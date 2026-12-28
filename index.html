@@ -87,7 +87,7 @@ body.light-mode {
 body {
   min-height: 100dvh;
   margin: 0;
-  padding: 16px 12px 110px;
+  padding: 16px 12px calc(112px + env(safe-area-inset-bottom));
   background: var(--bg-mesh);
   background-color: #0A0A0A;
   background-attachment: fixed;
@@ -321,12 +321,6 @@ body.light-mode .update-line .status.is-error {
 
 .update-line .update-time {
   color: var(--muted);
-}
-
-.update-line .update-sources {
-  flex-basis: 100%;
-  overflow-wrap: anywhere;
-  font-size: 11px;
 }
 
 .update-line .status:not(:empty) + .update-time::before {
@@ -1954,7 +1948,7 @@ body.light-mode .bottom-nav .nav-tab.active .nav-indicator {
 /* ===== Responsive (Mobile First) ===== */
 @media (max-width: 440px) {
   body {
-    padding: 12px 8px 100px;
+    padding: 12px 8px calc(104px + env(safe-area-inset-bottom));
   }
   .container {
     padding: 16px 12px;
@@ -1982,6 +1976,9 @@ body.light-mode .bottom-nav .nav-tab.active .nav-indicator {
   }
   .conv-row {
     gap: 6px;
+  }
+  .conv-row .conv-field select {
+    padding: 10px 8px;
   }
   .conv-swap {
     flex-basis: 40px;
@@ -2164,7 +2161,6 @@ body.light-mode .bottom-nav .nav-tab.active .nav-indicator {
   <div class="update-line" aria-live="polite">
     <span class="status is-loading" id="syncStatus"><span class="pulse-dot"></span><span>جاري تحميل بيانات الأسعار...</span></span>
     <span class="update-time" id="dataUpdatedAt">آخر تحديث: —</span>
-    <span class="update-sources" id="dataSources" hidden></span>
   </div>
 
   <div class="app-actions">
@@ -2318,7 +2314,7 @@ body.light-mode .bottom-nav .nav-tab.active .nav-indicator {
         <span>حاسبة سريعة</span>
       </div>
       <div class="calc-in">
-        <input type="number" id="uIn" aria-label="المبلغ بالدولار الأمريكي" placeholder="المبلغ بالدولار $" inputmode="decimal" min="0" step="any">
+        <input type="number" id="uIn" aria-label="المبلغ بالدولار الأمريكي" placeholder="دولار $" inputmode="decimal" min="0" step="any">
         <span class="calc-swap-icon compact" aria-hidden="true">
           <svg class="ui-icon" viewBox="0 0 24 24"><path d="m7 16 4-4-4-4"/><path d="M3 12h8"/><path d="m17 8-4 4 4 4"/><path d="M21 12h-8"/></svg>
         </span>
@@ -2366,7 +2362,7 @@ const SYP_OLD_PER_SYP_NEW = 100;
 const GRAMS_PER_OUNCE = 31.1035;
 
 const CURRENCIES = {
-  USD: {label: 'دولار أمريكي', symbol: '$', optionLabel: 'دولار أمريكي $', decimals: 2},
+  USD: {label: 'دولار أمريكي', symbol: '$', optionLabel: 'دولار $', decimals: 2},
   SYP_NEW: {label: 'ليرة سورية جديدة', symbol: 'ل.س جديدة', optionLabel: 'ل.س جديدة', decimals: 0},
   SYP_OLD: {label: 'ليرة سورية قديمة', symbol: 'ل.س قديمة', optionLabel: 'ل.س قديمة', decimals: 0},
   EUR: {label: 'يورو', symbol: '€', optionLabel: 'يورو €', decimals: 2},
@@ -2405,7 +2401,7 @@ let historyMetric = 'rate';
 let historyRange = 7;
 let isRefreshing = false;
 let toastTimer = null;
-let lastTickerKey = '';
+let lastTickerKey = null;
 let chartResizeTimer = null;
 
 function loadFavorites() {
@@ -2469,7 +2465,7 @@ function formatNumber(value, decimals) {
   const digits = Number.isInteger(decimals) ? decimals : 0;
   const rounded = roundTo(value, digits);
   try {
-    return rounded.toLocaleString(undefined, {minimumFractionDigits: digits, maximumFractionDigits: digits});
+    return rounded.toLocaleString('ar-SY', {minimumFractionDigits: digits, maximumFractionDigits: digits});
   } catch (e) {
     return rounded.toFixed(digits);
   }
@@ -2921,11 +2917,6 @@ function updateDataTimestamp() {
   const el = document.getElementById('dataUpdatedAt');
   const lastUpdated = safeGetStorage('cache_updated_at', '') || state.updated_at;
   if (el) el.innerText = lastUpdated ? `آخر تحديث: ${formatDateTime(lastUpdated)}` : 'آخر تحديث: —';
-  const sources = document.getElementById('dataSources');
-  if (sources) {
-    sources.textContent = state.source ? `المصادر: ${state.source}` : '';
-    sources.hidden = !state.source;
-  }
 }
 
 /* ===== Cards & tickers ===== */
@@ -3016,7 +3007,7 @@ function renderDollarCard(selectedRate) {
   `;
 }
 
-function formatGoldChange(price, oldPrice) {
+function formatChangeIndicator(price, oldPrice) {
   if (!validPositive(price) || !validPositive(oldPrice)) return null;
   const diff = price - oldPrice;
   if (roundTo(Math.abs(diff), 2) <= 0) return null;
@@ -3046,7 +3037,7 @@ function renderGoldSection() {
   const ouncePrice = ounce ? toDisplayValid(ounce.p) : null;
   if (ouncePrice) {
     const ounceOld = ounce && validPositive(ounce.old) ? toDisplayAmount(ounce.old) : null;
-    const change = formatGoldChange(ouncePrice, ounceOld);
+    const change = formatChangeIndicator(ouncePrice, ounceOld);
     ounceValue.textContent = formatDisplayPrice(ouncePrice);
     ounceChange.innerText = change ? change.text : '';
     ounceChange.className = `price-change${change ? (change.up ? ' price-up' : ' price-down') : ''}`;
@@ -3072,7 +3063,7 @@ function renderGoldSection() {
     }
     const buy = validPositive(gold.buy) ? toDisplayAmount(gold.buy) : null;
     const oldPrice = validPositive(gold.old) ? toDisplayAmount(gold.old) : null;
-    const change = formatGoldChange(price, oldPrice);
+    const change = formatChangeIndicator(price, oldPrice);
     const changeHtml = change
       ? `<span class="karat-change ${change.up ? 'up' : 'down'}">${escapeHTML(change.text)}</span>`
       : '';
@@ -3168,7 +3159,7 @@ function updateNewsTicker(selectedRate, g21, g18, city) {
 /* ===== Fetching prices.json ===== */
 function applyNormalizedState(data, options) {
   state = data;
-  lastTickerKey = '';
+  lastTickerKey = null;
   if (options && options.persist) {
     safeSetStorage('cache_prices', JSON.stringify(data));
   }
@@ -3246,7 +3237,7 @@ function changeCity() {
   safeSetStorage('city', city);
   refreshDerivedRate();
   safeSetStorage('cache_rate', validPositive(usdRate) ? String(usdRate) : '');
-  lastTickerKey = '';
+  lastTickerKey = null;
   renderAll();
 }
 
@@ -3302,7 +3293,7 @@ function switchTab(tabId) {
 function toggleBaseCurrency() {
   displayBaseCurrency = getBaseCurrency() === 'SYP_NEW' ? 'SYP_OLD' : 'SYP_NEW';
   safeSetStorage('base_currency', displayBaseCurrency);
-  lastTickerKey = '';
+  lastTickerKey = null;
   renderAll();
   showToast(displayBaseCurrency === 'SYP_NEW' ? 'الوحدة: الليرة السورية الجديدة' : 'الوحدة: الليرة السورية القديمة');
 }
@@ -3507,7 +3498,7 @@ function renderCurrencyCards() {
     if (!sell) return '';
     const buy = validPositive(raw.buy) ? toDisplayValid(raw.buy) : null;
     const old = validPositive(raw.old) ? toDisplayValid(raw.old) : null;
-    const change = formatGoldChange(sell, old);
+    const change = formatChangeIndicator(sell, old);
     const changeHtml = change
       ? `<span class="fx-change ${change.up ? 'up' : 'down'}">${escapeHTML(change.text)}</span>`
       : '';
@@ -3651,13 +3642,14 @@ function readGoldInput() {
   const weight = weightRaw === '' ? NaN : Number(weightRaw);
   const fee = feeRaw === '' ? NaN : Number(feeRaw);
   const gold = getGoldPrice(karat);
-  const usdDisplay = getDisplayUsdRate();
-  if (!gold || !validPositive(gold.p) || !validPositive(usdDisplay)) return null;
+  if (!gold || !validPositive(gold.p)) return null;
   if (!Number.isFinite(weight) || weight <= 0 || !Number.isFinite(fee) || fee < 0) return null;
   const unitPrice = toDisplayValid(gold.p);
   if (!unitPrice) return null;
+  const usdDisplay = getDisplayUsdRate();
+  const hasUsdRate = validPositive(usdDisplay);
   const totalSyp = roundTo((unitPrice + fee) * weight, 0);
-  const totalUsd = roundTo(totalSyp / usdDisplay, 2);
+  const totalUsd = hasUsdRate ? roundTo(totalSyp / usdDisplay, 2) : null;
   return {
     karat,
     gold: {
@@ -3669,7 +3661,7 @@ function readGoldInput() {
     fee,
     totalSyp,
     totalUsd,
-    usdRate: usdDisplay
+    usdRate: hasUsdRate ? usdDisplay : null
   };
 }
 
@@ -3691,7 +3683,6 @@ function updateGoldCalculator() {
     craftEl.innerText = 'المصنعية للغرام: —';
     weightEl.innerText = 'الوزن: —';
     if (!displayGoldPrice) totalEl.innerText = 'سعر هذا العيار غير متوفر حالياً';
-    else if (!validPositive(getDisplayUsdRate())) totalEl.innerText = 'سعر صرف الدولار غير متوفر حالياً';
     else totalEl.innerText = 'أدخل الوزن والمصنعية لحساب السعر';
     return;
   }
@@ -3699,7 +3690,9 @@ function updateGoldCalculator() {
   unitEl.innerText = `سعر الغرام (${karat}): ${formatDisplayPrice(est.gold.p)} ${unit}`;
   craftEl.innerText = `المصنعية للغرام: ${formatNumber(est.fee)} ${unit}`;
   weightEl.innerText = `الوزن: ${formatNumber(est.weight, weightDigits)} غرام`;
-  totalEl.innerText = `الإجمالي: ${formatNumber(est.totalSyp)} ${unit} | $ ${formatNumber(est.totalUsd, 2)}`;
+  totalEl.innerText = est.totalUsd === null
+    ? `الإجمالي: ${formatNumber(est.totalSyp)} ${unit}`
+    : `الإجمالي: ${formatNumber(est.totalSyp)} ${unit} | $ ${formatNumber(est.totalUsd, 2)}`;
 }
 
 function buildGoldReport() {
@@ -3712,8 +3705,10 @@ function buildGoldReport() {
     `سعر الغرام: ${formatDisplayPrice(est.gold.p)} ${unit}`,
     `المصنعية للغرام: ${formatNumber(est.fee)} ${unit}`,
     `الوزن: ${formatNumber(est.weight, weightDigits)} غرام`,
-    `الإجمالي: ${formatNumber(est.totalSyp)} ${unit} | $ ${formatNumber(est.totalUsd, 2)}`,
-    `سعر صرف الدولار المعتمد: ${formatDisplayPrice(est.usdRate)} ${unit}`,
+    est.totalUsd === null
+      ? `الإجمالي: ${formatNumber(est.totalSyp)} ${unit}`
+      : `الإجمالي: ${formatNumber(est.totalSyp)} ${unit} | $ ${formatNumber(est.totalUsd, 2)}`,
+    ...(est.usdRate === null ? [] : [`سعر صرف الدولار المعتمد: ${formatDisplayPrice(est.usdRate)} ${unit}`]),
     '— ليرتنا'
   ].join('\n');
 }

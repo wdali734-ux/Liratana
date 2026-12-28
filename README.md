@@ -9,7 +9,7 @@
 | الملف | الوصف |
 | --- | --- |
 | `index.html` | التطبيق كاملاً (HTML + CSS + JS خام في صفحة واحدة) |
-| `sw.js` | Service Worker للعمل دون اتصال (`liratna-shell-v13`) |
+| `sw.js` | Service Worker للعمل دون اتصال (`liratna-shell-v14`) |
 | `manifest.json` | بيانات تثبيت التطبيق (PWA) |
 | `icon.svg` / `icon-192.png` / `icon-512.png` | أيقونات التطبيق (عملة ذهبية بشعار اللام) |
 | `data/prices.json` | أحدث الأسعار (السلع، الصرف، الذهب، العملات) |
