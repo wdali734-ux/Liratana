@@ -11,6 +11,8 @@ on:
     paths:
       - 'scripts/fetch_prices.py'
       - '.github/workflows/update-prices.yml'
+      - 'index.html'
+      - 'sw.js'
 
 permissions:
   contents: write
@@ -63,6 +65,8 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
