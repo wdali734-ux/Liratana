@@ -9,7 +9,7 @@
   والسلع الأساسية في المحافظات السورية.
 - **الملفات الحالية:**
   - `index.html` — التطبيق كاملاً (HTML + CSS + JavaScript في ملف واحد) ويقرأ الأسعار من `data/prices.json` و`data/price-history.json`.
-  - `sw.js` — Service Worker للعمل دون اتصال (`CACHE_NAME = 'liratna-shell-v14'`).
+  - `sw.js` — Service Worker للعمل دون اتصال (`CACHE_NAME = 'liratna-shell-v15'`).
   - `manifest.json`، `icon.svg`، `icon-192.png`، `icon-512.png` — أصول PWA.
   - `data/prices.json` — الأسعار الحالية (السلع، الصرف، الذهب، العملات).
   - `data/price-history.json` — أرشيف اللقطات اليومية للمخططات.
@@ -23,7 +23,7 @@
 - **لا يوجد إطار عمل (Framework) ولا خطوة بناء:** HTML5 + CSS3 + JavaScript خام
   (Vanilla JS) في صفحة واحدة، دون Node/Next/React أو bundler.
 - **PWA:** ملف `index.html` يسجّل `sw.js` (تحقق من الكود عند التعديل)، والتخزين المؤقت
-  يعتمد `liratna-shell-v14`. عند تغيير أي أصل مُخزَّن في الكاش يجب **رفع رقم النسخة**
+  يعتمد `liratna-shell-v15`. عند تغيير أي أصل مُخزَّن في الكاش يجب **رفع رقم النسخة**
   في `sw.js` (مثل `v15`) لتفادي بقاء نسخة قديمة لدى المستخدمين.
 - **اللغة والاتجاه:** عربي، `dir="rtl"`، خطوط محلية/نظامية، أرقام وتواريخ بتنسيق `ar-SY`.
 - **الوضعان:** داكن (افتراضي) وفاتح عبر `body.light-mode` ومتغيرات CSS (`:root`).

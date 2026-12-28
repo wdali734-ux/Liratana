@@ -12,6 +12,7 @@ on:
     # لا نشغّل على تغييرات data/ لتفادي حلقات commits متكررة
     paths:
       - 'scripts/fetch_prices.py'
+      - 'scripts/update_og.py'
       - '.github/workflows/update-prices.yml'
       - 'index.html'
       - 'sw.js'
@@ -64,6 +65,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # نأخذ أحدث commit على الفرع ليشمل تحديث data/ الذي رفعه job السابق
+          ref: ${{ github.ref_name }}
+
+      - name: تحديث وسوم المشاركة (Open Graph) من أحدث الأسعار
+        run: python3 scripts/update_og.py
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

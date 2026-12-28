@@ -290,6 +290,18 @@ def _plausible_change(new_value: int | float, old_value: object) -> bool:
     return abs(float(new_value) - float(old_value)) / float(old_value) <= MAX_CHANGE_RATIO
 
 
+def _validate_old_change(prefix: str, current: object, old_value: object,
+                         errors: list[str]) -> None:
+    """يتأكد من أن السعر الحالي لا يبتعد عن السابق بأكثر من الحد المسموح."""
+    if old_value is None or not _valid_price(current) or not _valid_price(old_value):
+        return
+    if not _plausible_change(current, old_value):
+        errors.append(
+            f"{prefix}: تغيّر شاذ عن السعر السابق "
+            f"({old_value} → {current}، يتجاوز {int(MAX_CHANGE_RATIO * 100)}%)"
+        )
+
+
 # ---------------------------------------------------------------------------
 # قراءة وكتابة JSON
 # ---------------------------------------------------------------------------
@@ -1636,6 +1648,7 @@ def validate_prices(data: dict) -> list[str]:
             value = item.get(optional)
             if value is not None and not _valid_price(value):
                 errors.append(f"{prefix}: الحقل {optional} غير صالح ({value!r})")
+        _validate_old_change(f"{prefix} ({item.get('n')})", item.get("p"), item.get("old"), errors)
         if not isinstance(item.get("unit"), str):
             errors.append(f"{prefix}: unit ليس نصاً")
         city = item.get("city")
@@ -1672,6 +1685,7 @@ def validate_prices(data: dict) -> list[str]:
             value = rate.get(optional)
             if value is not None and not _valid_price(value):
                 errors.append(f"{prefix}: الحقل {optional} غير صالح ({value!r})")
+        _validate_old_change(f"{prefix} ({rate.get('n')})", rate.get("p"), rate.get("old"), errors)
         city = rate.get("city")
         if city not in city_set:
             errors.append(f"{prefix}: city غير معروفة ({city!r})")
@@ -1699,6 +1713,8 @@ def validate_prices(data: dict) -> list[str]:
             old_value = entry.get("old")
             if old_value is not None and not _valid_price(old_value):
                 errors.append(f"gold[{code}].old غير صالح")
+            else:
+                _validate_old_change(f"gold[{code}]", entry.get("p"), old_value, errors)
 
     currencies = data.get("currencies")
     if not isinstance(currencies, dict):
@@ -1719,6 +1735,8 @@ def validate_prices(data: dict) -> list[str]:
                 errors.append(f"{prefix}: buy غير صالح")
             if entry.get("old") is not None and not _valid_price(entry.get("old")):
                 errors.append(f"{prefix}: old غير صالح")
+            else:
+                _validate_old_change(prefix, entry.get("sell"), entry.get("old"), errors)
             if not _is_syria_iso(entry.get("updated_at")):
                 errors.append(f"{prefix}: updated_at غير صالح")
 
