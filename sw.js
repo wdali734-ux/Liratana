@@ -20,7 +20,7 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => Promise.all(APP_SHELL.map(url =>
-        // عدم توفر ملف لا يجب أن يمنع تثبيت Service Worker
+        // عدم وجود الملف يجب ألا يمنع تثبيت عامل الخدمة
         cache.add(url).catch(() => null)
       )))
       .then(() => self.skipWaiting())
