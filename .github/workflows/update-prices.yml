@@ -1,0 +1,74 @@
+name: تحديث الأسعار ونشر الموقع
+
+on:
+  schedule:
+    # سوريا UTC+3 على مدار السنة (لا تطبّق توقيت صيفي) => 10:00 و18:00 بتوقيت دمشق
+    # 07:00 UTC = 10:00 دمشق، و15:00 UTC = 18:00 دمشق
+    - cron: '0 7,15 * * *'
+  workflow_dispatch:
+  push:
+    # لا نشغّل على تغييرات data/ لتفادي حلقات commits متكررة
+    paths:
+      - 'scripts/fetch_prices.py'
+      - '.github/workflows/update-prices.yml'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-prices
+  cancel-in-progress: false
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: جلب وتحديث الأسعار
+        run: python3 scripts/fetch_prices.py
+
+      - name: التحقق من صحة ملفات JSON والمخطط
+        run: python3 scripts/fetch_prices.py --check
+
+      - name: Commit and push changes in data/
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/prices.json data/price-history.json
+          if git diff --cached --quiet; then
+            echo "لا توجد تغييرات في data/"
+            exit 0
+          fi
+          git commit -m "chore(data): تحديث أسعار الصرف والذهب والسلع"
+          git push
+
+  deploy:
+    needs: update-prices
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

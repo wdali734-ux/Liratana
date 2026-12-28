@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ليرتنا">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c1a14"/>
+      <stop offset="0.55" stop-color="#0d0d0f"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#D4AF37" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#D4AF37" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBF0B8"/>
+      <stop offset="0.35" stop-color="#E5C158"/>
+      <stop offset="0.7" stop-color="#D4AF37"/>
+      <stop offset="1" stop-color="#8A6A12"/>
+    </linearGradient>
+    <linearGradient id="goldDeep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D4AF37"/>
+      <stop offset="1" stop-color="#7A5C10"/>
+    </linearGradient>
+    <linearGradient id="arrow" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#0A0A0A"/>
+      <stop offset="1" stop-color="#1f1a0c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="10" y="10" width="492" height="492" rx="104" fill="none" stroke="#D4AF37" stroke-opacity="0.38" stroke-width="4"/>
+  <circle cx="256" cy="256" r="230" fill="url(#glow)"/>
+
+  <!-- Golden Lira coin -->
+  <circle cx="256" cy="264" r="168" fill="#000000" fill-opacity="0.45"/>
+  <circle cx="256" cy="256" r="164" fill="url(#gold)"/>
+  <circle cx="256" cy="256" r="164" fill="none" stroke="#FFF6CF" stroke-opacity="0.55" stroke-width="3"/>
+  <circle cx="256" cy="256" r="140" fill="none" stroke="#7A5C10" stroke-opacity="0.55" stroke-width="5"/>
+  <circle cx="256" cy="256" r="131" fill="none" stroke="#FFF6CF" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="10 12"/>
+
+  <!-- Stylized Arabic lam (ل) representing the Syrian lira -->
+  <path d="M300 148 L300 268 C300 318 268 344 222 344 C192 344 170 328 164 302"
+        fill="none" stroke="#2a1f04" stroke-opacity="0.28" stroke-width="42" stroke-linecap="round" transform="translate(4 6)"/>
+  <path d="M300 148 L300 268 C300 318 268 344 222 344 C192 344 170 328 164 302"
+        fill="none" stroke="url(#goldDeep)" stroke-width="42" stroke-linecap="round"/>
+  <path d="M300 148 L300 268 C300 318 268 344 222 344 C192 344 170 328 164 302"
+        fill="none" stroke="#FFF3C4" stroke-opacity="0.42" stroke-width="10" stroke-linecap="round" transform="translate(-5 -4)"/>
+  <circle cx="316" cy="186" r="13" fill="#2a1f04" fill-opacity="0.75"/>
+
+  <!-- Rising trend line and arrowhead -->
+  <path d="M150 194 L206 246 L266 196 L350 132"
+        fill="none" stroke="#FFFBEB" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M150 194 L206 246 L266 196 L342 138"
+        fill="none" stroke="url(#goldDeep)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="356,116 382,132 354,156" fill="url(#goldDeep)"/>
+  <polygon points="356,116 382,132 354,156" fill="none" stroke="#FFFBEB" stroke-opacity="0.6" stroke-width="2"/>
+
+  <!-- Sparkles -->
+  <path d="M104 132 l7 18 18 7 -18 7 -7 18 -7 -18 -18 -7 18 -7z" fill="#FFFBEB" opacity="0.9"/>
+  <path d="M404 300 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5z" fill="#FFFBEB" opacity="0.7"/>
+  <circle cx="116" cy="356" r="7" fill="#D4AF37" opacity="0.8"/>
+</svg>

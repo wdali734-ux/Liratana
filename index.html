@@ -1,0 +1,4062 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="description" content="ليرتنا — المؤشر الفاخر للأسعار اللحظية في سوريا: متابعة فورية لأسعار صرف الدولار، غرام الذهب عيار 21 و18، والسلع الأساسية في دمشق والمحافظات السورية.">
+<meta name="keywords" content="ليرتنا, سعر الدولار في سوريا, سعر الذهب في سوريا, أسعار السلع, دمشق, الليرة السورية, حاسبة الذهب">
+<meta name="author" content="ليرتنا">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SY">
+<meta property="og:site_name" content="ليرتنا">
+<meta property="og:title" content="ليرتنا | المؤشر الفاخر للأسعار اللحظية والذهب في سوريا">
+<meta property="og:description" content="لوحة مالية داكنة فاخرة لمتابعة أسعار الصرف والذهب عيار 21 و18 والسلع الأساسية في سوريا لحظياً مع حاسبات دقيقة.">
+<meta property="og:image" content="icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ليرتنا | المؤشر الفاخر للأسعار اللحظية والذهب في سوريا">
+<meta name="twitter:description" content="متابعة لحظية لأسعار الدولار والذهب والسلع الأساسية في سوريا بتصميم داكن فاخر وحاسبات دقيقة.">
+<meta name="twitter:image" content="icon-512.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<title>ليرتنا | أسعار السلع والذهب اليومية في سوريا</title>
+<style>
+:root {
+  /* Ultra-Luxury Obsidian Dark Palette (Default) */
+  --bg-mesh: radial-gradient(at 85% 0%, rgba(212, 175, 55, 0.08) 0%, #121212 45%, #0A0A0A 100%);
+  --surface: rgba(18, 18, 18, 0.88);
+  --surface-elevated: rgba(24, 24, 27, 0.92);
+  --surface-subtle: rgba(10, 10, 10, 0.72);
+  --text: #F5F5F7;
+  --muted: #A1A1AA;
+  --primary: #D4AF37;
+  --primary-accent: #E5C158;
+  --border-glass: rgba(212, 175, 55, 0.16);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --shadow-ambient: 0 24px 60px -12px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(212, 175, 55, 0.08);
+  --shadow-card: 0 14px 34px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --hover-row: rgba(39, 39, 42, 0.9);
+  --green: #4ADE80;
+  --green-soft: rgba(74, 222, 128, 0.12);
+  --red: #F87171;
+  --red-soft: rgba(248, 113, 113, 0.12);
+  --gold-accent: #D4AF37;
+  --gold-soft: rgba(212, 175, 55, 0.14);
+  --emoji-bg: rgba(212, 175, 55, 0.1);
+  --unit-bg: rgba(161, 161, 170, 0.14);
+  --usd-pill-bg: rgba(255, 255, 255, 0.06);
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.light-mode {
+  --bg-mesh: radial-gradient(at 0% 0%, #eef2ff 0%, #f8fafc 50%, #f1f5f9 100%);
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-elevated: rgba(255, 255, 255, 0.95);
+  --surface-subtle: rgba(241, 245, 249, 0.82);
+  --text: #0f172a;
+  --muted: #64748b;
+  --primary: #1e3a8a;
+  --primary-accent: #1d4ed8;
+  --border-glass: rgba(255, 255, 255, 0.95);
+  --border-subtle: rgba(148, 163, 184, 0.24);
+  --shadow-ambient: 0 12px 32px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 10px 28px -8px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.03);
+  --hover-row: rgba(238, 242, 255, 0.78);
+  --green: #15803d;
+  --green-soft: rgba(22, 163, 74, 0.12);
+  --red: #dc2626;
+  --red-soft: rgba(220, 38, 38, 0.1);
+  --gold-accent: #b45309;
+  --gold-soft: rgba(234, 179, 8, 0.14);
+  --emoji-bg: rgba(30, 58, 138, 0.07);
+  --unit-bg: rgba(100, 116, 139, 0.1);
+  --usd-pill-bg: rgba(15, 23, 42, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Cairo', 'Plus Jakarta Sans', Tahoma, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+  padding: 16px 12px 110px;
+  background: var(--bg-mesh);
+  background-color: #0A0A0A;
+  background-attachment: fixed;
+  color: var(--text);
+  transition: background 0.35s var(--spring), color 0.3s ease;
+}
+
+body.light-mode {
+  background-color: #f8fafc;
+}
+
+h1,
+.history-head h2,
+.calc-t {
+  font-family: 'Readex Pro', 'Cairo', sans-serif;
+}
+
+.tabular,
+.p-syp,
+.p-usd,
+.calc-in input,
+.gold-inputs input,
+.gold-total,
+.gold-breakdown,
+.price-change,
+.history-latest,
+.chart-axis-label,
+.update-line {
+  font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 22px;
+  border-radius: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-ambient);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  transition: all 0.28s var(--spring);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ===== Tab Panels (Native App Views) ===== */
+.tab-panel {
+  display: none;
+  animation: tabFade 0.28s var(--spring);
+}
+.tab-panel.active {
+  display: block;
+}
+@keyframes tabFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Top Bar */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.city-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.city-pin-icon {
+  position: absolute;
+  right: 11px;
+  pointer-events: none;
+  color: var(--primary);
+  width: 15px;
+  height: 15px;
+}
+
+select#city {
+  padding: 9px 32px 9px 14px;
+}
+
+select,
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 9px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-elevated);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.28s var(--spring);
+}
+
+.city-select-wrap {
+  min-width: 0;
+  max-width: 100%;
+}
+
+select#city {
+  max-width: 100%;
+}
+
+body.light-mode select,
+body.light-mode .theme-btn {
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+select:hover,
+.theme-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212, 175, 55, 0.35);
+}
+
+select:active,
+.theme-btn:active {
+  transform: scale(0.98);
+}
+
+select:focus-visible,
+.theme-btn:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.28);
+}
+
+/* Header & Live Status */
+.brand-header {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+h1 {
+  margin: 0 0 2px;
+  font-size: clamp(22px, 5vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: linear-gradient(135deg, #F5F5F7 0%, #D4AF37 55%, #F3E5AB 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+body.light-mode h1 {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.date {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.update-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 8px;
+  margin: 0 0 8px;
+  min-height: 20px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.update-line .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.update-line .status.is-live {
+  gap: 0;
+}
+
+.update-line .status.is-loading {
+  color: var(--primary);
+}
+
+.update-line .status.is-error {
+  color: #f59e0b;
+}
+
+body.light-mode .update-line .status.is-error {
+  color: #b45309;
+}
+
+.update-line .update-time {
+  color: var(--muted);
+}
+
+.update-line .status:not(:empty) + .update-time::before {
+  content: '·';
+  margin-left: 8px;
+  color: var(--primary);
+  opacity: 0.7;
+}
+
+.update-line .status.is-live + .update-time::before {
+  content: '';
+  margin-left: 0;
+}
+
+.pulse-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.pulse-dot.is-live::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  animation: pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* App quick actions */
+.app-actions {
+  display: flex;
+  gap: 10px;
+  margin: 6px 0 10px;
+}
+
+.icon-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--surface-elevated);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.28s var(--spring);
+}
+
+.icon-btn .ui-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.icon-btn:hover {
+  border-color: rgba(212, 175, 55, 0.35);
+  transform: translateY(-2px);
+}
+
+.icon-btn:active {
+  transform: scale(0.98);
+}
+
+/* ===== Hero Dollar Card ===== */
+.hero-card {
+  position: relative;
+  border-radius: 26px;
+  padding: 20px 16px 18px;
+  overflow: hidden;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+}
+
+.hero-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  gap: 10px;
+}
+
+.hero-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.base-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.28s var(--spring);
+}
+
+.base-toggle:hover {
+  border-color: var(--primary);
+  background: var(--surface-elevated);
+}
+
+.base-toggle:active {
+  transform: scale(0.96);
+}
+
+.base-toggle .ui-icon {
+  width: 15px;
+  height: 15px;
+}
+
+.hero-rates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.rate-side {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 12px;
+  border-radius: 20px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.rate-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.rate-value {
+  font-size: clamp(26px, 8vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.08;
+}
+
+.rate-unit {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.rate-converted {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  opacity: 0.85;
+  overflow-wrap: anywhere;
+}
+
+.hero-change-row {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.rate-side {
+  min-width: 0;
+}
+
+/* ===== Gold Section ===== */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+  margin: 24px 0 14px;
+}
+
+.gold-ounce-card {
+  border-radius: 22px;
+  padding: 18px 16px;
+  background: linear-gradient(135deg, #b8860b 0%, #D4AF37 45%, #78550a 100%);
+  color: #FFFBEB;
+  border: 1px solid rgba(243, 229, 171, 0.38);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 14px;
+  overflow: hidden;
+  position: relative;
+}
+
+.gold-ounce-card.is-unavailable {
+  filter: grayscale(0.35);
+  opacity: 0.78;
+}
+
+#tab-gold .section-title {
+  margin-top: 2px;
+}
+
+.gold-ounce-card::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: -50%;
+  width: 40%;
+  height: 180%;
+  background: linear-gradient(90deg, transparent, rgba(255, 251, 235, 0.22), transparent);
+  transform: rotate(22deg);
+  animation: bullion-shimmer 7s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ounce-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ounce-title {
+  font-size: 14px;
+  font-weight: 800;
+  opacity: 0.95;
+}
+
+.ounce-value {
+  font-size: clamp(24px, 7vw, 34px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.ounce-unit {
+  font-size: 12px;
+  font-weight: 800;
+  color: #f3e5ab;
+}
+
+.gold-karat-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(148px, 1fr);
+  gap: 10px;
+  margin: 0 -2px 16px;
+  padding: 2px 2px 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.gold-karat-card {
+  scroll-snap-align: start;
+  min-width: 0;
+  min-height: 48px;
+  border-radius: 18px;
+  padding: 12px 10px 11px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text);
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.28s var(--spring);
+}
+
+.gold-karat-card:hover {
+  border-color: var(--primary);
+  background: var(--surface-subtle);
+  transform: translateY(-2px);
+}
+
+.gold-karat-card:active {
+  transform: scale(0.97);
+}
+
+.gold-karat-card.is-unavailable {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.karat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.karat-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.karat-change {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.karat-change.up {
+  color: var(--red);
+  background: var(--red-soft);
+}
+
+.karat-change.down {
+  color: var(--green);
+  background: var(--green-soft);
+}
+
+.karat-value {
+  font-size: clamp(17px, 5.2vw, 21px);
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.karat-unit {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.karat-buy {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.karat-buy.is-empty {
+  opacity: 0.7;
+}
+
+/* Cards used by converter & gold calculator tabs */
+.conv-card,
+.calc-card {
+  border-radius: 22px;
+  padding: 16px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+}
+
+/* Quick calculator card */
+.quick-calc-card {
+  border-radius: 22px;
+  padding: 18px 16px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+}
+
+.calc-swap-icon.compact {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--primary);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Price Change Badges */
+.price-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.price-change:empty {
+  display: none;
+}
+
+.price-up {
+  color: var(--red);
+  background: var(--red-soft);
+}
+
+.price-down {
+  color: var(--green);
+  background: var(--green-soft);
+}
+
+.d-box .price-change,
+.hero-card .price-change {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.hero-card .price-up {
+  background: rgba(239, 68, 68, 0.28);
+  border-color: rgba(252, 165, 165, 0.45);
+  color: #fee2e2;
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
+}
+
+.hero-card .price-down {
+  background: rgba(34, 197, 94, 0.28);
+  border-color: rgba(134, 239, 172, 0.45);
+  color: #dcfce7;
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.35);
+}
+
+.gold-ounce-card .price-change {
+  background: rgba(127, 29, 29, 0.72);
+  color: #fecaca;
+}
+
+.gold-ounce-card .price-down {
+  background: rgba(20, 83, 45, 0.72);
+  color: #bbf7d0;
+}
+
+/* History chart card */
+.history-card {
+  margin-bottom: 0;
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 22px;
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  transition: all 0.28s var(--spring);
+}
+
+.history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.history-head h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.history-head p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.history-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.history-control-group {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--surface-subtle);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.history-choice {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  white-space: nowrap;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.28s var(--spring);
+}
+
+.history-choice:hover {
+  color: var(--text);
+}
+
+.history-choice:active {
+  transform: scale(0.98);
+}
+
+.history-choice.active {
+  background: linear-gradient(135deg, #D4AF37 0%, #b8860b 100%);
+  color: #0A0A0A;
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.28);
+}
+
+body.light-mode .history-choice.active {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+}
+
+.history-chart {
+  min-height: 220px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.05), transparent);
+  transition: all 0.28s var(--spring);
+}
+
+.history-card.is-compact .history-chart {
+  min-height: 0;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.chart-empty-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-glass);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.history-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.history-chart .chart-grid {
+  stroke: var(--border-subtle);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.history-chart .chart-axis-label {
+  fill: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.history-chart .chart-line {
+  fill: none;
+  stroke: var(--primary);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.history-chart .chart-area {
+  fill: url(#chartFill);
+}
+
+.history-chart .chart-point {
+  fill: var(--surface-elevated);
+  stroke: var(--primary);
+  stroke-width: 2.5;
+}
+
+.history-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 8px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.history-latest {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.history-status {
+  min-height: 16px;
+  margin: 8px 0 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.history-delta {
+  margin: 0 0 4px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.history-delta .up {
+  color: var(--red);
+}
+
+.history-delta .down {
+  color: var(--green);
+}
+
+/* Currency converter */
+.calc-t {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.calc-t .ui-icon {
+  color: var(--primary);
+}
+
+.calc-panel[hidden] {
+  display: none;
+}
+
+.calc-in {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.calc-swap-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--primary);
+}
+
+.calc-in input,
+.gold-inputs input,
+.gold-inputs select,
+.conv-field input,
+.conv-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 11px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  transition: all 0.25s var(--spring);
+}
+
+.calc-in input {
+  text-align: center;
+}
+
+.calc-in input:focus,
+.gold-inputs input:focus,
+.gold-inputs select:focus,
+.conv-field input:focus,
+.conv-field select:focus,
+.search:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--surface-elevated);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+.gold-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.gold-inputs label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.gold-inputs input,
+.gold-inputs select {
+  text-align: right;
+}
+
+.gold-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  margin-top: 12px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.gold-total {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--primary);
+  line-height: 1.7;
+}
+
+.fx-list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.fx-list[hidden] {
+  display: none;
+}
+
+.fx-card {
+  padding: 13px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-card);
+}
+
+.fx-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fx-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.fx-change {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.fx-change.up {
+  color: var(--red);
+  background: var(--red-soft);
+}
+
+.fx-change.down {
+  color: var(--green);
+  background: var(--green-soft);
+}
+
+.fx-prices {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.fx-sell {
+  font-size: clamp(21px, 6.2vw, 26px);
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.fx-unit {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.fx-buy,
+.fx-updated {
+  display: block;
+  margin-top: 3px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.fx-updated {
+  font-size: 10.5px;
+  opacity: 0.82;
+}
+
+.conv-fields {
+  display: grid;
+  gap: 10px;
+}
+
+.conv-field {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.conv-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.conv-row .conv-field {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.conv-swap {
+  flex: 0 0 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background: var(--surface-subtle);
+  color: var(--primary);
+  cursor: pointer;
+  transition: all 0.25s var(--spring);
+}
+
+.conv-swap:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.conv-swap:active {
+  transform: scale(0.96);
+}
+
+.conv-result {
+  margin-top: 12px;
+  padding: 14px 12px;
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), var(--surface-subtle));
+  color: var(--primary);
+  text-align: center;
+  font-size: clamp(18px, 5vw, 23px);
+  font-weight: 800;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  min-height: 58px;
+}
+
+.conv-note {
+  margin-top: 8px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.7;
+  min-height: 18px;
+}
+
+.quick-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 10px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.quick-divider::before,
+.quick-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.gold-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.gold-share {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  margin: 0;
+  padding: 9px 18px;
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.28s var(--spring);
+}
+
+.gold-share-wrap {
+  text-align: center;
+}
+
+.gold-share:hover {
+  transform: translateY(-2px);
+  background: var(--surface-elevated);
+  border-color: var(--primary);
+}
+
+.gold-share:active {
+  transform: scale(0.98);
+}
+
+/* Primary Actions */
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.share-btn,
+.refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.28s var(--spring);
+}
+
+.share-btn {
+  flex: 1;
+  padding: 11px 16px;
+  font-size: 14px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #059669 0%, #10b981 55%, #047857 100%);
+  box-shadow: 0 10px 22px -6px rgba(16, 185, 129, 0.35);
+}
+
+.refresh-btn {
+  padding: 11px 16px;
+  color: #0A0A0A;
+  background: linear-gradient(135deg, #D4AF37 0%, #E5C158 100%);
+  box-shadow: 0 10px 22px -6px rgba(212, 175, 55, 0.35);
+}
+
+body.light-mode .refresh-btn {
+  color: #ffffff;
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+  box-shadow: 0 10px 22px -6px rgba(29, 78, 216, 0.38);
+}
+
+.refresh-btn .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.refresh-btn.is-spinning .ui-icon {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.share-btn:hover,
+.refresh-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.share-btn:active,
+.refresh-btn:active {
+  transform: scale(0.98);
+}
+
+.refresh-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+}
+
+/* Category Segmented Pills */
+.cats {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.cat-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 8px 15px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  transition: all 0.28s var(--spring);
+}
+
+body.light-mode .cat-btn {
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.cat-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212, 175, 55, 0.35);
+}
+
+.cat-btn:active {
+  transform: scale(0.98);
+}
+
+.cat-btn.active {
+  border-color: transparent;
+  background: linear-gradient(135deg, #D4AF37 0%, #b8860b 100%);
+  color: #0A0A0A;
+  box-shadow: 0 8px 18px -4px rgba(212, 175, 55, 0.35);
+}
+
+body.light-mode .cat-btn.active {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 18px -4px rgba(29, 78, 216, 0.4);
+}
+
+.favorite-filter {
+  border-color: rgba(212, 175, 55, 0.38);
+  color: var(--gold-accent);
+  background: var(--gold-soft);
+}
+
+.favorite-filter .ui-icon {
+  fill: currentColor;
+  width: 14px;
+  height: 14px;
+}
+
+.favorite-filter.active {
+  color: #0A0A0A;
+  background: linear-gradient(135deg, #D4AF37 0%, #E5C158 100%);
+  box-shadow: 0 8px 18px -4px rgba(212, 175, 55, 0.4);
+}
+
+/* Search Input */
+.search-wrap {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.search-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+  width: 17px;
+  height: 17px;
+}
+
+.search {
+  width: 100%;
+  min-height: 48px;
+  padding: 13px 42px 13px 16px;
+  margin-bottom: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 15px;
+  font-size: 16px;
+  font-weight: 600;
+  background: var(--surface-elevated);
+  color: var(--text);
+  transition: all 0.28s var(--spring);
+}
+
+/* Elevated Floating Row Table */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+
+th,
+td {
+  padding: 12px 11px;
+  text-align: right;
+  font-size: 13.5px;
+}
+
+th {
+  background: linear-gradient(135deg, #18181B 0%, #27272A 100%);
+  color: #D4AF37;
+  border-top: 1px solid rgba(212, 175, 55, 0.25);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+body.light-mode th {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+th:first-child {
+  border-radius: 0 14px 14px 0;
+}
+
+th:last-child {
+  border-radius: 14px 0 0 14px;
+  text-align: left;
+}
+
+tbody tr {
+  transition: all 0.28s var(--spring);
+}
+
+tbody tr:hover {
+  transform: translateY(-2px);
+}
+
+tbody tr:active {
+  transform: scale(0.99);
+}
+
+td {
+  background: var(--surface-elevated);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.25);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+body.light-mode td {
+  box-shadow: 0 3px 10px -2px rgba(15, 23, 42, 0.04);
+}
+
+td:first-child {
+  border-right: 1px solid var(--border-subtle);
+  border-radius: 0 15px 15px 0;
+}
+
+td:last-child {
+  border-left: 1px solid var(--border-subtle);
+  border-radius: 15px 0 0 15px;
+  text-align: left;
+}
+
+tbody tr:hover td {
+  background: var(--hover-row);
+}
+
+.item-cell {
+  min-width: 135px;
+}
+
+.item-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+}
+
+.item-title-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.item-title-wrap > span:first-child {
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.item-emoji {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--emoji-bg);
+  color: var(--primary);
+}
+
+.item-emoji.is-gold {
+  background: var(--gold-soft);
+  color: var(--gold-accent);
+}
+
+.item-emoji.is-fx {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.item-emoji .ui-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.item-unit {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--unit-bg);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.favorite-toggle {
+  margin-right: auto;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.22s var(--spring);
+}
+
+.favorite-toggle.is-active {
+  color: var(--gold-accent);
+}
+
+.favorite-toggle .ui-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.favorite-toggle.is-active .ui-icon {
+  fill: currentColor;
+}
+
+.favorite-toggle:hover,
+.favorite-toggle:focus-visible {
+  transform: scale(1.16);
+}
+
+.favorite-toggle:active {
+  transform: scale(0.92);
+}
+
+.cat-cell {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.p-syp {
+  font-weight: 800;
+  color: var(--green);
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.price-unit {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.p-usd {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--usd-pill-bg);
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Luxury Footer */
+.luxury-footer {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* In-Page Toast Notification */
+.toast {
+  position: fixed;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  max-width: calc(100vw - 32px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  text-align: center;
+  background: rgba(24, 24, 27, 0.95);
+  color: #F5F5F7;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 999;
+  transition: all 0.28s var(--spring);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+/* ===== News Ticker (Marquee) ===== */
+.news-ticker {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 10px;
+  border: 1px solid var(--border-glass);
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.1), var(--surface-subtle) 22%, var(--surface-subtle) 78%, rgba(212, 175, 55, 0.1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  outline: none;
+}
+
+.news-ticker:focus-visible {
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.28);
+}
+
+.news-ticker-track {
+  display: flex;
+  width: max-content;
+  direction: ltr;
+  animation: ticker-scroll 46s linear infinite;
+  will-change: transform;
+}
+
+.news-ticker:hover .news-ticker-track,
+.news-ticker:focus-within .news-ticker-track,
+.news-ticker:focus .news-ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 9px 10px;
+  direction: rtl;
+  white-space: nowrap;
+}
+
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.ticker-item .ticker-tag {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.ticker-item .up {
+  color: var(--red);
+}
+
+.ticker-item .down {
+  color: var(--green);
+}
+
+.ticker-sep {
+  color: var(--primary);
+  font-size: 10px;
+  opacity: 0.75;
+}
+
+.news-ticker.is-empty .news-ticker-track {
+  animation: none;
+  width: 100%;
+}
+
+.news-ticker.is-empty .ticker-group {
+  width: 100%;
+  justify-content: center;
+  white-space: normal;
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ===== Bottom Tab Bar (Native App Navigation) ===== */
+.bottom-nav {
+  position: fixed;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  bottom: 0;
+  display: flex;
+  gap: 2px;
+  background: var(--surface);
+  border-top: 1px solid var(--border-glass);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  padding: 6px 6px max(10px, env(safe-area-inset-bottom));
+  z-index: 100;
+  box-shadow: 0 -12px 28px -8px rgba(0, 0, 0, 0.55);
+}
+
+.bottom-nav .nav-tab {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 58px;
+  padding: 6px 2px 5px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: all 0.28s var(--spring);
+  text-decoration: none;
+}
+
+.bottom-nav .nav-icon {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.7;
+}
+
+.bottom-nav .nav-label {
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bottom-nav .nav-tab:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.bottom-nav .nav-tab.active {
+  color: var(--primary);
+  background: rgba(212, 175, 55, 0.12);
+  border-color: rgba(212, 175, 55, 0.2);
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.18);
+}
+
+.nav-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0;
+  transform: translateY(2px);
+  transition: all 0.28s var(--spring);
+}
+
+.bottom-nav .nav-tab.active .nav-indicator {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.light-mode .bottom-nav .nav-tab.active {
+  background: rgba(29, 78, 216, 0.12);
+  border-color: rgba(29, 78, 216, 0.2);
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.18);
+}
+
+body.light-mode .bottom-nav .nav-tab.active .nav-indicator {
+  background: var(--primary);
+}
+
+/* ===== Responsive (Mobile First) ===== */
+@media (max-width: 440px) {
+  body {
+    padding: 12px 8px 100px;
+  }
+  .container {
+    padding: 16px 12px;
+    border-radius: 22px;
+  }
+  .gold-inputs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gold-inputs label:last-child {
+    grid-column: 1 / -1;
+  }
+  .history-controls {
+    justify-content: center;
+  }
+  .history-control-group {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+  .history-choice {
+    padding: 8px 8px;
+    font-size: 12px;
+  }
+  .conv-card {
+    padding: 14px 12px;
+  }
+  .conv-row {
+    gap: 6px;
+  }
+  .conv-swap {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+  }
+  table {
+    table-layout: fixed;
+  }
+  th,
+  td {
+    padding: 10px 6px;
+    font-size: 13px;
+  }
+  th:first-child {
+    width: 48%;
+  }
+  th:nth-child(2) {
+    width: 22%;
+  }
+  th:last-child {
+    width: 30%;
+  }
+  .item-cell {
+    min-width: 0;
+  }
+  .item-name {
+    gap: 6px;
+  }
+  .item-emoji {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+  .item-emoji .ui-icon {
+    width: 15px;
+    height: 15px;
+  }
+  .favorite-toggle {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+  }
+  .cat-cell {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+  .p-syp {
+    font-size: 12.5px;
+    white-space: normal;
+  }
+  .p-syp > div:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 3px;
+  }
+  .p-usd {
+    font-size: 10.5px;
+    padding: 2px 6px;
+  }
+  .price-change {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+  .ticker-item {
+    font-size: 12px;
+  }
+  .hero-card {
+    padding: 16px 12px 14px;
+    border-radius: 20px;
+  }
+  .rate-value {
+    font-size: clamp(22px, 9vw, 28px);
+  }
+  .gold-karat-row {
+    gap: 8px;
+    grid-auto-columns: minmax(140px, 1fr);
+  }
+  .gold-karat-card {
+    padding: 11px 9px 10px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  th:nth-child(2),
+  td.cat-cell {
+    display: none;
+  }
+  th:first-child {
+    width: 66%;
+  }
+  th:last-child {
+    width: 34%;
+  }
+  .item-emoji {
+    width: 26px;
+    height: 26px;
+  }
+  .item-emoji .ui-icon {
+    width: 14px;
+    height: 14px;
+  }
+  .item-name {
+    gap: 5px;
+  }
+  .item-title-wrap > span:first-child {
+    font-size: 12.5px;
+  }
+  .item-unit {
+    font-size: 9.5px;
+    padding: 1px 6px;
+  }
+  .d-rate-value {
+    padding: 2px 2px;
+  }
+  .gold-karat-row {
+    grid-auto-columns: minmax(132px, 1fr);
+  }
+  .karat-label {
+    font-size: 12.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .news-ticker-track {
+    animation: none !important;
+    width: 100%;
+    transform: none;
+  }
+  .news-ticker .ticker-group[aria-hidden="true"] {
+    display: none;
+  }
+  .news-ticker .ticker-group {
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow: hidden;
+    white-space: nowrap;
+    gap: 14px;
+  }
+  .news-ticker .ticker-item {
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+  .gold-ounce-card::after {
+    animation: none !important;
+  }
+  .pulse-dot.is-live::after {
+    animation: none !important;
+    display: none;
+  }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- شريط الأعلى: المحافظة + السمة -->
+  <div class="top-bar">
+    <div class="city-select-wrap">
+      <svg class="ui-icon city-pin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>
+      <select id="city" aria-label="اختر المدينة" onchange="changeCity()">
+        <option value="دمشق">دمشق</option><option value="حلب">حلب</option><option value="حمص">حمص</option>
+        <option value="اللاذقية">اللاذقية</option><option value="طرطوس">طرطوس</option><option value="حماة">حماة</option>
+      </select>
+    </div>
+    <button class="theme-btn" type="button" onclick="toggleDark()" id="tBtn"></button>
+  </div>
+
+  <header class="brand-header">
+    <h1>ليرتنا</h1>
+    <div class="date" id="today"></div>
+  </header>
+
+  <div class="update-line" aria-live="polite">
+    <span class="status is-loading" id="syncStatus"><span class="pulse-dot"></span><span>جاري جلب أحدث الأسعار...</span></span>
+    <span class="update-time" id="dataUpdatedAt">آخر تحديث: —</span>
+  </div>
+
+  <div class="app-actions">
+    <button class="icon-btn" id="refreshBtn" type="button" aria-label="تحديث الأسعار الآن" onclick="fetchPrices()" title="تحديث الأسعار">
+      <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+      <span>تحديث</span>
+    </button>
+    <button class="icon-btn" type="button" onclick="copyReport()">
+      <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
+      <span>نسخ النشرة</span>
+    </button>
+  </div>
+
+  <!-- ==================== الرئيسية ==================== -->
+  <section class="tab-panel active" id="tab-home" aria-label="الرئيسية">
+    <div class="hero-card" id="heroCard">
+      <div class="hero-header">
+        <span class="hero-title">صرف الدولار اليوم</span>
+        <button class="base-toggle" id="baseToggle" type="button" aria-label="تبديل وحدة الليرة" aria-pressed="true" title="التبديل بين الليرة الجديدة والقديمة">
+          <span id="baseToggleText">ل.س جديدة</span>
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 16 4-4-4-4"/><path d="M3 12h8"/><path d="m17 8-4 4 4 4"/><path d="M21 12h-8"/></svg>
+        </button>
+      </div>
+      <div class="hero-rates" id="heroRates"></div>
+    </div>
+
+    <div class="news-ticker" id="newsTicker" tabindex="0" role="region" aria-label="شريط الأسعار المتحرك">
+      <div class="news-ticker-track" id="newsTickerTrack"></div>
+    </div>
+
+    <section class="history-card" id="historyCard" aria-labelledby="historyHeading">
+      <div class="history-head">
+        <div><h2 id="historyHeading">اتجاه الأسعار</h2><p>سجل مركزي للأسعار اليومية</p></div>
+      </div>
+      <div class="history-controls">
+        <div class="history-control-group" role="group" aria-label="اختر السعر">
+          <button class="history-choice active" id="rateHistoryTab" type="button" aria-pressed="true" onclick="setHistoryMetric('rate')">الدولار</button>
+          <button class="history-choice" id="gold21HistoryTab" type="button" aria-pressed="false" onclick="setHistoryMetric('gold21')">ذهب 21</button>
+          <button class="history-choice" id="gold18HistoryTab" type="button" aria-pressed="false" onclick="setHistoryMetric('gold18')">ذهب 18</button>
+        </div>
+        <div class="history-control-group" role="group" aria-label="الفترة الزمنية">
+          <button class="history-choice active" id="history7Tab" type="button" aria-pressed="true" onclick="setHistoryRange(7)">7 أيام</button>
+          <button class="history-choice" id="history30Tab" type="button" aria-pressed="false" onclick="setHistoryRange(30)">30 يومًا</button>
+        </div>
+      </div>
+      <div class="history-chart" id="historyChart" role="img" aria-label="مخطط تاريخي لأسعار الدولار"></div>
+      <p class="history-status" id="historyStatus" aria-live="polite">يتم تحميل سجل الأسعار...</p>
+      <p class="sr-only" id="historySummary" aria-live="polite"></p>
+    </section>
+  </section>
+
+  <!-- ==================== العملات ==================== -->
+  <section class="tab-panel" id="tab-currencies" aria-label="العملات" aria-hidden="true">
+    <div class="fx-list" id="fxCards" role="group" aria-label="أسعار العملات الرئيسية" hidden></div>
+    <div class="conv-card">
+      <div class="calc-t">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M18 6l6 6-6 6"/></svg>
+        <span>محول العملات</span>
+      </div>
+      <div class="conv-fields">
+        <label class="conv-field" for="convAmount">المبلغ
+          <input type="number" id="convAmount" min="0" step="any" inputmode="decimal" placeholder="أدخل المبلغ" value="100" autocomplete="off">
+        </label>
+        <div class="conv-row">
+          <label class="conv-field" for="convFrom">من عملة
+            <select id="convFrom" aria-label="العملة المصدر"></select>
+          </label>
+          <button class="conv-swap" id="convSwap" type="button" aria-label="تبديل العملتين" title="تبديل العملتين">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 16 4-4-4-4"/><path d="M3 12h8"/><path d="m17 8-4 4 4 4"/><path d="M21 12h-8"/></svg>
+          </button>
+          <label class="conv-field" for="convTo">إلى عملة
+            <select id="convTo" aria-label="العملة الهدف"></select>
+          </label>
+        </div>
+      </div>
+      <div class="conv-result" id="convResult" role="status" aria-live="polite">—</div>
+      <div class="conv-note" id="convNote"></div>
+    </div>
+  </section>
+
+  <!-- ==================== الذهب ==================== -->
+  <section class="tab-panel" id="tab-gold" aria-label="الذهب" aria-hidden="true">
+    <div class="section-title"><span>أسعار الذهب اليوم</span></div>
+    <div class="gold-ounce-card" id="goldOunceCard">
+      <div class="ounce-content">
+        <div>
+          <div class="ounce-title">أونصة الذهب العالمية</div>
+          <div class="ounce-value" id="ounceValue">—</div>
+          <div class="ounce-unit" id="ounceUnit">ل.س جديدة</div>
+        </div>
+        <div class="price-change" id="ounceChange"></div>
+      </div>
+    </div>
+    <div class="gold-karat-row" id="goldKaratRow" role="group" aria-label="أسعار الذهب حسب العيار"></div>
+    <div class="calc-card">
+      <div class="calc-t">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.89"/></svg>
+        <span>حاسبة الذهب</span>
+      </div>
+      <div class="gold-inputs">
+        <label>العيار
+          <select id="goldKarat">
+            <option value="21">21 قيراط</option>
+            <option value="18">18 قيراط</option>
+          </select>
+        </label>
+        <label>الوزن (غرام)
+          <input type="number" id="goldWeight" min="0" step="any" inputmode="decimal" placeholder="الوزن">
+        </label>
+        <label>المصنعية للغرام <span id="craftFeeUnit">(ل.س جديدة)</span>
+          <input type="number" id="craftFee" min="0" step="any" inputmode="decimal" placeholder="المصنعية">
+        </label>
+      </div>
+      <div class="gold-breakdown">
+        <span id="goldUnitPrice">سعر الغرام: —</span>
+        <span id="goldCraftCost">المصنعية للغرام: —</span>
+        <span id="goldWeightValue">الوزن: —</span>
+      </div>
+      <div class="gold-total" id="goldTotal">أدخل الوزن والمصنعية لحساب السعر</div>
+      <div class="gold-actions">
+        <button class="gold-share" type="button" onclick="shareGoldEstimate()">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>مشاركة التقدير</span>
+        </button>
+        <button class="gold-share" type="button" onclick="copyGoldEstimate()">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
+          <span>نسخ التقدير</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== السلع ==================== -->
+  <section class="tab-panel" id="tab-items" aria-label="السلع والأسعار" aria-hidden="true">
+    <div class="cats" id="catBtns"></div>
+    <div class="search-wrap">
+      <svg class="ui-icon search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="text" id="sBox" class="search" aria-label="ابحث عن سلعة أو عيار ذهب" placeholder="ابحث عن سلعة أو عيار ذهب..." autocomplete="off" enterkeyhint="search">
+    </div>
+    <table>
+      <thead><tr><th>المنتج</th><th>القسم</th><th id="priceHead">السعر (ل.س جديدة)</th></tr></thead>
+      <tbody id="tBody"></tbody>
+    </table>
+  </section>
+
+  <!-- ==================== الحاسبة ==================== -->
+  <section class="tab-panel" id="tab-calculator" aria-label="الحاسبة" aria-hidden="true">
+    <div class="quick-calc-card">
+      <div class="calc-t">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/><line x1="8" y1="19" x2="16" y2="19"/></svg>
+        <span>حاسبة سريعة</span>
+      </div>
+      <div class="calc-in">
+        <input type="number" id="uIn" aria-label="المبلغ بالدولار الأمريكي" placeholder="المبلغ بالدولار $" inputmode="decimal" min="0" step="any">
+        <span class="calc-swap-icon compact" aria-hidden="true">
+          <svg class="ui-icon" viewBox="0 0 24 24"><path d="m7 16 4-4-4-4"/><path d="M3 12h8"/><path d="m17 8-4 4 4 4"/><path d="M21 12h-8"/></svg>
+        </span>
+        <input type="number" id="sIn" aria-label="المبلغ بالليرة السورية الجديدة" placeholder="ل.س جديدة" inputmode="decimal" min="0" step="any">
+      </div>
+    </div>
+  </section>
+</div>
+
+<nav class="bottom-nav" aria-label="التنقل السفلي الرئيسي">
+  <button class="nav-tab active" data-tab="tab-home" type="button" aria-pressed="true" aria-current="page">
+    <svg class="ui-icon nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg>
+    <span class="nav-label">الرئيسية</span>
+    <span class="nav-indicator" aria-hidden="true"></span>
+  </button>
+  <button class="nav-tab" data-tab="tab-currencies" type="button" aria-pressed="false">
+    <svg class="ui-icon nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.4-1.3-2.5-3-2.5s-3 1.1-3 2.5 1.3 2.2 3 2.5 3 1.1 3 2.5-1.3 2.5-3 2.5-3-1.1-3-2.5"/></svg>
+    <span class="nav-label">العملات</span>
+    <span class="nav-indicator" aria-hidden="true"></span>
+  </button>
+  <button class="nav-tab" data-tab="tab-gold" type="button" aria-pressed="false">
+    <svg class="ui-icon nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><polyline points="8.5 13.5 7 22 12 19.5 17 22 15.5 13.5"/></svg>
+    <span class="nav-label">الذهب</span>
+    <span class="nav-indicator" aria-hidden="true"></span>
+  </button>
+  <button class="nav-tab" data-tab="tab-items" type="button" aria-pressed="false">
+    <svg class="ui-icon nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M5 6l1.5 14h11L19 6"/><path d="M9 10v6M15 10v6"/></svg>
+    <span class="nav-label">السلع</span>
+    <span class="nav-indicator" aria-hidden="true"></span>
+  </button>
+  <button class="nav-tab" data-tab="tab-calculator" type="button" aria-pressed="false">
+    <svg class="ui-icon nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/><line x1="8" y1="19" x2="16" y2="19"/></svg>
+    <span class="nav-label">الحاسبة</span>
+    <span class="nav-indicator" aria-hidden="true"></span>
+  </button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const PRICES_URL = 'data/prices.json';
+const HISTORY_URL = 'data/price-history.json';
+const DEFAULT_CITIES = ['دمشق', 'حلب', 'حمص', 'اللاذقية', 'طرطوس', 'حماة'];
+const ALL_CITIES_LABEL = 'كل المحافظات';
+const SYP_OLD_PER_SYP_NEW = 100;
+const GRAMS_PER_OUNCE = 31.1035;
+
+const CURRENCIES = {
+  USD: {label: 'دولار أمريكي', symbol: '$', optionLabel: 'دولار أمريكي $', decimals: 2},
+  SYP_NEW: {label: 'ليرة سورية جديدة', symbol: 'ل.س جديدة', optionLabel: 'ل.س جديدة', decimals: 0},
+  SYP_OLD: {label: 'ليرة سورية قديمة', symbol: 'ل.س قديمة', optionLabel: 'ل.س قديمة', decimals: 0},
+  EUR: {label: 'يورو', symbol: '€', optionLabel: 'يورو €', decimals: 2},
+  TRY: {label: 'ليرة تركية', symbol: '₺', optionLabel: 'ليرة تركية ₺', decimals: 2}
+};
+const CATEGORIES = ['الذهب', 'مواد غذائية', 'خضار وفواكه', 'لحوم', 'محروقات'];
+
+const ICON_MOON = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+const ICON_SUN = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+const ICON_STAR = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+
+const FAVORITES_FILTER = '__favorites__';
+const HISTORY_METRICS = ['rate', 'gold21', 'gold18'];
+const HISTORY_TAB_IDS = {rate: 'rateHistoryTab', gold21: 'gold21HistoryTab', gold18: 'gold18HistoryTab'};
+
+function emptyState() {
+  return {
+    updated_at: '',
+    source: '',
+    base_currency: 'SYP_NEW',
+    cities: DEFAULT_CITIES.slice(),
+    items: [],
+    rates: [],
+    gold: {},
+    currencies: {}
+  };
+}
+
+let state = emptyState();
+let displayBaseCurrency = normalizeBaseCurrency(safeGetStorage('base_currency', 'SYP_NEW'));
+let usdRate = null;
+let favorites = loadFavorites();
+let curCat = 'الكل';
+let historySnapshots = [];
+let historyMetric = 'rate';
+let historyRange = 7;
+let isRefreshing = false;
+let toastTimer = null;
+let lastTickerKey = '';
+let chartResizeTimer = null;
+
+function loadFavorites() {
+  const saved = safeParseJSON(safeGetStorage('favorites', ''), []);
+  return new Set(Array.isArray(saved) ? saved.filter(key => typeof key === 'string') : []);
+}
+
+/* ===== Storage & parsing helpers ===== */
+function safeGetStorage(key, fallback) {
+  try {
+    const val = localStorage.getItem(key);
+    return val !== null ? val : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function safeSetStorage(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (e) {}
+}
+
+function safeParseJSON(raw, fallback) {
+  try {
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[character]);
+}
+
+function toFiniteNumber(value) {
+  if (typeof value === 'number') return Number.isFinite(value) ? value : null;
+  if (typeof value === 'string' && value.trim() !== '') {
+    const parsed = Number(value.replace(/,/g, '').trim());
+    return Number.isFinite(parsed) ? parsed : null;
+  }
+  return null;
+}
+
+function validPositive(value) {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0;
+}
+
+function roundTo(value, decimals) {
+  if (!Number.isFinite(value)) return NaN;
+  const factor = Math.pow(10, decimals);
+  const shifted = value * factor;
+  const epsilon = Number.EPSILON * Math.abs(shifted);
+  return Math.round(shifted + (shifted >= 0 ? epsilon : -epsilon)) / factor;
+}
+
+function formatNumber(value, decimals) {
+  if (!Number.isFinite(value)) return '—';
+  const digits = Number.isInteger(decimals) ? decimals : 0;
+  const rounded = roundTo(value, digits);
+  try {
+    return rounded.toLocaleString(undefined, {minimumFractionDigits: digits, maximumFractionDigits: digits});
+  } catch (e) {
+    return rounded.toFixed(digits);
+  }
+}
+
+function formatDateTime(value) {
+  if (!value) return '—';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value);
+  try {
+    return date.toLocaleString('ar-SY', {dateStyle: 'medium', timeStyle: 'short'});
+  } catch (e) {
+    return date.toLocaleString();
+  }
+}
+
+function formatSnapshotDate(dateStr) {
+  const date = new Date(`${dateStr}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return dateStr;
+  try {
+    return date.toLocaleDateString('ar-SY', {day: 'numeric', month: 'short', timeZone: 'UTC'});
+  } catch (e) {
+    return dateStr;
+  }
+}
+
+/* ===== Data normalization (prices.json) ===== */
+function normalizeCategory(rawCategory, name) {
+  const raw = typeof rawCategory === 'string' ? rawCategory.trim() : '';
+  if (CATEGORIES.includes(raw)) return raw;
+  if (/ذهب|عيار|فضة|أونصة/.test(raw)) return 'الذهب';
+  if (/لحم|لحوم|دجاج|سمك|شرحات/.test(raw)) return 'لحوم';
+  if (/محروق|وقود|بنزين|مازوت|غاز/.test(raw)) return 'محروقات';
+  if (/خضار|فواكه|فاكه/.test(raw)) return 'خضار وفواكه';
+  if (/غذائ|بقول|معكرون|اندومي|حليب|سكر|رز|طحين|زيت|معلب/.test(raw)) return 'مواد غذائية';
+  const text = `${raw} ${name || ''}`;
+  if (/ذهب|عيار|فضة|أونصة/.test(text)) return 'الذهب';
+  if (/لحم|دجاج|سمك|شرحات/.test(text)) return 'لحوم';
+  if (/بنزين|مازوت|غاز|أسطوانة|وقود/.test(text)) return 'محروقات';
+  if (/بندورة|بطاطا|بصل|خيار|كوسا|باذنجان|تفاح|برتقال|موز|ليمون|خضار|فواكه/.test(text)) return 'خضار وفواكه';
+  return 'مواد غذائية';
+}
+
+function normalizeItem(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const name = typeof raw.n === 'string' ? raw.n.trim() : '';
+  const price = toFiniteNumber(raw.p);
+  if (!name || !validPositive(price)) return null;
+  const oldPrice = toFiniteNumber(raw.old);
+  const buyPrice = toFiniteNumber(raw.buy);
+  return {
+    n: name,
+    c: normalizeCategory(raw.c, name),
+    p: price,
+    old: validPositive(oldPrice) ? oldPrice : null,
+    buy: validPositive(buyPrice) ? buyPrice : null,
+    unit: typeof raw.unit === 'string' ? raw.unit.trim() : '',
+    city: typeof raw.city === 'string' && raw.city.trim() ? raw.city.trim() : null
+  };
+}
+
+function normalizeRate(raw) {
+  const item = normalizeItem(raw);
+  if (!item) return null;
+  if (!item.n) item.n = 'صرف الدولار';
+  return item;
+}
+
+function normalizeGold(raw) {
+  const out = {};
+  if (!raw || typeof raw !== 'object') return out;
+  Object.keys(raw).forEach(key => {
+    if (!/^\d+$/.test(key)) return;
+    const entry = raw[key];
+    const price = toFiniteNumber(entry && typeof entry === 'object' ? entry.p : entry);
+    if (!validPositive(price)) return;
+    const oldPrice = toFiniteNumber(entry && typeof entry === 'object' ? entry.old : null);
+    out[key] = {p: price, old: validPositive(oldPrice) ? oldPrice : null};
+  });
+  return out;
+}
+
+function normalizeCurrencies(raw) {
+  const out = {};
+  if (!raw || typeof raw !== 'object') return out;
+  Object.keys(raw).forEach(rawCode => {
+    const code = String(rawCode).toUpperCase();
+    const entry = raw[rawCode];
+    if (!entry || typeof entry !== 'object') return;
+    const sell = toFiniteNumber(entry.sell);
+    if (!validPositive(sell)) return;
+    const buy = toFiniteNumber(entry.buy);
+    const old = toFiniteNumber(entry.old);
+    out[code] = {
+      sell,
+      buy: validPositive(buy) ? buy : null,
+      old: validPositive(old) ? old : null,
+      updated_at: typeof entry.updated_at === 'string' ? entry.updated_at : ''
+    };
+  });
+  return out;
+}
+
+function normalizePrices(raw) {
+  if (!raw || typeof raw !== 'object') throw new Error('صيغة بيانات الأسعار غير صالحة');
+  const rawItems = Array.isArray(raw.items) ? raw.items : [];
+  const rawRates = Array.isArray(raw.rates) ? raw.rates : [];
+  const items = rawItems.map(normalizeItem).filter(Boolean);
+  const rates = rawRates.map(normalizeRate).filter(Boolean);
+  if (items.length === 0 && rates.length === 0) throw new Error('لا توجد أسعار صالحة في الملف');
+  const rawCities = Array.isArray(raw.cities)
+    ? raw.cities.map(city => typeof city === 'string' ? city.trim() : '').filter(Boolean)
+    : [];
+  const cities = rawCities.length ? Array.from(new Set(rawCities)) : DEFAULT_CITIES.slice();
+  return {
+    updated_at: typeof raw.updated_at === 'string' ? raw.updated_at : '',
+    source: typeof raw.source === 'string' ? raw.source : '',
+    base_currency: normalizeBaseCurrency(raw.base_currency),
+    cities,
+    items,
+    rates,
+    gold: normalizeGold(raw.gold),
+    currencies: normalizeCurrencies(raw.currencies)
+  };
+}
+
+/* ===== Central conversion helpers ===== */
+function normalizeBaseCurrency(value) {
+  const code = typeof value === 'string' ? value.trim().toUpperCase() : '';
+  return code === 'SYP_NEW' || code === 'SYP_OLD' ? code : 'SYP_NEW';
+}
+
+function getDataBaseCurrency() {
+  return normalizeBaseCurrency(state.base_currency);
+}
+
+function getBaseCurrency() {
+  return normalizeBaseCurrency(displayBaseCurrency);
+}
+
+function baseCurrencySymbol() {
+  return CURRENCIES[getBaseCurrency()].symbol;
+}
+
+function convertLiraScale(value, fromUnit, toUnit) {
+  if (!Number.isFinite(value)) return null;
+  const from = normalizeBaseCurrency(fromUnit);
+  const to = normalizeBaseCurrency(toUnit);
+  if (from === to) return value;
+  const weights = {SYP_OLD: 1, SYP_NEW: SYP_OLD_PER_SYP_NEW};
+  return (value * weights[from]) / weights[to];
+}
+
+function toDisplayAmount(value) {
+  if (!Number.isFinite(value)) return null;
+  return convertLiraScale(value, getDataBaseCurrency(), getBaseCurrency());
+}
+
+function toDisplayValid(value) {
+  const converted = toDisplayAmount(value);
+  return validPositive(converted) ? converted : null;
+}
+
+function getDisplayUsdRate() {
+  return toDisplayValid(usdRate);
+}
+
+function formatDisplayPrice(value) {
+  if (!validPositive(value)) return '—';
+  const rounded = roundTo(value, 0);
+  if (rounded > 0) return formatNumber(rounded, 0);
+  if (roundTo(value, 2) > 0) return formatNumber(value, 2);
+  return '<0.01';
+}
+
+function currencyContext() {
+  const currencies = {};
+  Object.keys(state.currencies || {}).forEach(code => {
+    const entry = state.currencies[code];
+    if (!entry || typeof entry !== 'object') return;
+    currencies[code] = {
+      sell: toDisplayValid(entry.sell),
+      buy: toDisplayValid(entry.buy),
+      old: toDisplayValid(entry.old),
+      updated_at: entry.updated_at || ''
+    };
+  });
+  return {
+    baseCurrency: getBaseCurrency(),
+    dataBaseCurrency: getDataBaseCurrency(),
+    usdRate: getDisplayUsdRate(),
+    currencies
+  };
+}
+
+function getConversionUsdRate(ctx) {
+  if (ctx && validPositive(ctx.usdRate)) return ctx.usdRate;
+  const usd = ctx && ctx.currencies && ctx.currencies.USD;
+  return usd && validPositive(usd.sell) ? usd.sell : null;
+}
+
+function currencyToSypRate(code, ctx) {
+  if (!CURRENCIES[code]) return null;
+  const base = normalizeBaseCurrency(ctx && ctx.baseCurrency !== undefined ? ctx.baseCurrency : state.base_currency);
+  if (code === base) return 1;
+  if (code === 'SYP_NEW') return SYP_OLD_PER_SYP_NEW;
+  if (code === 'SYP_OLD') return 1 / SYP_OLD_PER_SYP_NEW;
+  if (code === 'USD') return getConversionUsdRate(ctx);
+  const entry = ctx && ctx.currencies && ctx.currencies[code];
+  return entry && validPositive(entry.sell) ? entry.sell : null;
+}
+
+function convertCurrency(amount, from, to, ctx) {
+  if (typeof amount !== 'number' || !Number.isFinite(amount) || amount < 0) return null;
+  if (!CURRENCIES[from] || !CURRENCIES[to]) return null;
+  const resolvedCtx = ctx || currencyContext();
+  const fromRate = currencyToSypRate(from, resolvedCtx);
+  const toRate = currencyToSypRate(to, resolvedCtx);
+  if (!validPositive(fromRate) || !validPositive(toRate)) return null;
+  const inBaseCurrency = amount * fromRate;
+  const result = inBaseCurrency / toRate;
+  return Number.isFinite(result) ? result : null;
+}
+
+function formatMoney(value, code) {
+  if (!Number.isFinite(value)) return '—';
+  const meta = CURRENCIES[code];
+  const digits = meta ? meta.decimals : 2;
+  const text = formatNumber(value, digits);
+  return meta ? `${text} ${meta.symbol}` : text;
+}
+
+/* ===== City & rate resolution ===== */
+function getSelectedCity() {
+  const select = document.getElementById('city');
+  return select ? select.value : '';
+}
+
+function populateCitySelect(preferredCity) {
+  const select = document.getElementById('city');
+  if (!select) return;
+  const cityList = state.cities && state.cities.length ? state.cities : DEFAULT_CITIES;
+  const hadOptions = select.options && select.options.length > 0;
+  const current = preferredCity !== undefined ? preferredCity : (hadOptions ? select.value : null);
+  select.innerHTML = '';
+  cityList.forEach(city => {
+    const option = document.createElement('option');
+    option.value = city;
+    option.textContent = city;
+    select.appendChild(option);
+  });
+  const allOption = document.createElement('option');
+  allOption.value = '';
+  allOption.textContent = ALL_CITIES_LABEL;
+  select.appendChild(allOption);
+  const available = Array.from(select.options).map(option => option.value);
+  if (current !== null && current !== undefined && available.includes(current)) {
+    select.value = current;
+  } else {
+    select.value = cityList[0];
+  }
+}
+
+function getCityRate(city) {
+  const list = state.rates || [];
+  let found = null;
+  if (city) {
+    found = list.find(rate => rate.city === city) || list.find(rate => (rate.n || '').includes(city));
+  }
+  if (!found) {
+    found = list.find(rate => !rate.city && (rate.n || '').trim() === 'صرف الدولار')
+      || list.find(rate => !rate.city && (rate.n || '').includes('صرف الدولار'));
+  }
+  if (!found && state.currencies && state.currencies.USD && validPositive(state.currencies.USD.sell)) {
+    const usd = state.currencies.USD;
+    found = {n: 'صرف الدولار', p: usd.sell, buy: usd.buy, old: usd.old, city: null};
+  }
+  if (!found) found = list.find(rate => validPositive(rate.p)) || null;
+  if (!found) {
+    const cachedRate = toFiniteNumber(safeGetStorage('cache_rate', ''));
+    if (validPositive(cachedRate)) {
+      found = {n: 'صرف الدولار', p: cachedRate, buy: null, old: null, city: null};
+    }
+  }
+  return found && validPositive(found.p) ? found : null;
+}
+
+function refreshDerivedRate() {
+  const selectedRate = getCityRate(getSelectedCity());
+  usdRate = selectedRate ? selectedRate.p : null;
+  return selectedRate;
+}
+
+function getGoldPrice(karat) {
+  const key = String(karat);
+  const itemsList = state.items || [];
+  const findItem = () => itemsList.find(item => !item.city && item.n.includes(`عيار ${key}`))
+    || itemsList.find(item => item.n.includes(`عيار ${key}`)) || null;
+  const goldEntry = state.gold && state.gold[key];
+  if (goldEntry && validPositive(goldEntry.p)) {
+    const fallback = findItem();
+    return {
+      p: goldEntry.p,
+      old: validPositive(goldEntry.old) ? goldEntry.old : (fallback && validPositive(fallback.old) ? fallback.old : null),
+      buy: validPositive(goldEntry.buy) ? goldEntry.buy : (fallback && validPositive(fallback.buy) ? fallback.buy : null)
+    };
+  }
+  const fallback = findItem();
+  if (fallback && validPositive(fallback.p)) {
+    return {
+      p: fallback.p,
+      old: validPositive(fallback.old) ? fallback.old : null,
+      buy: validPositive(fallback.buy) ? fallback.buy : null
+    };
+  }
+  if (key === '24') {
+    const g21 = getGoldPrice('21');
+    if (g21 && validPositive(g21.p)) {
+      const ratio = 24 / 21;
+      return {
+        p: g21.p * ratio,
+        old: validPositive(g21.old) ? g21.old * ratio : null,
+        buy: validPositive(g21.buy) ? g21.buy * ratio : null
+      };
+    }
+  }
+  return null;
+}
+
+function getGoldOuncePrice() {
+  const itemsList = state.items || [];
+  const ounceItem = itemsList.find(item => !item.city && /أونصة الذهب/.test(item.n) && validPositive(item.p))
+    || itemsList.find(item => /أونصة الذهب/.test(item.n) && validPositive(item.p));
+  if (ounceItem) {
+    return {
+      p: ounceItem.p,
+      old: validPositive(ounceItem.old) ? ounceItem.old : null
+    };
+  }
+  const g24 = getGoldPrice('24');
+  if (g24 && validPositive(g24.p)) {
+    return {
+      p: roundTo(g24.p * GRAMS_PER_OUNCE, 0),
+      old: validPositive(g24.old) ? roundTo(g24.old * GRAMS_PER_OUNCE, 0) : null
+    };
+  }
+  const g21 = getGoldPrice('21');
+  if (g21 && validPositive(g21.p)) {
+    const p24 = g21.p * (24 / 21);
+    const old24 = g21.old ? g21.old * (24 / 21) : null;
+    return {
+      p: roundTo(p24 * GRAMS_PER_OUNCE, 0),
+      old: validPositive(old24) ? roundTo(old24 * GRAMS_PER_OUNCE, 0) : null
+    };
+  }
+  return null;
+}
+
+/* ===== Visible items (city filtering + dedupe) ===== */
+function itemKey(item) {
+  return `${item.c || ''}::${item.n}`;
+}
+
+function getVisibleItems() {
+  const city = getSelectedCity();
+  const all = state.items || [];
+  const general = all.filter(item => !item.city);
+  if (!city) return general.length ? general : all.slice();
+  const specific = all.filter(item => item.city === city);
+  if (specific.length === 0) return general;
+  const specificByKey = new Map(specific.map(item => [itemKey(item), item]));
+  const used = new Set();
+  const merged = general.map(item => {
+    const key = itemKey(item);
+    if (specificByKey.has(key)) {
+      used.add(key);
+      return specificByKey.get(key);
+    }
+    return item;
+  });
+  specific.forEach(item => {
+    const key = itemKey(item);
+    if (!used.has(key)) {
+      used.add(key);
+      merged.push(item);
+    }
+  });
+  return merged;
+}
+
+/* ===== UI helpers ===== */
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.innerText = message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+}
+
+function copyTextSafe(text, successMsg, failMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text)
+      .then(() => showToast(successMsg))
+      .catch(() => fallbackCopy(text, successMsg, failMsg));
+  } else {
+    fallbackCopy(text, successMsg, failMsg);
+  }
+}
+
+function fallbackCopy(text, successMsg, failMsg) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast(ok ? successMsg : failMsg);
+  } catch (e) {
+    showToast(failMsg);
+  }
+}
+
+function renderThemeButton(isLight) {
+  const btn = document.getElementById('tBtn');
+  if (!btn) return;
+  btn.innerHTML = `${isLight ? ICON_MOON : ICON_SUN}<span>${isLight ? 'وضع ليلي' : 'نهاري'}</span>`;
+  btn.setAttribute('aria-pressed', String(isLight));
+  btn.setAttribute('aria-label', isLight ? 'التبديل إلى الوضع الليلي' : 'التبديل إلى الوضع النهاري');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) themeMeta.setAttribute('content', isLight ? '#f8fafc' : '#0A0A0A');
+}
+
+function setSyncStatus(mode, text) {
+  const st = document.getElementById('syncStatus');
+  if (!st) return;
+  st.className = 'status' + (mode === 'loading' ? ' is-loading' : mode === 'error' ? ' is-error' : mode === 'live' ? ' is-live' : '');
+  const dotClass = mode === 'live' ? 'pulse-dot is-live' : 'pulse-dot';
+  if (mode === 'live') {
+    st.innerHTML = `<span class="${dotClass}" aria-hidden="true"></span><span class="sr-only">${escapeHTML(text || 'الأسعار محدّثة لحظياً')}</span>`;
+    return;
+  }
+  st.innerHTML = `<span class="${dotClass}" aria-hidden="true"></span><span>${escapeHTML(text)}</span>`;
+}
+
+function updateDataTimestamp() {
+  const el = document.getElementById('dataUpdatedAt');
+  if (!el) return;
+  const lastUpdated = safeGetStorage('cache_updated_at', '') || state.updated_at;
+  el.innerText = lastUpdated ? `آخر تحديث: ${formatDateTime(lastUpdated)}` : 'آخر تحديث: —';
+}
+
+/* ===== Cards & tickers ===== */
+function setPriceChange(elementId, price, oldPrice) {
+  const element = document.getElementById(elementId);
+  if (!element) return;
+  if (!validPositive(price) || !validPositive(oldPrice) || price === oldPrice) {
+    element.innerText = '';
+    element.className = 'price-change';
+    return;
+  }
+  const difference = Math.abs(price - oldPrice);
+  const isUp = price > oldPrice;
+  element.innerText = `${isUp ? '🔺 +' : '🔻 -'}${formatDisplayPrice(difference)}`;
+  element.className = `price-change ${isUp ? 'price-up' : 'price-down'}`;
+}
+
+function updateUnitLabels() {
+  const unit = baseCurrencySymbol();
+  const base = getBaseCurrency();
+  const priceHead = document.getElementById('priceHead');
+  if (priceHead) priceHead.textContent = `السعر (${unit})`;
+  const craftFeeUnit = document.getElementById('craftFeeUnit');
+  if (craftFeeUnit) craftFeeUnit.textContent = `(${unit})`;
+  const sIn = document.getElementById('sIn');
+  if (sIn) {
+    const liraName = base === 'SYP_OLD' ? 'الليرة السورية القديمة' : 'الليرة السورية الجديدة';
+    sIn.setAttribute('aria-label', `المبلغ بال${liraName}`);
+    sIn.setAttribute('placeholder', unit);
+  }
+}
+
+function renderDollarCard(selectedRate) {
+  const container = document.getElementById('heroRates');
+  const toggleText = document.getElementById('baseToggleText');
+  const card = document.getElementById('heroCard');
+  const baseToggle = document.getElementById('baseToggle');
+  if (!container || !toggleText) return;
+  const base = getBaseCurrency();
+  const dataBase = getDataBaseCurrency();
+  const isNew = base === 'SYP_NEW';
+  toggleText.textContent = isNew ? 'ل.س جديدة' : 'ل.س قديمة';
+  if (baseToggle) baseToggle.setAttribute('aria-pressed', String(isNew));
+  if (card) {
+    card.classList.toggle('base-new', isNew);
+    card.classList.toggle('base-old', !isNew);
+  }
+
+  if (!selectedRate || !validPositive(selectedRate.p)) {
+    container.innerHTML = '<div class="rate-empty" style="grid-column:1/-1;text-align:center;color:var(--muted);padding:14px;">بيانات صرف الدولار غير متوفرة حالياً</div>';
+    return;
+  }
+
+  const otherUnitCode = isNew ? 'SYP_OLD' : 'SYP_NEW';
+  const mainUnit = isNew ? 'ل.س جديدة' : 'ل.س قديمة';
+  const otherUnit = isNew ? 'ل.س قديمة' : 'ل.س جديدة';
+  const sell = toDisplayValid(selectedRate.p);
+  const buy = toDisplayValid(selectedRate.buy);
+  const sellOther = convertLiraScale(selectedRate.p, dataBase, otherUnitCode);
+  const buyOther = validPositive(selectedRate.buy) ? convertLiraScale(selectedRate.buy, dataBase, otherUnitCode) : null;
+
+  let changeHtml = '';
+  if (sell && validPositive(selectedRate.old)) {
+    const oldDisplay = toDisplayAmount(selectedRate.old);
+    const diff = sell - oldDisplay;
+    if (Number.isFinite(diff) && roundTo(Math.abs(diff), 2) > 0) {
+      const up = diff > 0;
+      const pct = oldDisplay > 0 ? (Math.abs(diff) / oldDisplay) * 100 : 0;
+      const pctText = formatNumber(pct, 2);
+      changeHtml = `<span class="price-change ${up ? 'price-up' : 'price-down'}">${up ? '🔺 +' : '🔻 -'}${formatDisplayPrice(Math.abs(diff))} (${roundTo(pct, 2) > 0 ? pctText : '<0.01'}%)</span>`;
+    }
+  }
+
+  container.innerHTML = `
+    <div class="rate-side">
+      <span class="rate-label">المبيع</span>
+      <strong class="rate-value">${formatDisplayPrice(sell)}</strong>
+      <span class="rate-unit">${mainUnit}</span>
+      ${validPositive(sellOther) ? `<span class="rate-converted">${formatDisplayPrice(sellOther)} ${otherUnit}</span>` : ''}
+    </div>
+    <div class="rate-side">
+      <span class="rate-label">الشراء</span>
+      <strong class="rate-value">${buy ? formatDisplayPrice(buy) : '—'}</strong>
+      <span class="rate-unit">${mainUnit}</span>
+      ${validPositive(buyOther) ? `<span class="rate-converted">${formatDisplayPrice(buyOther)} ${otherUnit}</span>` : ''}
+    </div>
+    ${changeHtml ? `<div class="hero-change-row"><span>تغير اليوم</span>${changeHtml}</div>` : ''}
+  `;
+}
+
+function formatGoldChange(price, oldPrice) {
+  if (!validPositive(price) || !validPositive(oldPrice)) return null;
+  const diff = price - oldPrice;
+  if (roundTo(Math.abs(diff), 2) <= 0) return null;
+  const up = diff > 0;
+  const pct = oldPrice > 0 ? (Math.abs(diff) / oldPrice) * 100 : 0;
+  const pctText = formatNumber(pct, 2);
+  return {
+    up,
+    text: `${up ? '▲ +' : '▼ -'}${roundTo(pct, 2) > 0 ? pctText : '<0.01'}%`,
+    aria: `${up ? 'ارتفاع' : 'انخفاض'} ${roundTo(pct, 2) > 0 ? pctText : 'أقل من 0.01'}%`
+  };
+}
+
+function renderGoldSection() {
+  const ounceCard = document.getElementById('goldOunceCard');
+  const ounceValue = document.getElementById('ounceValue');
+  const ounceUnit = document.getElementById('ounceUnit');
+  const ounceChange = document.getElementById('ounceChange');
+  const karatRow = document.getElementById('goldKaratRow');
+  if (!ounceCard || !ounceValue || !ounceUnit || !ounceChange || !karatRow) return;
+
+  const base = getBaseCurrency();
+  const unitLabel = base === 'SYP_NEW' ? 'ل.س جديدة' : 'ل.س قديمة';
+  ounceUnit.textContent = unitLabel;
+
+  const ounce = getGoldOuncePrice();
+  const ouncePrice = ounce ? toDisplayValid(ounce.p) : null;
+  if (ouncePrice) {
+    const ounceOld = ounce && validPositive(ounce.old) ? toDisplayAmount(ounce.old) : null;
+    const change = formatGoldChange(ouncePrice, ounceOld);
+    ounceValue.textContent = formatDisplayPrice(ouncePrice);
+    ounceChange.innerText = change ? change.text : '';
+    ounceChange.className = `price-change${change ? (change.up ? ' price-up' : ' price-down') : ''}`;
+    ounceCard.classList.remove('is-unavailable');
+  } else {
+    ounceValue.textContent = '—';
+    ounceChange.innerText = '';
+    ounceChange.className = 'price-change';
+    ounceCard.classList.add('is-unavailable');
+  }
+
+  const karats = ['24', '21', '18'];
+  karatRow.innerHTML = karats.map(karat => {
+    const gold = getGoldPrice(karat);
+    const price = gold ? toDisplayValid(gold.p) : null;
+    if (!price) {
+      return `<button class="gold-karat-card is-unavailable" type="button" data-gold-karat="${karat}" aria-label="سعر غرام الذهب عيار ${karat} غير متوفر">
+        <span class="karat-top"><span class="karat-label">عيار ${karat}</span></span>
+        <span class="karat-value">—</span>
+        <span class="karat-unit">${unitLabel} · مبيع/غرام</span>
+        <span class="karat-buy is-empty">غير متوفر</span>
+      </button>`;
+    }
+    const buy = validPositive(gold.buy) ? toDisplayAmount(gold.buy) : null;
+    const oldPrice = validPositive(gold.old) ? toDisplayAmount(gold.old) : null;
+    const change = formatGoldChange(price, oldPrice);
+    const changeHtml = change
+      ? `<span class="karat-change ${change.up ? 'up' : 'down'}">${escapeHTML(change.text)}</span>`
+      : '';
+    const buyText = buy ? `شراء: ${formatDisplayPrice(buy)}` : 'الشراء: —';
+    const aria = `عيار ${karat}: المبيع ${formatDisplayPrice(price)} ${unitLabel} للغرام${buy ? `، الشراء ${formatDisplayPrice(buy)}` : ''}${change ? `، ${change.aria}` : ''}`;
+    return `<button class="gold-karat-card" type="button" data-gold-karat="${karat}" aria-label="${escapeHTML(aria)}">
+      <span class="karat-top">
+        <span class="karat-label">عيار ${karat}</span>
+        ${changeHtml}
+      </span>
+      <span class="karat-value">${formatDisplayPrice(price)}</span>
+      <span class="karat-unit">${unitLabel} · مبيع/غرام</span>
+      <span class="karat-buy">${buyText}</span>
+    </button>`;
+  }).join('');
+}
+
+function selectGoldKarat(karat) {
+  const select = document.getElementById('goldKarat');
+  if (!select) return;
+  const value = String(karat);
+  const available = Array.from(select.options || []).some(option => option.value === value);
+  if (!available) return;
+  select.value = value;
+  updateGoldCalculator();
+  const card = typeof select.closest === 'function' ? select.closest('.calc-card') : null;
+  if (card && typeof card.scrollIntoView === 'function') {
+    const reduce = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    card.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+  }
+}
+
+function buildTickerEntry(label, price, oldPrice, unit) {
+  if (!validPositive(price)) return null;
+  const valueText = formatDisplayPrice(price);
+  if (!valueText || valueText === '—') return null;
+  let changeHtml;
+  if (validPositive(oldPrice) && roundTo(Math.abs(price - oldPrice), 2) > 0) {
+    const diff = price - oldPrice;
+    const up = diff > 0;
+    const pct = oldPrice > 0 ? (Math.abs(diff) / oldPrice) * 100 : 0;
+    const pctText = formatNumber(pct, 2);
+    changeHtml = `<span class="${up ? 'up' : 'down'}">${up ? '▲' : '▼'} ${up ? '+' : '-'}${formatDisplayPrice(Math.abs(diff))} (${roundTo(pct, 2) > 0 ? pctText : '<0.01'}%)</span>`;
+  } else {
+    changeHtml = '<span class="ticker-tag">ثابت</span>';
+  }
+  return {
+    label,
+    value: `${valueText}${unit ? ` ${unit}` : ''}`,
+    changeHtml
+  };
+}
+
+function updateNewsTicker(selectedRate, g21, g18, city) {
+  const ticker = document.getElementById('newsTicker');
+  const track = document.getElementById('newsTickerTrack');
+  if (!ticker || !track) return;
+  const entries = [];
+  const addEntry = (label, rawPrice, rawOld, unit) => {
+    if (!validPositive(rawPrice)) return;
+    const price = toDisplayAmount(rawPrice);
+    if (!validPositive(price)) return;
+    const oldPrice = validPositive(rawOld) ? toDisplayAmount(rawOld) : null;
+    const entry = buildTickerEntry(label, price, validPositive(oldPrice) ? oldPrice : null, unit);
+    if (entry) entries.push(entry);
+  };
+  const unit = baseCurrencySymbol();
+  addEntry(`الدولار — ${city || ALL_CITIES_LABEL}`, selectedRate && selectedRate.p, selectedRate && selectedRate.old, unit);
+  const eur = state.currencies && state.currencies.EUR;
+  if (eur && validPositive(eur.sell)) addEntry('اليورو', eur.sell, eur.old, unit);
+  const tryCurrency = state.currencies && state.currencies.TRY;
+  if (tryCurrency && validPositive(tryCurrency.sell)) addEntry('الليرة التركية', tryCurrency.sell, tryCurrency.old, unit);
+  addEntry('غرام الذهب عيار 21', g21 && g21.p, g21 && g21.old, unit);
+  addEntry('غرام الذهب عيار 18', g18 && g18.p, g18 && g18.old, unit);
+  const key = entries.map(entry => `${entry.label}|${entry.value}|${entry.changeHtml}`).join('~');
+  if (key === lastTickerKey) return;
+  lastTickerKey = key;
+  if (!entries.length) {
+    ticker.classList.add('is-empty');
+    ticker.setAttribute('aria-label', 'شريط الأسعار المتحرك — بانتظار بيانات الأسعار');
+    track.innerHTML = '<div class="ticker-group"><span class="ticker-item"><span class="ticker-tag">بانتظار بيانات الأسعار</span></span></div>';
+    return;
+  }
+  ticker.classList.remove('is-empty');
+  const groupHtml = entries.map(entry =>
+    `<span class="ticker-item"><span class="ticker-tag">${escapeHTML(entry.label)}:</span><span>${escapeHTML(entry.value)}</span>${entry.changeHtml}</span>`
+  ).join('<span class="ticker-sep" aria-hidden="true">●</span>');
+  track.innerHTML = `<div class="ticker-group">${groupHtml}</div><div class="ticker-group" aria-hidden="true">${groupHtml}</div>`;
+  ticker.setAttribute('aria-label', `شريط الأسعار المتحرك: ${entries.map(entry => `${entry.label} ${entry.value}`).join('، ')}`);
+}
+
+/* ===== Fetching prices.json ===== */
+function applyNormalizedState(data, options) {
+  state = data;
+  lastTickerKey = '';
+  if (options && options.persist) {
+    safeSetStorage('cache_prices', JSON.stringify(data));
+  }
+  safeSetStorage('cache_updated_at', data.updated_at || '');
+  populateCitySelect();
+  updateDataTimestamp();
+  renderAll();
+}
+
+async function fetchPrices() {
+  if (isRefreshing) return;
+  isRefreshing = true;
+  const refreshBtn = document.getElementById('refreshBtn');
+  if (refreshBtn) {
+    refreshBtn.disabled = true;
+    refreshBtn.classList.add('is-spinning');
+  }
+  setSyncStatus('loading', 'جاري تحديث الأسعار...');
+  try {
+    const res = await fetch(`${PRICES_URL}?v=${Date.now()}`, {cache: 'no-store'});
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const raw = await res.json();
+    const normalized = normalizePrices(raw);
+    applyNormalizedState(normalized, {persist: true});
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setSyncStatus('error', 'لا يوجد اتصال — يتم عرض بيانات محفوظة');
+    } else {
+      setSyncStatus('live', 'الأسعار محدّثة لحظياً');
+    }
+  } catch (error) {
+    const hasCached = state.items.length > 0 || state.rates.length > 0;
+    const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+    if (hasCached) {
+      setSyncStatus('error', offline ? 'لا يوجد اتصال — يتم عرض آخر بيانات محفوظة' : 'تعذر تحديث الأسعار — يتم عرض آخر بيانات محفوظة');
+      updateDataTimestamp();
+    } else {
+      setSyncStatus('error', offline ? 'لا يوجد اتصال ولا توجد بيانات محفوظة' : 'تعذر جلب الأسعار ولا توجد بيانات محفوظة');
+    }
+    renderAll();
+  } finally {
+    isRefreshing = false;
+    if (refreshBtn) {
+      refreshBtn.disabled = false;
+      refreshBtn.classList.remove('is-spinning');
+    }
+  }
+}
+
+function bindPullToRefresh() {
+  let startY = null;
+  document.addEventListener('touchstart', event => {
+    const target = event.target;
+    const eligible = window.scrollY === 0
+      && target
+      && typeof target.closest === 'function'
+      && !target.closest('input, button, select, textarea, .news-ticker');
+    startY = eligible && event.touches && event.touches.length
+      ? event.touches[0].clientY
+      : null;
+  }, {passive: true});
+  document.addEventListener('touchend', event => {
+    if (startY === null) return;
+    const touch = event.changedTouches && event.changedTouches[0];
+    const distance = touch ? touch.clientY - startY : 0;
+    startY = null;
+    if (window.scrollY === 0 && distance > 75) fetchPrices();
+  }, {passive: true});
+  document.addEventListener('touchcancel', () => {
+    startY = null;
+  }, {passive: true});
+}
+
+function changeCity() {
+  const city = getSelectedCity();
+  safeSetStorage('city', city);
+  refreshDerivedRate();
+  safeSetStorage('cache_rate', validPositive(usdRate) ? String(usdRate) : '');
+  lastTickerKey = '';
+  renderAll();
+}
+
+/* ===== Tab navigation ===== */
+function switchTab(tabId) {
+  const panels = document.querySelectorAll('.tab-panel');
+  let found = false;
+  panels.forEach(panel => {
+    const active = panel.id === tabId;
+    if (active) found = true;
+    panel.classList.toggle('active', active);
+    panel.setAttribute('aria-hidden', String(!active));
+  });
+  if (!found) return;
+  document.querySelectorAll('.bottom-nav .nav-tab').forEach(btn => {
+    const active = btn.dataset.tab === tabId;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+    if (active) btn.setAttribute('aria-current', 'page');
+    else btn.removeAttribute('aria-current');
+  });
+  if (tabId === 'tab-home') {
+    const selectedRate = refreshDerivedRate();
+    renderDollarCard(selectedRate);
+    updateNewsTicker(selectedRate, getGoldPrice('21'), getGoldPrice('18'), getSelectedCity());
+    renderHistoryChart();
+  } else if (tabId === 'tab-currencies') {
+    renderCurrencyCards();
+    renderCurrencyOptions();
+    updateConverter();
+  } else if (tabId === 'tab-gold') {
+    renderGoldSection();
+    renderGoldKaratOptions();
+    updateGoldCalculator();
+  } else if (tabId === 'tab-items') {
+    renderCats();
+    filter();
+  } else if (tabId === 'tab-calculator') {
+    updateUnitLabels();
+    updateQuickConverter();
+  }
+  if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+    const reduce = typeof window.matchMedia === 'function'
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try {
+      window.scrollTo({top: 0, behavior: reduce ? 'auto' : 'smooth'});
+    } catch (error) {
+      window.scrollTo(0, 0);
+    }
+  }
+}
+
+function toggleBaseCurrency() {
+  displayBaseCurrency = getBaseCurrency() === 'SYP_NEW' ? 'SYP_OLD' : 'SYP_NEW';
+  safeSetStorage('base_currency', displayBaseCurrency);
+  lastTickerKey = '';
+  renderAll();
+  showToast(displayBaseCurrency === 'SYP_NEW' ? 'الوحدة: الليرة السورية الجديدة' : 'الوحدة: الليرة السورية القديمة');
+}
+
+/* ===== History chart ===== */
+async function loadPriceHistory() {
+  const status = document.getElementById('historyStatus');
+  if (status) status.innerText = 'يتم تحميل سجل الأسعار...';
+  try {
+    const response = await fetch(`${HISTORY_URL}?v=${Date.now()}`, {cache: 'no-store'});
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    if (!data || typeof data !== 'object' || !Array.isArray(data.snapshots)) throw new Error('invalid history');
+    safeSetStorage('cache_history', JSON.stringify(data));
+    applyHistoryData(data, false);
+  } catch (error) {
+    const cached = safeParseJSON(safeGetStorage('cache_history', ''), null);
+    if (cached && Array.isArray(cached.snapshots)) {
+      applyHistoryData(cached, true);
+    } else {
+      historySnapshots = [];
+      if (status) status.innerText = 'تعذر تحميل سجل الأسعار؛ ستبقى الأسعار الحالية متاحة';
+      renderHistoryChart();
+    }
+  }
+}
+
+function applyHistoryData(data, fromCache) {
+  historySnapshots = data.snapshots
+    .filter(snapshot => snapshot && typeof snapshot.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(snapshot.date))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const status = document.getElementById('historyStatus');
+  if (status) {
+    if (fromCache) {
+      status.innerText = 'يتم عرض نسخة محفوظة من سجل الأسعار (تعذر التحديث)';
+    } else if (typeof data.updated_at === 'string' && data.updated_at) {
+      status.innerText = `آخر أرشفة مركزية: ${formatDateTime(data.updated_at)}`;
+    } else {
+      status.innerText = 'سيظهر المخطط بعد حفظ أول لقطة يومية للأسعار';
+    }
+  }
+  renderHistoryChart();
+}
+
+function setHistoryMetric(metric) {
+  historyMetric = HISTORY_METRICS.includes(metric) ? metric : 'rate';
+  HISTORY_METRICS.forEach(key => {
+    const btn = document.getElementById(HISTORY_TAB_IDS[key]);
+    if (!btn) return;
+    const active = key === historyMetric;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+  renderHistoryChart();
+}
+
+function setHistoryRange(days) {
+  historyRange = days === 30 ? 30 : 7;
+  [7, 30].forEach(range => {
+    const btn = document.getElementById(range === 7 ? 'history7Tab' : 'history30Tab');
+    if (!btn) return;
+    const active = range === historyRange;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+  renderHistoryChart();
+}
+
+function historyValueFor(snapshot, metric, city) {
+  if (metric === 'gold21') {
+    const price = snapshot.gold && snapshot.gold['21'] && snapshot.gold['21'].price;
+    return validPositive(price) ? price : null;
+  }
+  if (metric === 'gold18') {
+    const price = snapshot.gold && snapshot.gold['18'] && snapshot.gold['18'].price;
+    return validPositive(price) ? price : null;
+  }
+  const ratesMap = snapshot.rates && typeof snapshot.rates === 'object' ? snapshot.rates : null;
+  if (!ratesMap) return null;
+  if (city) {
+    const exact = ratesMap[city];
+    if (exact && validPositive(exact.price)) return exact.price;
+    const key = Object.keys(ratesMap).find(name => name.includes(city));
+    if (key && validPositive(ratesMap[key] && ratesMap[key].price)) return ratesMap[key].price;
+    return null;
+  }
+  const damascus = ratesMap['دمشق'];
+  if (damascus && validPositive(damascus.price)) return damascus.price;
+  const firstKey = Object.keys(ratesMap).find(name => validPositive(ratesMap[name] && ratesMap[name].price));
+  return firstKey ? ratesMap[firstKey].price : null;
+}
+
+function getHistoryPoints(metric, city) {
+  if (!historySnapshots.length) return [];
+  const latestDate = historySnapshots[historySnapshots.length - 1].date;
+  const cutoffDate = new Date(`${latestDate}T00:00:00Z`);
+  cutoffDate.setUTCDate(cutoffDate.getUTCDate() - (historyRange - 1));
+  const cutoff = cutoffDate.toISOString().slice(0, 10);
+  return historySnapshots
+    .filter(snapshot => snapshot.date >= cutoff && snapshot.date <= latestDate)
+    .map(snapshot => ({date: snapshot.date, value: toDisplayAmount(historyValueFor(snapshot, metric, city))}))
+    .filter(point => validPositive(point.value));
+}
+
+function historySeriesLabel(metric, city) {
+  if (metric === 'gold21') return 'الذهب عيار 21';
+  if (metric === 'gold18') return 'الذهب عيار 18';
+  return city ? `الدولار — ${city}` : `الدولار — ${ALL_CITIES_LABEL}`;
+}
+
+function renderHistoryChart() {
+  const card = document.getElementById('historyCard');
+  const chart = document.getElementById('historyChart');
+  const summaryEl = document.getElementById('historySummary');
+  if (!card || !chart) return;
+  const city = getSelectedCity();
+  const unit = baseCurrencySymbol();
+  const seriesLabel = historySeriesLabel(historyMetric, city);
+  const points = getHistoryPoints(historyMetric, city);
+  chart.setAttribute('aria-label', `مخطط ${seriesLabel} خلال آخر ${historyRange} يومًا`);
+  if (points.length < 2) {
+    card.classList.add('is-compact');
+    if (points.length === 0) {
+      chart.innerHTML = '<div class="chart-empty"><span>لا تتوفر لقطات تاريخية كافية بعد</span><span class="chart-empty-badge">قيد التجميع</span></div>';
+      if (summaryEl) summaryEl.innerText = `لا تتوفر بيانات تاريخية كافية لـ ${seriesLabel} خلال آخر ${historyRange} يومًا.`;
+    } else {
+      const singleDate = formatSnapshotDate(points[0].date);
+      const singleVal = `${formatDisplayPrice(points[0].value)} ${unit}`;
+      chart.innerHTML = `<div class="chart-empty"><span>لقطة واحدة محفوظة (${escapeHTML(singleDate)}) — يلزم نقطتان لرسم الاتجاه</span><span class="chart-empty-badge">${escapeHTML(singleVal)}</span></div>`;
+      if (summaryEl) summaryEl.innerText = `${seriesLabel}: ${singleVal} بتاريخ ${singleDate}، ويلزم نقطتان على الأقل لرسم المخطط.`;
+    }
+    return;
+  }
+  card.classList.remove('is-compact');
+  const width = Math.max(260, Math.round(chart.clientWidth || 320));
+  const height = 210;
+  const left = 62;
+  const right = width - 12;
+  const top = 16;
+  const bottom = 160;
+  let min = Math.min(...points.map(point => point.value));
+  let max = Math.max(...points.map(point => point.value));
+  if (min === max) {
+    const padding = Math.max(Math.abs(min) * 0.02, 1);
+    min -= padding;
+    max += padding;
+  }
+  const spanX = right - left;
+  const coords = points.map((point, index) => ({
+    date: point.date,
+    value: point.value,
+    x: left + (index * spanX) / (points.length - 1),
+    y: bottom - ((point.value - min) * (bottom - top)) / (max - min)
+  }));
+  const line = coords.map((point, index) => `${index ? 'L' : 'M'} ${point.x.toFixed(1)} ${point.y.toFixed(1)}`).join(' ');
+  const area = `${line} L ${coords[coords.length - 1].x.toFixed(1)} ${bottom} L ${coords[0].x.toFixed(1)} ${bottom} Z`;
+  const grid = Array.from({length: 4}, (_, index) => {
+    const y = top + (index * (bottom - top)) / 3;
+    const value = max - (index * (max - min)) / 3;
+    return `<line class="chart-grid" x1="${left}" y1="${y.toFixed(1)}" x2="${right}" y2="${y.toFixed(1)}"></line><text class="chart-axis-label" x="${left - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end">${formatDisplayPrice(value)}</text>`;
+  }).join('');
+  const radius = points.length > 16 ? 2.5 : 3.5;
+  const circles = coords.map(point => `<circle class="chart-point" cx="${point.x.toFixed(1)}" cy="${point.y.toFixed(1)}" r="${radius}"></circle>`).join('');
+  const firstDate = formatSnapshotDate(points[0].date);
+  const lastDate = formatSnapshotDate(points[points.length - 1].date);
+  const firstVal = points[0].value;
+  const lastVal = points[points.length - 1].value;
+  const diff = lastVal - firstVal;
+  const pct = firstVal > 0 ? (Math.abs(diff) / firstVal) * 100 : 0;
+  let deltaHtml = '<span>بدون تغيير خلال الفترة</span>';
+  if (diff !== 0) {
+    const up = diff > 0;
+    deltaHtml = `<span>التغير خلال الفترة: <span class="${up ? 'up' : 'down'}">${up ? '▲' : '▼'} ${up ? '+' : '-'}${formatDisplayPrice(Math.abs(diff))} ${escapeHTML(unit)} (${formatNumber(pct, 2)}%)</span></span>`;
+  }
+  const latestText = `${formatDisplayPrice(lastVal)} ${unit}`;
+  chart.innerHTML = `<svg viewBox="0 0 ${width} ${height}" width="100%" height="${height}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" style="stop-color: var(--primary); stop-opacity: .3"></stop><stop offset="100%" style="stop-color: var(--primary); stop-opacity: 0"></stop></linearGradient></defs>${grid}<path class="chart-area" d="${area}"></path><path class="chart-line" d="${line}"></path>${circles}</svg><div class="history-foot"><span>${escapeHTML(firstDate)}</span><strong class="history-latest">${escapeHTML(latestText)}</strong><span>${escapeHTML(lastDate)}</span></div><div class="history-delta">${deltaHtml}</div>`;
+  if (summaryEl) {
+    const changeText = diff === 0
+      ? 'دون تغيير'
+      : `${diff > 0 ? 'بارتفاع' : 'بانخفاض'} ${formatDisplayPrice(Math.abs(diff))} ${unit} (${formatNumber(pct, 2)}%)`;
+    summaryEl.innerText = `${seriesLabel} خلال آخر ${historyRange} يومًا: بدأت القيمة من ${formatDisplayPrice(firstVal)} ${unit} بتاريخ ${firstDate} ووصلت إلى ${formatDisplayPrice(lastVal)} ${unit} بتاريخ ${lastDate}، ${changeText}.`;
+  }
+}
+
+/* ===== Currency rates & converter UI ===== */
+function renderCurrencyCards() {
+  const container = document.getElementById('fxCards');
+  if (!container) return;
+  const unit = baseCurrencySymbol();
+  const selectedRate = getCityRate(getSelectedCity());
+  const usdEntry = state.currencies && state.currencies.USD;
+  const entries = [
+    {label: 'دولار أمريكي', raw: selectedRate || usdEntry, updatedAt: usdEntry && usdEntry.updated_at},
+    {label: 'يورو', raw: state.currencies && state.currencies.EUR},
+    {label: 'ليرة تركية', raw: state.currencies && state.currencies.TRY}
+  ];
+  const cards = entries.map(entry => {
+    const raw = entry.raw;
+    if (!raw) return '';
+    const sellRaw = raw.p !== undefined && raw.p !== null ? raw.p : raw.sell;
+    const sell = toDisplayValid(sellRaw);
+    if (!sell) return '';
+    const buy = validPositive(raw.buy) ? toDisplayValid(raw.buy) : null;
+    const old = validPositive(raw.old) ? toDisplayValid(raw.old) : null;
+    const change = formatGoldChange(sell, old);
+    const changeHtml = change
+      ? `<span class="fx-change ${change.up ? 'up' : 'down'}">${escapeHTML(change.text)}</span>`
+      : '';
+    const priceText = formatDisplayPrice(sell);
+    const buyText = buy ? formatDisplayPrice(buy) : '';
+    const updatedAt = entry.updatedAt || raw.updated_at;
+    const updatedHtml = updatedAt
+      ? `<span class="fx-updated">آخر تحديث: ${escapeHTML(formatDateTime(updatedAt))}</span>`
+      : '';
+    const aria = `${entry.label}: المبيع ${priceText} ${unit}${buyText ? `، الشراء ${buyText} ${unit}` : ''}${change ? `، ${change.aria}` : ''}`;
+    return `<div class="fx-card" role="group" aria-label="${escapeHTML(aria)}">
+      <div class="fx-head">
+        <span class="fx-name">${entry.label}</span>
+        ${changeHtml}
+      </div>
+      <div class="fx-prices">
+        <strong class="fx-sell">${priceText}</strong>
+        <span class="fx-unit">${unit}</span>
+      </div>
+      ${buyText ? `<span class="fx-buy">الشراء: ${buyText} ${unit}</span>` : ''}
+      ${updatedHtml}
+    </div>`;
+  }).join('');
+  container.innerHTML = cards;
+  container.hidden = !cards;
+}
+
+function availableCurrencyCodes() {
+  const codes = ['USD', 'SYP_NEW', 'SYP_OLD'];
+  ['EUR', 'TRY'].forEach(code => {
+    const currency = state.currencies && state.currencies[code];
+    if (currency && validPositive(currency.sell)) codes.push(code);
+  });
+  return codes;
+}
+
+function renderCurrencyOptions() {
+  const fromSelect = document.getElementById('convFrom');
+  const toSelect = document.getElementById('convTo');
+  if (!fromSelect || !toSelect) return;
+  const prevFrom = fromSelect.value || 'USD';
+  const prevTo = toSelect.value || getBaseCurrency();
+  const codes = availableCurrencyCodes();
+  const optionsHtml = codes.map(code =>
+    `<option value="${escapeHTML(code)}">${escapeHTML(CURRENCIES[code].optionLabel || `${CURRENCIES[code].label} (${CURRENCIES[code].symbol})`)}</option>`
+  ).join('');
+  fromSelect.innerHTML = optionsHtml;
+  toSelect.innerHTML = optionsHtml;
+  fromSelect.value = codes.includes(prevFrom) ? prevFrom : 'USD';
+  if (codes.includes(prevTo) && prevTo !== fromSelect.value) {
+    toSelect.value = prevTo;
+  } else {
+    toSelect.value = fromSelect.value === getBaseCurrency() ? 'USD' : getBaseCurrency();
+  }
+}
+
+function renderGoldKaratOptions() {
+  const select = document.getElementById('goldKarat');
+  if (!select) return;
+  const prev = select.value || '21';
+  const karats = ['21', '18'];
+  if (getGoldPrice('24')) karats.push('24');
+  select.innerHTML = karats.map(karat => `<option value="${karat}">${karat} قيراط</option>`).join('');
+  select.value = karats.includes(prev) ? prev : '21';
+}
+
+function updateConverter() {
+  const resultEl = document.getElementById('convResult');
+  const noteEl = document.getElementById('convNote');
+  if (!resultEl || !noteEl) return;
+  const amountRaw = document.getElementById('convAmount').value;
+  const from = document.getElementById('convFrom').value;
+  const to = document.getElementById('convTo').value;
+  const amount = amountRaw === '' ? NaN : Number(amountRaw);
+  const ctx = currencyContext();
+  if (!Number.isFinite(amount) || amount < 0) {
+    resultEl.textContent = '—';
+    noteEl.textContent = 'أدخل مبلغاً صحيحاً (صفر أو أكثر) لعرض التحويل';
+    return;
+  }
+  const converted = convertCurrency(amount, from, to, ctx);
+  if (converted === null) {
+    resultEl.textContent = '—';
+    noteEl.textContent = 'سعر الصرف المطلوب غير متوفر حالياً';
+    return;
+  }
+  resultEl.textContent = formatMoney(converted, to);
+  const unitRate = convertCurrency(1, from, to, ctx);
+  noteEl.textContent = unitRate === null ? '' : `1 ${CURRENCIES[from].symbol} = ${formatMoney(unitRate, to)}`;
+}
+
+function swapCurrencies() {
+  const fromSelect = document.getElementById('convFrom');
+  const toSelect = document.getElementById('convTo');
+  if (!fromSelect || !toSelect) return;
+  const tmp = fromSelect.value;
+  fromSelect.value = toSelect.value;
+  toSelect.value = tmp;
+  updateConverter();
+}
+
+function syncQuickFromUsd() {
+  const uEl = document.getElementById('uIn');
+  const sEl = document.getElementById('sIn');
+  if (!uEl || !sEl) return;
+  const raw = uEl.value;
+  if (raw === '') {
+    sEl.value = '';
+    return;
+  }
+  const converted = convertCurrency(Number(raw), 'USD', getBaseCurrency(), currencyContext());
+  sEl.value = converted === null ? '' : String(roundTo(converted, 0));
+}
+
+function syncQuickFromSyp() {
+  const uEl = document.getElementById('uIn');
+  const sEl = document.getElementById('sIn');
+  if (!uEl || !sEl) return;
+  const raw = sEl.value;
+  if (raw === '') {
+    uEl.value = '';
+    return;
+  }
+  const converted = convertCurrency(Number(raw), getBaseCurrency(), 'USD', currencyContext());
+  uEl.value = converted === null ? '' : roundTo(converted, 2).toFixed(2);
+}
+
+function updateQuickConverter() {
+  const uEl = document.getElementById('uIn');
+  const sEl = document.getElementById('sIn');
+  if (!uEl || !sEl) return;
+  if (uEl.value !== '') syncQuickFromUsd();
+  else if (sEl.value !== '') syncQuickFromSyp();
+}
+
+/* ===== Gold calculator ===== */
+function readGoldInput() {
+  const karat = document.getElementById('goldKarat').value;
+  const weightRaw = document.getElementById('goldWeight').value;
+  const feeRaw = document.getElementById('craftFee').value;
+  const weight = weightRaw === '' ? NaN : Number(weightRaw);
+  const fee = feeRaw === '' ? NaN : Number(feeRaw);
+  const gold = getGoldPrice(karat);
+  const usdDisplay = getDisplayUsdRate();
+  if (!gold || !validPositive(gold.p) || !validPositive(usdDisplay)) return null;
+  if (!Number.isFinite(weight) || weight <= 0 || !Number.isFinite(fee) || fee < 0) return null;
+  const unitPrice = toDisplayValid(gold.p);
+  if (!unitPrice) return null;
+  const totalSyp = roundTo((unitPrice + fee) * weight, 0);
+  const totalUsd = roundTo(totalSyp / usdDisplay, 2);
+  return {
+    karat,
+    gold: {
+      p: unitPrice,
+      old: validPositive(gold.old) ? toDisplayAmount(gold.old) : null,
+      buy: validPositive(gold.buy) ? toDisplayAmount(gold.buy) : null
+    },
+    weight,
+    fee,
+    totalSyp,
+    totalUsd,
+    usdRate: usdDisplay
+  };
+}
+
+function updateGoldCalculator() {
+  const karat = document.getElementById('goldKarat').value;
+  const gold = getGoldPrice(karat);
+  const displayGoldPrice = gold && validPositive(gold.p) ? toDisplayValid(gold.p) : null;
+  const est = readGoldInput();
+  const unit = baseCurrencySymbol();
+  const unitEl = document.getElementById('goldUnitPrice');
+  const craftEl = document.getElementById('goldCraftCost');
+  const weightEl = document.getElementById('goldWeightValue');
+  const totalEl = document.getElementById('goldTotal');
+  if (!unitEl || !craftEl || !weightEl || !totalEl) return;
+  if (!est) {
+    unitEl.innerText = displayGoldPrice
+      ? `سعر الغرام (${karat}): ${formatDisplayPrice(displayGoldPrice)} ${unit}`
+      : 'سعر الغرام: —';
+    craftEl.innerText = 'المصنعية للغرام: —';
+    weightEl.innerText = 'الوزن: —';
+    if (!displayGoldPrice) totalEl.innerText = 'سعر هذا العيار غير متوفر حالياً';
+    else if (!validPositive(getDisplayUsdRate())) totalEl.innerText = 'سعر صرف الدولار غير متوفر حالياً';
+    else totalEl.innerText = 'أدخل الوزن والمصنعية لحساب السعر';
+    return;
+  }
+  const weightDigits = Number.isInteger(est.weight) ? 0 : 2;
+  unitEl.innerText = `سعر الغرام (${karat}): ${formatDisplayPrice(est.gold.p)} ${unit}`;
+  craftEl.innerText = `المصنعية للغرام: ${formatNumber(est.fee)} ${unit}`;
+  weightEl.innerText = `الوزن: ${formatNumber(est.weight, weightDigits)} غرام`;
+  totalEl.innerText = `الإجمالي: ${formatNumber(est.totalSyp)} ${unit} | $ ${formatNumber(est.totalUsd, 2)}`;
+}
+
+function buildGoldReport() {
+  const est = readGoldInput();
+  if (!est) return null;
+  const unit = baseCurrencySymbol();
+  const weightDigits = Number.isInteger(est.weight) ? 0 : 2;
+  return [
+    `🟡 تقدير سعر ذهب عيار ${est.karat}`,
+    `سعر الغرام: ${formatDisplayPrice(est.gold.p)} ${unit}`,
+    `المصنعية للغرام: ${formatNumber(est.fee)} ${unit}`,
+    `الوزن: ${formatNumber(est.weight, weightDigits)} غرام`,
+    `الإجمالي: ${formatNumber(est.totalSyp)} ${unit} | $ ${formatNumber(est.totalUsd, 2)}`,
+    `سعر صرف الدولار المعتمد: ${formatDisplayPrice(est.usdRate)} ${unit}`,
+    '— ليرتنا'
+  ].join('\n');
+}
+
+function copyGoldEstimate() {
+  const report = buildGoldReport();
+  if (!report) {
+    showToast('أدخل العيار والوزن والمصنعية أولاً');
+    return;
+  }
+  copyTextSafe(report, 'تم نسخ تقدير السعر', 'تعذر النسخ؛ تحقق من صلاحيات الحافظة');
+}
+
+function shareGoldEstimate() {
+  const report = buildGoldReport();
+  if (!report) {
+    showToast('أدخل العيار والوزن والمصنعية أولاً');
+    return;
+  }
+  if (navigator.share) {
+    navigator.share({text: report}).catch(error => {
+      if (error && error.name === 'AbortError') return;
+      copyTextSafe(report, 'تم نسخ تقدير السعر', 'تعذر النسخ؛ تحقق من صلاحيات الحافظة');
+    });
+  } else {
+    copyTextSafe(report, 'تم نسخ تقدير السعر', 'تعذر النسخ؛ تحقق من صلاحيات الحافظة');
+  }
+}
+
+function toggleDark() {
+  const isLight = document.body.classList.toggle('light-mode');
+  safeSetStorage('dark', isLight ? '0' : '1');
+  renderThemeButton(isLight);
+}
+
+/* ===== Table, categories & search ===== */
+function renderCats() {
+  const container = document.getElementById('catBtns');
+  if (!container) return;
+  if (curCat !== 'الكل' && curCat !== FAVORITES_FILTER && !CATEGORIES.includes(curCat)) curCat = 'الكل';
+  const buttons = [];
+  const allActive = curCat === 'الكل';
+  buttons.push(`<button class="cat-btn${allActive ? ' active' : ''}" type="button" data-category="الكل" aria-pressed="${allActive}">الكل</button>`);
+  const favActive = curCat === FAVORITES_FILTER;
+  buttons.push(`<button class="cat-btn favorite-filter${favActive ? ' active' : ''}" type="button" data-category="${FAVORITES_FILTER}" aria-pressed="${favActive}">${ICON_STAR}<span>مفضلتي</span></button>`);
+  CATEGORIES.forEach(category => {
+    const active = category === curCat;
+    buttons.push(`<button class="cat-btn${active ? ' active' : ''}" type="button" data-category="${escapeHTML(category)}" aria-pressed="${active}">${escapeHTML(category)}</button>`);
+  });
+  container.innerHTML = buttons.join('');
+}
+
+function renderTable(list) {
+  const tbody = document.getElementById('tBody');
+  if (!tbody) return;
+  if (!list.length) {
+    const hasAny = getVisibleItems().length > 0 || state.items.length > 0;
+    const message = hasAny ? 'لا توجد نتائج مطابقة للبحث أو التصنيف' : 'لا تتوفر أسعار معروضة حالياً';
+    tbody.innerHTML = `<tr><td class="empty-cell" colspan="3">${message}</td></tr>`;
+    return;
+  }
+  const currencyUnit = baseCurrencySymbol();
+  const usdDisplay = getDisplayUsdRate();
+  tbody.innerHTML = list.map(item => {
+    const key = itemKey(item);
+    const isFavorite = favorites.has(key);
+    const price = toDisplayValid(item.p);
+    const oldPrice = validPositive(item.old) ? toDisplayValid(item.old) : null;
+    const buyPrice = validPositive(item.buy) ? toDisplayValid(item.buy) : null;
+    const unit = item.unit ? `<span class="item-unit">${escapeHTML(item.unit)}</span>` : '';
+    const cityTag = item.city ? `<span class="item-unit">${escapeHTML(item.city)}</span>` : '';
+    const buyLine = buyPrice
+      ? `<div class="item-unit">الشراء: ${formatDisplayPrice(buyPrice)} ${escapeHTML(currencyUnit)}</div>`
+      : '';
+    const usdValue = price && validPositive(usdDisplay)
+      ? `<div class="p-usd">$ ${formatNumber(price / usdDisplay, 2)}</div>`
+      : '<div class="p-usd">$ —</div>';
+    const badge = productBadge(item);
+    return `<tr><td class="item-cell"><div class="item-name"><span class="item-emoji ${badge.cls}" aria-hidden="true">${badge.svg}</span><div class="item-title-wrap"><span>${escapeHTML(item.n)}</span>${unit}${cityTag}</div><button class="favorite-toggle ${isFavorite ? 'is-active' : ''}" type="button" data-favorite-key="${escapeHTML(key)}" aria-label="${isFavorite ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'}" aria-pressed="${isFavorite}">${ICON_STAR}</button></div></td><td class="cat-cell">${escapeHTML(item.c || '')}</td><td class="p-syp"><div>${formatDisplayPrice(price)} <span class="price-unit">${escapeHTML(currencyUnit)}</span> ${priceChangeMarkup(price, oldPrice)}</div>${buyLine}${usdValue}</td></tr>`;
+  }).join('');
+}
+
+function priceChangeMarkup(price, oldPrice) {
+  if (!validPositive(price) || !validPositive(oldPrice) || roundTo(Math.abs(price - oldPrice), 2) <= 0) return '';
+  const isUp = price > oldPrice;
+  return `<span class="price-change ${isUp ? 'price-up' : 'price-down'}">${isUp ? '🔺 +' : '🔻 -'}${formatDisplayPrice(Math.abs(price - oldPrice))}</span>`;
+}
+
+function productBadge(item) {
+  const text = `${item.n} ${item.c}`;
+  if (/ذهب|عيار|فضة|أونصة|ليرة ذهبية/.test(text)) {
+    return {
+      cls: 'is-gold',
+      svg: '<svg class="ui-icon" viewBox="0 0 24 24"><circle cx="8" cy="8" r="5"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/></svg>'
+    };
+  }
+  if (/دولار|الصرف/.test(text)) {
+    return {
+      cls: 'is-fx',
+      svg: '<svg class="ui-icon" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>'
+    };
+  }
+  if (/ليرة|نقد/.test(text)) {
+    return {
+      cls: 'is-fx',
+      svg: '<svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/></svg>'
+    };
+  }
+  if (/سكر|رز|طحين|قمح|برغل|عدس|حمص|فاصولياء|فريكة|فول|سميد/.test(text)) {
+    return {
+      cls: '',
+      svg: '<svg class="ui-icon" viewBox="0 0 24 24"><path d="M2 22 16 8"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/></svg>'
+    };
+  }
+  if (/زيت|سمن|حليب|لبن|لبنة|جبنة/.test(text)) {
+    return {
+      cls: '',
+      svg: '<svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>'
+    };
+  }
+  if (/قهوة|شاي/.test(text)) {
+    return {
+      cls: '',
+      svg: '<svg class="ui-icon" viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>'
+    };
+  }
+  if (/لحم|دجاج|سمك|شرحات|جوانح/.test(text)) {
+    return {
+      cls: '',
+      svg: '<svg class="ui-icon" viewBox="0 0 24 24"><path d="M19.5 12.572l-7.5 7.428-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572"/></svg>'
+    };
+  }
+  if (/خضار|بندورة|بطاطا|بصل|خيار|كوسا|باذنجان|تفاح|برتقال|موز|بامية|ليمون/.test(text)) {
+    return {
+      cls: '',
+      svg: '<svg class="ui-icon" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>'
+    };
+  }
+  return {
+    cls: '',
+    svg: '<svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>'
+  };
+}
+
+function toggleFavorite(key) {
+  if (!key) return;
+  if (favorites.has(key)) favorites.delete(key);
+  else favorites.add(key);
+  safeSetStorage('favorites', JSON.stringify([...favorites]));
+  renderCats();
+  filter();
+}
+
+function filteredItems() {
+  const searchEl = document.getElementById('sBox');
+  const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+  return getVisibleItems().filter(item => {
+    const matchesCategory = curCat === FAVORITES_FILTER
+      ? favorites.has(itemKey(item))
+      : (curCat === 'الكل' || item.c === curCat);
+    if (!matchesCategory) return false;
+    if (!q) return true;
+    return item.n.toLowerCase().includes(q) || (item.c || '').toLowerCase().includes(q);
+  });
+}
+
+function filter() {
+  renderTable(filteredItems());
+}
+
+function updateCards() {
+  const selectedRate = refreshDerivedRate();
+  renderDollarCard(selectedRate);
+  renderGoldSection();
+  updateNewsTicker(selectedRate, getGoldPrice('21'), getGoldPrice('18'), getSelectedCity());
+}
+
+function renderAll() {
+  updateUnitLabels();
+  renderCurrencyOptions();
+  renderGoldKaratOptions();
+  updateCards();
+  renderCurrencyCards();
+  renderCats();
+  filter();
+  updateConverter();
+  updateQuickConverter();
+  updateGoldCalculator();
+  renderHistoryChart();
+}
+
+/* ===== Report ===== */
+function copyReport() {
+  const city = getSelectedCity() || ALL_CITIES_LABEL;
+  const todayEl = document.getElementById('today');
+  const today = todayEl ? todayEl.innerText : '';
+  const selectedRate = getCityRate(getSelectedCity());
+  const g21 = getGoldPrice('21');
+  const g18 = getGoldPrice('18');
+  const unit = baseCurrencySymbol();
+  const lines = [`📊 *نشرة ليرتنا — ${city}*`, `📅 ${today}`, `💱 الأسعار بـ ${unit}`, ''];
+  const sell = selectedRate ? toDisplayValid(selectedRate.p) : null;
+  if (sell) {
+    const buy = validPositive(selectedRate.buy) ? toDisplayValid(selectedRate.buy) : null;
+    const buyPart = buy ? ` (شراء ${formatDisplayPrice(buy)})` : '';
+    lines.push(`💵 *صرف الدولار:* ${formatDisplayPrice(sell)} ${unit}${buyPart}`);
+  } else {
+    lines.push('💵 *صرف الدولار:* —');
+  }
+  const g21Price = g21 ? toDisplayValid(g21.p) : null;
+  const g18Price = g18 ? toDisplayValid(g18.p) : null;
+  lines.push(`🟡 *ذهب عيار 21:* ${g21Price ? `${formatDisplayPrice(g21Price)} ${unit}` : '—'}`);
+  lines.push(`🟡 *ذهب عيار 18:* ${g18Price ? `${formatDisplayPrice(g18Price)} ${unit}` : '—'}`);
+  ['EUR', 'TRY'].forEach(code => {
+    const currency = state.currencies && state.currencies[code];
+    const currencyPrice = currency ? toDisplayValid(currency.sell) : null;
+    if (currencyPrice) {
+      lines.push(`${code === 'EUR' ? '🇪🇺' : '🇹🇷'} *${CURRENCIES[code].label}:* ${formatDisplayPrice(currencyPrice)} ${unit}`);
+    }
+  });
+  const updated = safeGetStorage('cache_updated_at', '') || state.updated_at;
+  if (updated) lines.push('', `🕒 آخر تحديث: ${formatDateTime(updated)}`);
+  lines.push('— ليرتنا | الأسعار استرشادية');
+  copyTextSafe(lines.join('\n'), 'تم نسخ النشرة بنجاح!', 'تعذر النسخ؛ تحقق من صلاحيات الحافظة');
+}
+
+/* ===== Event binding & init ===== */
+function bindUI() {
+  const search = document.getElementById('sBox');
+  if (search) search.addEventListener('input', filter);
+  const convAmount = document.getElementById('convAmount');
+  const convFrom = document.getElementById('convFrom');
+  const convTo = document.getElementById('convTo');
+  const convSwap = document.getElementById('convSwap');
+  if (convAmount) convAmount.addEventListener('input', updateConverter);
+  if (convFrom) convFrom.addEventListener('change', updateConverter);
+  if (convTo) convTo.addEventListener('change', updateConverter);
+  if (convSwap) convSwap.addEventListener('click', swapCurrencies);
+  const uIn = document.getElementById('uIn');
+  const sIn = document.getElementById('sIn');
+  if (uIn) uIn.addEventListener('input', syncQuickFromUsd);
+  if (sIn) sIn.addEventListener('input', syncQuickFromSyp);
+  ['goldKarat', 'goldWeight', 'craftFee'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', updateGoldCalculator);
+    el.addEventListener('change', updateGoldCalculator);
+  });
+  const tBody = document.getElementById('tBody');
+  if (tBody) {
+    tBody.addEventListener('click', event => {
+      const button = event.target.closest('.favorite-toggle');
+      if (button) toggleFavorite(button.dataset.favoriteKey);
+    });
+  }
+  const catBtns = document.getElementById('catBtns');
+  if (catBtns) {
+    catBtns.addEventListener('click', event => {
+      const button = event.target.closest('.cat-btn[data-category]');
+      if (!button) return;
+      curCat = button.dataset.category;
+      renderCats();
+      filter();
+    });
+  }
+  const goldKaratRow = document.getElementById('goldKaratRow');
+  if (goldKaratRow) {
+    goldKaratRow.addEventListener('click', event => {
+      const card = event.target.closest('.gold-karat-card[data-gold-karat]');
+      if (card) selectGoldKarat(card.dataset.goldKarat);
+    });
+  }
+  document.querySelectorAll('.bottom-nav .nav-tab').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+  const baseToggle = document.getElementById('baseToggle');
+  if (baseToggle) baseToggle.addEventListener('click', toggleBaseCurrency);
+  bindPullToRefresh();
+  window.addEventListener('online', () => {
+    setSyncStatus('loading', 'عاد الاتصال — جاري التحديث...');
+    fetchPrices();
+  });
+  window.addEventListener('offline', () => {
+    const hasCached = state.items.length > 0 || state.rates.length > 0;
+    setSyncStatus('error', hasCached ? 'لا يوجد اتصال — يتم عرض آخر بيانات محفوظة' : 'لا يوجد اتصال بالإنترنت');
+  });
+  window.addEventListener('resize', () => {
+    clearTimeout(chartResizeTimer);
+    chartResizeTimer = setTimeout(renderHistoryChart, 180);
+  });
+}
+
+function init() {
+  const todayEl = document.getElementById('today');
+  if (todayEl) {
+    todayEl.innerText = new Date().toLocaleDateString('ar-SY', {weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'});
+  }
+  const isLight = safeGetStorage('dark', '1') === '0';
+  if (isLight) document.body.classList.add('light-mode');
+  renderThemeButton(isLight);
+  bindUI();
+  const savedCity = safeGetStorage('city', null);
+  populateCitySelect(savedCity === null ? undefined : savedCity);
+  const cachedRaw = safeParseJSON(safeGetStorage('cache_prices', ''), null);
+  if (cachedRaw) {
+    try {
+      const normalized = normalizePrices(cachedRaw);
+      applyNormalizedState(normalized, {persist: false});
+    } catch (error) {
+      renderAll();
+    }
+  } else {
+    updateDataTimestamp();
+    renderAll();
+  }
+  loadPriceHistory();
+  fetchPrices();
+}
+
+init();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
