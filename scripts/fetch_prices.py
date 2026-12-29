@@ -45,6 +45,7 @@ import argparse
 import contextlib
 import csv
 import fcntl
+import hashlib
 import io
 import json
 import logging
@@ -54,6 +55,7 @@ import re
 import sys
 import tempfile
 import time
+import unicodedata
 from copy import deepcopy
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -85,6 +87,8 @@ PRICES_SY_NEW_SCALE_LIMIT = 1_000
 MAX_PRICE = 1_000_000_000
 MAX_CHANGE_RATIO = 0.50
 HISTORY_MAX_SNAPSHOTS = 365
+SOURCE_NAMES = ("sp-today.com", "prices.sy", "google-sheets")
+SOURCES_META_STALE_AFTER = 3
 
 SP_TODAY_BASE = "https://sp-today.com"
 SP_TODAY_CURRENCY_PAGES = {
@@ -290,6 +294,76 @@ def _plausible_change(new_value: int | float, old_value: object) -> bool:
     return abs(float(new_value) - float(old_value)) / float(old_value) <= MAX_CHANGE_RATIO
 
 
+def evaluate_price_jump(new_value: object, reference: object) -> dict:
+    """Return whether a candidate price is within the allowed reference range."""
+    if not _valid_price(new_value) or not _valid_price(reference):
+        return {"ok": True, "change_pct": None}
+    change_pct = abs(float(new_value) - float(reference)) / float(reference) * 100
+    return {
+        "ok": change_pct <= MAX_CHANGE_RATIO * 100,
+        "change_pct": change_pct,
+    }
+
+
+def get_latest_history_reference(history: dict | None, section: str, key: str,
+                                 exclude_date: str | None = None) -> dict | None:
+    """Get the newest valid archived price, excluding a given date."""
+    if not isinstance(history, dict) or not isinstance(history.get("snapshots"), list):
+        return None
+    snapshots = [
+        snapshot for snapshot in history["snapshots"]
+        if isinstance(snapshot, dict)
+        and _valid_date_str(snapshot.get("date"))
+        and (exclude_date is None or snapshot["date"] != exclude_date)
+    ]
+    for snapshot in sorted(snapshots, key=lambda value: value["date"], reverse=True):
+        section_data = snapshot.get(section)
+        entry = section_data.get(key) if isinstance(section_data, dict) else None
+        if not isinstance(entry, dict):
+            continue
+        value = entry.get("price") if section == "rates" or section == "gold" else entry.get("sell")
+        if _valid_price(value):
+            return {"value": value, "date": snapshot["date"], "source": "history"}
+    return None
+
+
+def _record_rejection(rejected: list[dict] | None, label: str, value: object,
+                      reference: dict | None, reason: str,
+                      change_pct: float | None = None) -> None:
+    reference_value = reference.get("value") if isinstance(reference, dict) else None
+    reference_date = reference.get("date") if isinstance(reference, dict) else None
+    details = (
+        f"PRICE_REJECTED: {label}: {reason}; value={value}; "
+        f"reference={reference_value if reference_value is not None else 'none'}"
+    )
+    if reference_date:
+        details += f" ({reference_date})"
+    if change_pct is not None:
+        details += f"; change={change_pct:.2f}%"
+    logging.warning("%s", details)
+    if rejected is not None:
+        rejected.append({
+            "label": label,
+            "value": value,
+            "reference": reference_value,
+            "reference_date": reference_date,
+            "change_pct": change_pct,
+            "reason": reason,
+        })
+
+
+def _accept_price_change(value: object, reference_value: object,
+                         rejected: list[dict] | None, label: str) -> bool:
+    jump = evaluate_price_jump(value, reference_value)
+    if not jump["ok"]:
+        _record_rejection(
+            rejected, label, value,
+            {"value": reference_value, "source": "current"},
+            "تغيّر شاذ يتجاوز 50%", jump["change_pct"],
+        )
+    return jump["ok"]
+
+
 def _validate_old_change(prefix: str, current: object, old_value: object,
                          errors: list[str]) -> None:
     """يتأكد من أن السعر الحالي لا يبتعد عن السابق بأكثر من الحد المسموح."""
@@ -345,7 +419,7 @@ class RunLock:
 
     def __init__(self) -> None:
         self._handle = None
-        self._path = Path(tempfile.gettempdir()) / "liratna-fetch-prices.lock"
+        self._path = PROJECT_ROOT / ".fetch.lock"
 
     def __enter__(self) -> "RunLock":
         self._handle = open(self._path, "a+", encoding="utf-8")
@@ -885,7 +959,138 @@ def _skeleton_prices() -> dict:
             "prices.sy": "failed",
             "google-sheets": "failed",
         },
+        "sources_meta": {
+            name: {
+                "status": "error",
+                "last_ok_at": None,
+                "last_hash": None,
+                "stale_runs": 0,
+            }
+            for name in SOURCE_NAMES
+        },
     }
+
+
+def slugify_ar(value: object) -> str:
+    """Create a stable Arabic-friendly slug from a display value."""
+    text = unicodedata.normalize("NFKD", str(value or ""))
+    text = "".join(char for char in text if not unicodedata.combining(char))
+    text = text.translate(str.maketrans({
+        "أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا",
+        "ؤ": "و", "ئ": "ي", "ى": "ي", "ـ": "",
+    })).lower()
+    slug = re.sub(r"[^\w]+", "-", text, flags=re.UNICODE).strip("-_")
+    return slug or "item"
+
+
+def _ensure_identifiers(items: list[dict], rates: list[dict]) -> None:
+    used_slugs: set[str] = set()
+    used_ids: set[str] = set()
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        base = slugify_ar(item.get("n"))
+        slug = item.get("slug")
+        if not isinstance(slug, str) or not slug or slug in used_slugs:
+            slug = base
+            city_suffix = slugify_ar(item.get("city")) if item.get("city") else ""
+            category_suffix = slugify_ar(item.get("c")) if item.get("c") else ""
+            for suffix in (city_suffix, category_suffix):
+                if slug in used_slugs and suffix:
+                    slug = f"{base}-{suffix}"
+            candidate = slug
+            suffix_number = 2
+            while slug in used_slugs:
+                slug = f"{candidate}-{suffix_number}"
+                suffix_number += 1
+            item["slug"] = slug
+        used_slugs.add(slug)
+
+        identifier = item.get("id")
+        if not isinstance(identifier, str) or not identifier or identifier in used_ids:
+            identifier = f"item-{slug}"
+            candidate = identifier
+            suffix_number = 2
+            while identifier in used_ids:
+                identifier = f"{candidate}-{suffix_number}"
+                suffix_number += 1
+            item["id"] = identifier
+        used_ids.add(identifier)
+
+    used_rate_ids: set[str] = set()
+    for rate in rates:
+        if not isinstance(rate, dict):
+            continue
+        identifier = rate.get("id")
+        city = slugify_ar(rate.get("city"))
+        if not isinstance(identifier, str) or not identifier or identifier in used_rate_ids:
+            identifier = f"rate-{city}"
+            candidate = identifier
+            suffix_number = 2
+            while identifier in used_rate_ids:
+                identifier = f"{candidate}-{suffix_number}"
+                suffix_number += 1
+            rate["id"] = identifier
+        used_rate_ids.add(identifier)
+
+
+def _source_payload_hash(result: SourceResult) -> str:
+    stable_items = sorted(
+        result.items,
+        key=lambda item: json.dumps(item, ensure_ascii=False, sort_keys=True),
+    )
+    stable_rates = sorted(
+        result.rates,
+        key=lambda rate: json.dumps(rate, ensure_ascii=False, sort_keys=True),
+    )
+    payload = {
+        "items": stable_items,
+        "rates": stable_rates,
+        "currencies": result.currencies,
+        "gold": result.gold,
+    }
+    encoded = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
+
+
+def _update_sources_meta(prices: dict, results: dict[str, SourceResult],
+                         attempt_iso: str) -> None:
+    previous_meta = prices.get("sources_meta")
+    if not isinstance(previous_meta, dict):
+        previous_meta = {}
+    metadata = {}
+    for name in SOURCE_NAMES:
+        previous = previous_meta.get(name)
+        if not isinstance(previous, dict):
+            previous = {}
+        stale_runs = previous.get("stale_runs")
+        if isinstance(stale_runs, bool) or not isinstance(stale_runs, int) or stale_runs < 0:
+            stale_runs = 0
+        result = results[name]
+        succeeded = result.status in ("ok", "partial") and bool(
+            result.items or result.rates or result.currencies or result.gold
+        )
+        if succeeded:
+            current_hash = _source_payload_hash(result)
+            if current_hash == previous.get("last_hash"):
+                stale_runs += 1
+            else:
+                stale_runs = 0
+            metadata[name] = {
+                "status": "stale" if stale_runs >= SOURCES_META_STALE_AFTER else "ok",
+                "last_ok_at": attempt_iso,
+                "last_hash": current_hash,
+                "stale_runs": stale_runs,
+            }
+        else:
+            metadata[name] = {
+                "status": "error",
+                "last_ok_at": normalize_iso_syria(previous.get("last_ok_at")),
+                "last_hash": previous.get("last_hash")
+                if isinstance(previous.get("last_hash"), str) else None,
+                "stale_runs": stale_runs,
+            }
+    prices["sources_meta"] = metadata
 
 
 def _find_item_index(items: list[dict], name: str, city: str | None) -> int:
@@ -921,7 +1126,9 @@ def _migrate_prices_sy_scale(items: list[dict]) -> int:
     return migrated
 
 
-def _merge_item(items: list[dict], incoming: dict, source_label: str) -> bool:
+def _merge_item(items: list[dict], incoming: dict, source_label: str,
+                reference: dict | None = None,
+                rejected: list[dict] | None = None) -> bool:
     name = incoming.get("n")
     city = incoming.get("city")
     price = parse_positive_number(incoming.get("p"))
@@ -934,6 +1141,17 @@ def _merge_item(items: list[dict], incoming: dict, source_label: str) -> bool:
 
     idx = _find_item_index(items, name, city)
     if idx < 0:
+        reference = reference or (
+            {"value": incoming.get("old"), "source": "old"}
+            if _valid_price(incoming.get("old")) else None
+        )
+        jump = evaluate_price_jump(price, reference.get("value") if reference else None)
+        if not jump["ok"]:
+            _record_rejection(
+                rejected, f"{source_label} / {name} ({city or 'عام'})", price,
+                reference, "تغيّر شاذ يتجاوز 50%", jump["change_pct"],
+            )
+            return False
         item = {
             "n": name.strip(),
             "c": (incoming.get("c") or "").strip(),
@@ -950,10 +1168,18 @@ def _merge_item(items: list[dict], incoming: dict, source_label: str) -> bool:
     if not isinstance(current, dict):
         return False
     previous_price = current.get("p") if _valid_price(current.get("p")) else None
-    if not _plausible_change(price, previous_price):
-        logging.warning(
-            "%s: رفض تغيّر شاذ لسعر «%s» (%s): %s → %s",
-            source_label, name, city or "عام", previous_price, price,
+    reference = reference or (
+        {"value": incoming.get("old"), "source": "old"}
+        if _valid_price(incoming.get("old")) else None
+    ) or (
+        {"value": previous_price, "source": "current"}
+        if previous_price is not None else None
+    )
+    jump = evaluate_price_jump(price, reference.get("value") if reference else None)
+    if not jump["ok"]:
+        _record_rejection(
+            rejected, f"{source_label} / {name} ({city or 'عام'})", price,
+            reference, "تغيّر شاذ يتجاوز 50%", jump["change_pct"],
         )
         return False
 
@@ -962,14 +1188,15 @@ def _merge_item(items: list[dict], incoming: dict, source_label: str) -> bool:
         current["p"] = price
         changed = True
         incoming_old = parse_positive_number(incoming.get("old"))
-        if incoming_old is not None:
-            current["old"] = incoming_old
-        elif previous_price is not None:
+        if incoming_old is None and previous_price is not None:
             current["old"] = previous_price
 
     incoming_old = parse_positive_number(incoming.get("old"))
     if incoming_old is not None and current.get("old") != incoming_old:
-        if _plausible_change(incoming_old, current.get("old")):
+        if _accept_price_change(
+            incoming_old, current.get("old"), rejected,
+            f"{source_label} / {name} (السعر السابق)",
+        ):
             current["old"] = incoming_old
             changed = True
 
@@ -978,9 +1205,18 @@ def _merge_item(items: list[dict], incoming: dict, source_label: str) -> bool:
         is_gold_buy_above_price = (
             current.get("c") == "الذهب" and incoming_buy > price
         )
-        if not is_gold_buy_above_price and _plausible_change(incoming_buy, current.get("buy")):
+        if not is_gold_buy_above_price and _accept_price_change(
+            incoming_buy, current.get("buy"), rejected,
+            f"{source_label} / {name} (شراء)",
+        ):
             current["buy"] = incoming_buy
             changed = True
+        elif is_gold_buy_above_price:
+            _record_rejection(
+                rejected, f"{source_label} / {name} (شراء)", incoming_buy,
+                {"value": price, "source": "sell"},
+                "سعر الشراء أعلى من سعر البيع",
+            )
 
     incoming_category = (incoming.get("c") or "").strip()
     if incoming_category and current.get("c") != incoming_category:
@@ -1009,7 +1245,9 @@ def _find_rate_index(rates: list[dict], city: str) -> int:
     return -1
 
 
-def _merge_rate(rates: list[dict], incoming: dict, source_label: str) -> bool:
+def _merge_rate(rates: list[dict], incoming: dict, source_label: str,
+                reference: dict | None = None,
+                rejected: list[dict] | None = None) -> bool:
     city = incoming.get("city")
     if city not in CITIES:
         return False
@@ -1019,6 +1257,17 @@ def _merge_rate(rates: list[dict], incoming: dict, source_label: str) -> bool:
 
     idx = _find_rate_index(rates, city)
     if idx < 0:
+        reference = reference or (
+            {"value": incoming.get("old"), "source": "old"}
+            if _valid_price(incoming.get("old")) else None
+        )
+        jump = evaluate_price_jump(price, reference.get("value") if reference else None)
+        if not jump["ok"]:
+            _record_rejection(
+                rejected, f"{source_label} / صرف {city}", price, reference,
+                "تغيّر شاذ يتجاوز 50%", jump["change_pct"],
+            )
+            return False
         rates.append({
             "n": f"صرف الدولار - {city}",
             "c": "الصرف",
@@ -1034,10 +1283,18 @@ def _merge_rate(rates: list[dict], incoming: dict, source_label: str) -> bool:
     if not isinstance(current, dict):
         return False
     previous_price = current.get("p") if _valid_price(current.get("p")) else None
-    if not _plausible_change(price, previous_price):
-        logging.warning(
-            "%s: رفض تغيّر شاذ لصرف %s: %s → %s",
-            source_label, city, previous_price, price,
+    reference = reference or (
+        {"value": incoming.get("old"), "source": "old"}
+        if _valid_price(incoming.get("old")) else None
+    ) or (
+        {"value": previous_price, "source": "current"}
+        if previous_price is not None else None
+    )
+    jump = evaluate_price_jump(price, reference.get("value") if reference else None)
+    if not jump["ok"]:
+        _record_rejection(
+            rejected, f"{source_label} / صرف {city}", price, reference,
+            "تغيّر شاذ يتجاوز 50%", jump["change_pct"],
         )
         return False
 
@@ -1046,20 +1303,24 @@ def _merge_rate(rates: list[dict], incoming: dict, source_label: str) -> bool:
         current["p"] = price
         changed = True
         incoming_old = parse_positive_number(incoming.get("old"))
-        if incoming_old is not None:
-            current["old"] = incoming_old
-        elif previous_price is not None:
+        if incoming_old is None and previous_price is not None:
             current["old"] = previous_price
 
     incoming_old = parse_positive_number(incoming.get("old"))
     if incoming_old is not None and current.get("old") != incoming_old:
-        if _plausible_change(incoming_old, current.get("old")):
+        if _accept_price_change(
+            incoming_old, current.get("old"), rejected,
+            f"{source_label} / صرف {city} (السعر السابق)",
+        ):
             current["old"] = incoming_old
             changed = True
 
     incoming_buy = parse_positive_number(incoming.get("buy"))
     if incoming_buy is not None and current.get("buy") != incoming_buy:
-        if _plausible_change(incoming_buy, current.get("buy")):
+        if _accept_price_change(
+            incoming_buy, current.get("buy"), rejected,
+            f"{source_label} / صرف {city} (شراء)",
+        ):
             current["buy"] = incoming_buy
             changed = True
 
@@ -1082,7 +1343,9 @@ def _merge_rate(rates: list[dict], incoming: dict, source_label: str) -> bool:
 
 
 def _merge_currency(currencies: dict, code: str, incoming: dict,
-                    source_label: str, fallback_time: str) -> bool:
+                    source_label: str, fallback_time: str,
+                    reference: dict | None = None,
+                    rejected: list[dict] | None = None) -> bool:
     if not code:
         return False
     current = currencies.get(code)
@@ -1100,10 +1363,19 @@ def _merge_currency(currencies: dict, code: str, incoming: dict,
     new_entry = deepcopy(current)
     sell_changed = False
     if sell is not None:
-        if not _plausible_change(sell, previous_sell):
-            logging.warning(
-                "%s: رفض تغيّر شاذ لعملة %s (مبيع): %s → %s",
-                source_label, code, previous_sell, sell,
+        sell_reference = reference or (
+            {"value": old, "source": "old"} if _valid_price(old) else None
+        ) or (
+            {"value": previous_sell, "source": "current"}
+            if previous_sell is not None else None
+        )
+        jump = evaluate_price_jump(
+            sell, sell_reference.get("value") if sell_reference else None
+        )
+        if not jump["ok"]:
+            _record_rejection(
+                rejected, f"{source_label} / {code} (مبيع)", sell,
+                sell_reference, "تغيّر شاذ يتجاوز 50%", jump["change_pct"],
             )
         else:
             if new_entry.get("sell") != sell:
@@ -1111,9 +1383,9 @@ def _merge_currency(currencies: dict, code: str, incoming: dict,
                 sell_changed = True
                 changed = True
             if old is not None:
-                if (
-                    new_entry.get("old") != old
-                    and _plausible_change(old, new_entry.get("old"))
+                if new_entry.get("old") != old and _accept_price_change(
+                    old, new_entry.get("old"), rejected,
+                    f"{source_label} / {code} (السعر السابق)",
                 ):
                     new_entry["old"] = old
                     changed = True
@@ -1126,12 +1398,10 @@ def _merge_currency(currencies: dict, code: str, incoming: dict,
                 new_entry["old"] = previous_sell if previous_sell is not None else old
                 changed = True
     if buy is not None:
-        if not _plausible_change(buy, previous_buy):
-            logging.warning(
-                "%s: رفض تغيّر شاذ لعملة %s (شراء): %s → %s",
-                source_label, code, previous_buy, buy,
-            )
-        elif new_entry.get("buy") != buy:
+        buy_accepted = _accept_price_change(
+            buy, previous_buy, rejected, f"{source_label} / {code} (شراء)"
+        )
+        if buy_accepted and new_entry.get("buy") != buy:
             new_entry["buy"] = buy
             changed = True
     if "old" not in new_entry:
@@ -1146,7 +1416,8 @@ def _merge_currency(currencies: dict, code: str, incoming: dict,
     return changed
 
 
-def _sync_usd_from_rate(prices: dict, fallback_time: str) -> bool:
+def _sync_usd_from_rate(prices: dict, fallback_time: str,
+                        rejected: list[dict] | None = None) -> bool:
     rate = next(
         (r for r in prices["rates"]
          if isinstance(r, dict) and r.get("city") == "دمشق" and _valid_price(r.get("p"))),
@@ -1163,11 +1434,15 @@ def _sync_usd_from_rate(prices: dict, fallback_time: str) -> bool:
         current["sell"] = rate["p"]
         changed = True
     if rate.get("buy") is not None and current.get("buy") != rate.get("buy"):
-        if _plausible_change(rate["buy"], current.get("buy")):
+        if _accept_price_change(
+            rate["buy"], current.get("buy"), rejected, "USD (شراء من صرف دمشق)"
+        ):
             current["buy"] = rate["buy"]
             changed = True
     if rate.get("old") is not None and current.get("old") != rate.get("old"):
-        if _plausible_change(rate["old"], current.get("old")):
+        if _accept_price_change(
+            rate["old"], current.get("old"), rejected, "USD (السعر السابق من صرف دمشق)"
+        ):
             current["old"] = rate["old"]
             changed = True
     if "old" not in current:
@@ -1182,7 +1457,9 @@ def _sync_usd_from_rate(prices: dict, fallback_time: str) -> bool:
     return changed
 
 
-def _merge_gold(gold: dict, incoming: dict) -> bool:
+def _merge_gold(gold: dict, incoming: dict,
+                references: dict[str, dict] | None = None,
+                rejected: list[dict] | None = None) -> bool:
     changed = False
     for code in ("21", "18"):
         data = incoming.get(code)
@@ -1195,10 +1472,18 @@ def _merge_gold(gold: dict, incoming: dict) -> bool:
         if not isinstance(current, dict):
             current = {}
         previous_price = current.get("p") if _valid_price(current.get("p")) else None
-        if not _plausible_change(sell, previous_price):
-            logging.warning(
-                "sp-today.com: رفض تغيّر شاذ لسعر الذهب عيار %s: %s → %s",
-                code, previous_price, sell,
+        reference = (references or {}).get(code) or (
+            {"value": data.get("old"), "source": "old"}
+            if _valid_price(data.get("old")) else None
+        ) or (
+            {"value": previous_price, "source": "current"}
+            if previous_price is not None else None
+        )
+        jump = evaluate_price_jump(sell, reference.get("value") if reference else None)
+        if not jump["ok"]:
+            _record_rejection(
+                rejected, f"sp-today.com / الذهب عيار {code}", sell, reference,
+                "تغيّر شاذ يتجاوز 50%", jump["change_pct"],
             )
             continue
         new_entry = deepcopy(current)
@@ -1206,12 +1491,13 @@ def _merge_gold(gold: dict, incoming: dict) -> bool:
         if new_entry.get("p") != sell:
             new_entry["p"] = sell
             changed = True
-            if old_value is not None:
-                new_entry["old"] = old_value
-            elif previous_price is not None:
+            if old_value is None and previous_price is not None:
                 new_entry["old"] = previous_price
         if old_value is not None and new_entry.get("old") != old_value:
-            if _plausible_change(old_value, new_entry.get("old")):
+            if _accept_price_change(
+                old_value, new_entry.get("old"), rejected,
+                f"sp-today.com / الذهب عيار {code} (السعر السابق)",
+            ):
                 new_entry["old"] = old_value
                 changed = True
         if "old" not in new_entry:
@@ -1291,7 +1577,10 @@ def _data_snapshot(data: dict) -> dict:
 
 def merge_prices(existing: dict | None, sheet_result: SourceResult,
                  prices_sy_result: SourceResult, sp_result: SourceResult,
-                 attempt_iso: str, now_iso: str) -> tuple[dict, dict]:
+                 attempt_iso: str, now_iso: str,
+                 existing_history: dict | None = None,
+                 exclude_date: str | None = None,
+                 rejected: list[dict] | None = None) -> tuple[dict, dict]:
     """يدمج نتائج المصادر في بيانات صالحة مع الحفاظ على القديم عند الفشل.
 
     يعيد (البيانات الجديدة، ملخص التغيرات).
@@ -1327,26 +1616,53 @@ def merge_prices(existing: dict | None, sheet_result: SourceResult,
                 and _find_item_index(new["items"], item["n"], None) >= 0
             ):
                 continue
-            _merge_item(new["items"], item, "google-sheets")
+            _merge_item(new["items"], item, "google-sheets", rejected=rejected)
         for rate in sheet_result.rates:
             # جدول Google مصدر احتياطي لأسعار الصرف: يملأ المدينة الناقصة فقط
             # ولا يستبدل قيماً موجودة (خاصة عند فشل sp-today لاحقاً).
             if _find_rate_index(new["rates"], rate.get("city")) >= 0:
                 continue
-            _merge_rate(new["rates"], rate, "google-sheets")
+            city = rate.get("city")
+            history_reference = get_latest_history_reference(
+                existing_history, "rates", city, exclude_date
+            ) if isinstance(city, str) else None
+            _merge_rate(
+                new["rates"], rate, "google-sheets",
+                reference=history_reference, rejected=rejected,
+            )
 
     # 2) prices.sy: سلع حسب المحافظة
     if prices_sy_result.status in ("ok", "partial"):
         for item in prices_sy_result.items:
-            _merge_item(new["items"], item, "prices.sy")
+            _merge_item(new["items"], item, "prices.sy", rejected=rejected)
 
     # 3) sp-today: العملات والذهب ثم صرف الدولار الوطني (أعلى أولوية)
     for code, currency in sp_result.currencies.items():
-        _merge_currency(new["currencies"], code, currency, "sp-today.com", now_iso)
-    _merge_gold(new["gold"], sp_result.gold)
+        history_reference = get_latest_history_reference(
+            existing_history, "currencies", code, exclude_date
+        )
+        _merge_currency(
+            new["currencies"], code, currency, "sp-today.com", now_iso,
+            reference=history_reference, rejected=rejected,
+        )
+    gold_references = {
+        code: reference
+        for code in ("21", "18")
+        if (reference := get_latest_history_reference(
+            existing_history, "gold", code, exclude_date
+        )) is not None
+    }
+    _merge_gold(new["gold"], sp_result.gold, gold_references, rejected)
     national_usd_rate = None
     for rate in sp_result.rates:
-        _merge_rate(new["rates"], rate, "sp-today.com")
+        city = rate.get("city")
+        history_reference = get_latest_history_reference(
+            existing_history, "rates", city, exclude_date
+        ) if isinstance(city, str) else None
+        _merge_rate(
+            new["rates"], rate, "sp-today.com",
+            reference=history_reference, rejected=rejected,
+        )
         if rate.get("city") == "دمشق":
             national_usd_rate = rate
 
@@ -1370,14 +1686,19 @@ def merge_prices(existing: dict | None, sheet_result: SourceResult,
                     "buy": national_usd_rate.get("buy"),
                     "unit": "ل.س",
                     "city": city,
-                }, "sp-today.com (وطني)")
+                }, "sp-today.com (وطني)",
+                    reference=get_latest_history_reference(
+                        existing_history, "rates", city, exclude_date
+                    ),
+                    rejected=rejected,
+                )
         else:
             logging.warning(
                 "sp-today.com: رفض سعر صرف الدولار الوطني لعدم معقوليته؛ "
                 "لم يُطبَّق على بقية المحافظات"
             )
 
-    _sync_usd_from_rate(new, now_iso)
+    _sync_usd_from_rate(new, now_iso, rejected)
     _ensure_gold_items(new["items"], new["gold"], sp_result.gold)
 
     # ضمان حقول اختيارية وترتيب أسعار الصرف حسب المدن
@@ -1395,6 +1716,7 @@ def merge_prices(existing: dict | None, sheet_result: SourceResult,
         rate.setdefault("buy", None)
         rate.setdefault("unit", "ل.س")
     new["rates"] = _sort_rates(new["rates"])
+    _ensure_identifiers(new["items"], new["rates"])
     if not isinstance(new["gold"], dict):
         new["gold"] = {}
     if not isinstance(new["currencies"], dict):
@@ -1405,6 +1727,11 @@ def merge_prices(existing: dict | None, sheet_result: SourceResult,
         "prices.sy": prices_sy_result.status,
         "google-sheets": sheet_result.status,
     }
+    _update_sources_meta(new, {
+        "sp-today.com": sp_result,
+        "prices.sy": prices_sy_result,
+        "google-sheets": sheet_result,
+    }, attempt_iso)
     new["last_attempt_at"] = attempt_iso
     if any(status in ("ok", "partial") for status in new["sources"].values()):
         new["source"] = SOURCE_DESCRIPTION
@@ -1608,7 +1935,8 @@ def validate_prices(data: dict) -> list[str]:
     if not isinstance(data, dict):
         return ["جذر prices.json ليس كائن JSON"]
     for key in ("updated_at", "source", "base_currency", "cities", "items",
-                "rates", "gold", "currencies", "last_attempt_at", "sources"):
+                "rates", "gold", "currencies", "last_attempt_at", "sources",
+                "sources_meta"):
         if key not in data:
             errors.append(f"حقل مفقود: {key}")
     if not _is_syria_iso(data.get("updated_at")):
@@ -1630,14 +1958,24 @@ def validate_prices(data: dict) -> list[str]:
         errors.append("items يجب أن تكون قائمة غير فارغة")
         items = []
     seen_items: set[tuple] = set()
+    seen_item_ids: set[str] = set()
+    seen_item_slugs: set[str] = set()
     for idx, item in enumerate(items):
         prefix = f"items[{idx}]"
         if not isinstance(item, dict):
             errors.append(f"{prefix}: ليس كائناً")
             continue
-        for key in ("n", "c", "p", "old", "buy", "unit", "city"):
+        for key in ("id", "slug", "n", "c", "p", "old", "buy", "unit", "city"):
             if key not in item:
                 errors.append(f"{prefix}: حقل مفقود {key}")
+        for key, seen in (("id", seen_item_ids), ("slug", seen_item_slugs)):
+            value = item.get(key)
+            if not isinstance(value, str) or not value.strip():
+                errors.append(f"{prefix}: {key} غير صالح")
+            elif value in seen:
+                errors.append(f"{prefix}: {key} مكرر ({value})")
+            else:
+                seen.add(value)
         if not isinstance(item.get("n"), str) or not item.get("n", "").strip():
             errors.append(f"{prefix}: الاسم فارغ")
         if not isinstance(item.get("c"), str):
@@ -1667,14 +2005,22 @@ def validate_prices(data: dict) -> list[str]:
         errors.append("rates يجب أن تكون قائمة غير فارغة")
         rates = []
     seen_rate_cities: set[str] = set()
+    seen_rate_ids: set[str] = set()
     for idx, rate in enumerate(rates):
         prefix = f"rates[{idx}]"
         if not isinstance(rate, dict):
             errors.append(f"{prefix}: ليس كائناً")
             continue
-        for key in ("n", "c", "p", "old", "buy", "unit", "city"):
+        for key in ("id", "n", "c", "p", "old", "buy", "unit", "city"):
             if key not in rate:
                 errors.append(f"{prefix}: حقل مفقود {key}")
+        identifier = rate.get("id")
+        if not isinstance(identifier, str) or not identifier.strip():
+            errors.append(f"{prefix}: id غير صالح")
+        elif identifier in seen_rate_ids:
+            errors.append(f"{prefix}: id مكرر ({identifier})")
+        else:
+            seen_rate_ids.add(identifier)
         if not isinstance(rate.get("n"), str) or "صرف الدولار" not in rate.get("n", ""):
             errors.append(f"{prefix}: اسم صف الصرف غير صالح")
         if rate.get("c") != "الصرف":
@@ -1750,6 +2096,29 @@ def validate_prices(data: dict) -> list[str]:
                 errors.append(f"sources مفقود: {name}")
             elif sources[name] not in allowed_status:
                 errors.append(f"sources[{name}] حالة غير معروفة: {sources[name]!r}")
+    sources_meta = data.get("sources_meta")
+    if not isinstance(sources_meta, dict):
+        errors.append("sources_meta يجب أن يكون كائناً")
+    else:
+        for name in SOURCE_NAMES:
+            meta = sources_meta.get(name)
+            prefix = f"sources_meta[{name}]"
+            if not isinstance(meta, dict):
+                errors.append(f"{prefix}: مفقود أو ليس كائناً")
+                continue
+            if meta.get("status") not in {"ok", "stale", "error"}:
+                errors.append(f"{prefix}.status غير صالح")
+            last_ok_at = meta.get("last_ok_at")
+            if last_ok_at is not None and not _is_syria_iso(last_ok_at):
+                errors.append(f"{prefix}.last_ok_at يجب أن يكون ISO-8601 بتوقيت +03:00 أو null")
+            last_hash = meta.get("last_hash")
+            if last_hash is not None and (
+                not isinstance(last_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", last_hash)
+            ):
+                errors.append(f"{prefix}.last_hash غير صالح")
+            stale_runs = meta.get("stale_runs")
+            if isinstance(stale_runs, bool) or not isinstance(stale_runs, int) or stale_runs < 0:
+                errors.append(f"{prefix}.stale_runs يجب أن يكون عدداً صحيحاً غير سالب")
     return errors
 
 
@@ -1864,6 +2233,24 @@ def _log_summary(prices: dict, changes: dict, history: dict) -> None:
     logging.info("حالة المصادر: %s", prices.get("sources"))
 
 
+def _log_rejection_summary(rejected: list[dict]) -> None:
+    logging.info("PRICE_REJECTED_COUNT: %d", len(rejected))
+    for rejection in rejected:
+        reference = rejection.get("reference")
+        reference_date = rejection.get("reference_date")
+        details = (
+            f"{rejection['label']}: {rejection['reason']}; "
+            f"value={rejection['value']}; "
+            f"reference={reference if reference is not None else 'none'}"
+        )
+        if reference_date:
+            details += f" ({reference_date})"
+        change_pct = rejection.get("change_pct")
+        if change_pct is not None:
+            details += f"; change={change_pct:.2f}%"
+        logging.info("ملخص الرفض: %s", details)
+
+
 def run_check() -> int:
     exit_code = 0
     try:
@@ -1934,10 +2321,13 @@ def run_update(*, dry_run: bool = False, timeout: float = 20.0,
     sp_result = _safe_fetch("sp-today.com", fetch_sp_today,
                             timeout=timeout, retries=retries, limiter=limiter)
 
+    rejected: list[dict] = []
     merged_prices, changes = merge_prices(
         existing_prices, sheet_result, prices_sy_result, sp_result,
         attempt_iso=attempt_iso, now_iso=attempt_iso,
+        existing_history=existing_history, exclude_date=today, rejected=rejected,
     )
+    _log_rejection_summary(rejected)
     price_errors = validate_prices(merged_prices)
     if price_errors:
         for err in price_errors:

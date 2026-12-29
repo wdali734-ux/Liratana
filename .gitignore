@@ -3,6 +3,8 @@
 !.env.example
 node_modules/
 *.log
+.fetch.lock
+fetch.log
 .DS_Store
 __pycache__/
 .venv/
