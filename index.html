@@ -2889,10 +2889,39 @@ function formatNumber(value, decimals) {
   const digits = Number.isInteger(decimals) ? decimals : 0;
   const rounded = roundTo(value, digits);
   try {
-    return rounded.toLocaleString('ar-SY', {minimumFractionDigits: digits, maximumFractionDigits: digits});
+    return rounded.toLocaleString('ar-SY', {
+      useGrouping: true,
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits
+    });
   } catch (e) {
     return rounded.toFixed(digits);
   }
+}
+
+function isScheduledUpdateStale(updatedAt, now = Date.now()) {
+  const updatedTime = updatedAt instanceof Date ? updatedAt.getTime() : new Date(updatedAt).getTime();
+  const nowTime = now instanceof Date ? now.getTime() : Number(now);
+  if (!Number.isFinite(updatedTime) || !Number.isFinite(nowTime)) return false;
+
+  const cutoff = nowTime - STALE_AFTER_MS;
+  const schedulesUtc = [[7, 7], [8, 47], [15, 11], [16, 31]];
+  const cutoffDate = new Date(cutoff);
+  let latestScheduledTime = null;
+  for (let dayOffset = -1; dayOffset <= 0; dayOffset += 1) {
+    const day = Date.UTC(
+      cutoffDate.getUTCFullYear(),
+      cutoffDate.getUTCMonth(),
+      cutoffDate.getUTCDate() + dayOffset
+    );
+    for (const [hour, minute] of schedulesUtc) {
+      const scheduledTime = day + (hour * 60 + minute) * 60000;
+      if (scheduledTime <= cutoff && (latestScheduledTime === null || scheduledTime > latestScheduledTime)) {
+        latestScheduledTime = scheduledTime;
+      }
+    }
+  }
+  return latestScheduledTime !== null && updatedTime < latestScheduledTime;
 }
 
 function formatDateTime(value) {
@@ -3370,7 +3399,7 @@ function updateStalenessIndicator() {
     return;
   }
   const age = Math.max(0, Date.now() - updatedDate.getTime());
-  if (age < STALE_AFTER_MS) {
+  if (!isScheduledUpdateStale(updatedDate, Date.now())) {
     bar.className = 'staleness-bar is-fresh';
     textEl.textContent = age < 60000
       ? 'الأسعار محدثة الآن'
