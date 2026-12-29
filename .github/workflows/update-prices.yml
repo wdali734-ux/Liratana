@@ -57,7 +57,18 @@ jobs:
             exit 0
           fi
           git commit -m "chore(data): تحديث أسعار الصرف والذهب والسلع"
-          git push
+          for attempt in 1 2 3; do
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+            if git push origin "HEAD:$GITHUB_REF"; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "تعذر رفع التغييرات بعد 3 محاولات"
+              exit 1
+            fi
+            echo "تغير الفرع البعيد أثناء الرفع؛ ستتم إعادة المحاولة"
+          done
 
   deploy:
     needs: update-prices
