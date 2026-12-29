@@ -1778,7 +1778,7 @@ tbody tr:hover td {
 .news-ticker {
   position: relative;
   overflow: hidden;
-  margin: 0 0 10px;
+  margin: 12px;
   border: 1px solid var(--border-glass);
   border-radius: 14px;
   background: linear-gradient(90deg, rgba(212, 175, 55, 0.1), var(--surface-subtle) 22%, var(--surface-subtle) 78%, rgba(212, 175, 55, 0.1));
@@ -2778,7 +2778,7 @@ const GRAMS_PER_OUNCE = 31.1035;
 
 const CURRENCIES = {
   USD: {label: 'دولار أمريكي', symbol: '$', optionLabel: 'دولار $', decimals: 2},
-  SYP_NEW: {label: 'ليرة سورية جديدة', symbol: 'ل.س جديدة', optionLabel: 'ل.س جديدة', decimals: 0},
+  SYP_NEW: {label: 'ليرة سورية جديدة', symbol: 'ل.س جديدة', optionLabel: 'ل.س جديدة', decimals: 2},
   SYP_OLD: {label: 'ليرة سورية قديمة', symbol: 'ل.س قديمة', optionLabel: 'ل.س قديمة', decimals: 0},
   EUR: {label: 'يورو', symbol: '€', optionLabel: 'يورو €', decimals: 2},
   TRY: {label: 'ليرة تركية', symbol: '₺', optionLabel: 'ليرة تركية ₺', decimals: 2}
@@ -2887,11 +2887,15 @@ function roundTo(value, decimals) {
 function formatNumber(value, decimals) {
   if (!Number.isFinite(value)) return '—';
   const digits = Number.isInteger(decimals) ? decimals : 0;
-  const rounded = roundTo(value, digits);
   try {
-    return rounded.toLocaleString('ar-SY', {minimumFractionDigits: digits, maximumFractionDigits: digits});
+    return value.toLocaleString('ar-EG', {
+      numberingSystem: 'arab',
+      useGrouping: false,
+      minimumFractionDigits: 0,
+      maximumFractionDigits: digits
+    });
   } catch (e) {
-    return rounded.toFixed(digits);
+    return value.toFixed(digits).replace(/\.?0+$/, '');
   }
 }
 
@@ -2900,7 +2904,7 @@ function formatDateTime(value) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return String(value);
   try {
-    return date.toLocaleString('ar-SY', {dateStyle: 'medium', timeStyle: 'short'});
+    return date.toLocaleString('ar-EG', {numberingSystem: 'arab', dateStyle: 'medium', timeStyle: 'short'});
   } catch (e) {
     return date.toLocaleString();
   }
@@ -2910,7 +2914,7 @@ function formatSnapshotDate(dateStr) {
   const date = new Date(`${dateStr}T00:00:00Z`);
   if (Number.isNaN(date.getTime())) return dateStr;
   try {
-    return date.toLocaleDateString('ar-SY', {day: 'numeric', month: 'short', timeZone: 'UTC'});
+    return date.toLocaleDateString('ar-EG', {numberingSystem: 'arab', day: 'numeric', month: 'short', timeZone: 'UTC'});
   } catch (e) {
     return dateStr;
   }
@@ -3059,10 +3063,8 @@ function getDisplayUsdRate() {
 
 function formatDisplayPrice(value) {
   if (!validPositive(value)) return '—';
-  const rounded = roundTo(value, 0);
-  if (rounded > 0) return formatNumber(rounded, 0);
-  if (roundTo(value, 2) > 0) return formatNumber(value, 2);
-  return '<0.01';
+  if (roundTo(value, 2) > 0) return formatNumber(roundTo(value, 2), 2);
+  return '<٠٫٠١';
 }
 
 function currencyContext() {
@@ -3358,6 +3360,79 @@ function formatElapsedArabic(ms) {
   return parts.length ? parts.join(' و') : 'أقل من دقيقة';
 }
 
+function damascusLocalDate(year, month, day, hour, minute) {
+  let timestamp = Date.UTC(year, month - 1, day, hour, minute, 0);
+  const formatter = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Damascus',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+  });
+  for (let i = 0; i < 3; i++) {
+    const parts = Object.fromEntries(formatter.formatToParts(new Date(timestamp)).map(part => [part.type, part.value]));
+    const representedAsUtc = Date.UTC(
+      Number(parts.year),
+      Number(parts.month) - 1,
+      Number(parts.day),
+      Number(parts.hour),
+      Number(parts.minute),
+      0
+    );
+    const targetAsUtc = Date.UTC(year, month - 1, day, hour, minute, 0);
+    timestamp += targetAsUtc - representedAsUtc;
+  }
+  return new Date(timestamp);
+}
+
+function damascusParts(date) {
+  const formatter = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Damascus',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+  });
+  const parts = Object.fromEntries(formatter.formatToParts(date).map(part => [part.type, part.value]));
+  return {
+    year: Number(parts.year),
+    month: Number(parts.month),
+    day: Number(parts.day),
+    hour: Number(parts.hour),
+    minute: Number(parts.minute)
+  };
+}
+
+function lastScheduledDamascusUpdate(now) {
+  const nowDate = now instanceof Date ? now : new Date(now);
+  if (Number.isNaN(nowDate.getTime())) return null;
+  const parts = damascusParts(nowDate);
+  const schedules = [
+    damascusLocalDate(parts.year, parts.month, parts.day, 10, 7),
+    damascusLocalDate(parts.year, parts.month, parts.day, 18, 11)
+  ];
+  for (let i = schedules.length - 1; i >= 0; i--) {
+    if (schedules[i].getTime() <= nowDate.getTime()) return schedules[i];
+  }
+  const previousDay = new Date(Date.UTC(parts.year, parts.month - 1, parts.day - 1, 12, 0, 0));
+  const previousParts = damascusParts(previousDay);
+  return damascusLocalDate(previousParts.year, previousParts.month, previousParts.day, 18, 11);
+}
+
+function isScheduledUpdateStale(now, updatedAt) {
+  const nowDate = now instanceof Date ? now : new Date(now);
+  const updatedDate = updatedAt ? new Date(updatedAt) : null;
+  if (Number.isNaN(nowDate.getTime())) return false;
+  const scheduled = lastScheduledDamascusUpdate(nowDate);
+  if (!scheduled) return false;
+  if (nowDate.getTime() - scheduled.getTime() <= STALE_AFTER_MS) return false;
+  return !updatedDate || Number.isNaN(updatedDate.getTime()) || updatedDate.getTime() < scheduled.getTime();
+}
+
 function updateStalenessIndicator() {
   const bar = document.getElementById('stalenessBar');
   const textEl = document.getElementById('stalenessText');
@@ -3370,7 +3445,7 @@ function updateStalenessIndicator() {
     return;
   }
   const age = Math.max(0, Date.now() - updatedDate.getTime());
-  if (age < STALE_AFTER_MS) {
+  if (!isScheduledUpdateStale(new Date(), updated)) {
     bar.className = 'staleness-bar is-fresh';
     textEl.textContent = age < 60000
       ? 'الأسعار محدثة الآن'
@@ -3470,7 +3545,7 @@ function renderDollarCard(selectedRate) {
       const up = diff > 0;
       const pct = oldDisplay > 0 ? (Math.abs(diff) / oldDisplay) * 100 : 0;
       const pctText = formatNumber(pct, 2);
-      changeHtml = `<span class="price-change ${up ? 'price-up' : 'price-down'}">${up ? '🔺 +' : '🔻 -'}${formatDisplayPrice(Math.abs(diff))} (${roundTo(pct, 2) > 0 ? pctText : '<0.01'}%)</span>`;
+      changeHtml = `<span class="price-change ${up ? 'price-up' : 'price-down'}">${up ? '🔺 +' : '🔻 -'}${formatDisplayPrice(Math.abs(diff))} (${roundTo(pct, 2) > 0 ? pctText : '<٠٫٠١'}%)</span>`;
     }
   }
 
@@ -3500,8 +3575,8 @@ function formatChangeIndicator(price, oldPrice) {
   const pctText = formatNumber(pct, 2);
   return {
     up,
-    text: `${up ? '▲ +' : '▼ -'}${roundTo(pct, 2) > 0 ? pctText : '<0.01'}%`,
-    aria: `${up ? 'ارتفاع' : 'انخفاض'} ${roundTo(pct, 2) > 0 ? pctText : 'أقل من 0.01'}%`
+    text: `${up ? '▲ +' : '▼ -'}${roundTo(pct, 2) > 0 ? pctText : '<٠٫٠١'}%`,
+    aria: `${up ? 'ارتفاع' : 'انخفاض'} ${roundTo(pct, 2) > 0 ? pctText : 'أقل من ٠٫٠١'}%`
   };
 }
 
@@ -3591,7 +3666,7 @@ function buildTickerEntry(label, price, oldPrice, unit) {
     const up = diff > 0;
     const pct = oldPrice > 0 ? (Math.abs(diff) / oldPrice) * 100 : 0;
     const pctText = formatNumber(pct, 2);
-    changeHtml = `<span class="${up ? 'up' : 'down'}">${up ? '▲' : '▼'} ${up ? '+' : '-'}${formatDisplayPrice(Math.abs(diff))} (${roundTo(pct, 2) > 0 ? pctText : '<0.01'}%)</span>`;
+    changeHtml = `<span class="${up ? 'up' : 'down'}">${up ? '▲' : '▼'} ${up ? '+' : '-'}${formatDisplayPrice(Math.abs(diff))} (${roundTo(pct, 2) > 0 ? pctText : '<٠٫٠١'}%)</span>`;
   } else {
     changeHtml = '<span class="ticker-tag">ثابت</span>';
   }
@@ -3931,15 +4006,18 @@ function renderHistoryChart() {
   const coords = points.map((point, index) => ({
     date: point.date,
     value: point.value,
-    x: left + (index * spanX) / (points.length - 1),
+    x: right - (index * spanX) / (points.length - 1),
     y: bottom - ((point.value - min) * (bottom - top)) / (max - min)
   }));
   const line = coords.map((point, index) => `${index ? 'L' : 'M'} ${point.x.toFixed(1)} ${point.y.toFixed(1)}`).join(' ');
   const area = `${line} L ${coords[coords.length - 1].x.toFixed(1)} ${bottom} L ${coords[0].x.toFixed(1)} ${bottom} Z`;
-  const grid = Array.from({length: 4}, (_, index) => {
+  const gridTicks = Array.from({length: 4}, (_, index) => {
     const y = top + (index * (bottom - top)) / 3;
     const value = max - (index * (max - min)) / 3;
-    return `<line class="chart-grid" x1="${left}" y1="${y.toFixed(1)}" x2="${right}" y2="${y.toFixed(1)}"></line><text class="chart-axis-label" x="${left - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end">${formatDisplayPrice(value)}</text>`;
+    return { y, value: roundTo(value, 2) };
+  }).filter((tick, index, ticks) => ticks.findIndex(candidate => candidate.value === tick.value) === index);
+  const grid = gridTicks.map(tick => {
+    return `<line class="chart-grid" x1="${left}" y1="${tick.y.toFixed(1)}" x2="${right}" y2="${tick.y.toFixed(1)}"></line><text class="chart-axis-label" x="${left - 6}" y="${(tick.y + 4).toFixed(1)}" text-anchor="end">${formatDisplayPrice(tick.value)}</text>`;
   }).join('');
   const radius = points.length > 16 ? 2.5 : 3.5;
   const circles = coords.map(point => `<circle class="chart-point" cx="${point.x.toFixed(1)}" cy="${point.y.toFixed(1)}" r="${radius}"></circle>`).join('');
@@ -3955,7 +4033,7 @@ function renderHistoryChart() {
     deltaHtml = `<span>التغير خلال الفترة: <span class="${up ? 'up' : 'down'}">${up ? '▲' : '▼'} ${up ? '+' : '-'}${formatDisplayPrice(Math.abs(diff))} ${escapeHTML(unit)} (${formatNumber(pct, 2)}%)</span></span>`;
   }
   const latestText = `${formatDisplayPrice(lastVal)} ${unit}`;
-  chart.innerHTML = `<svg viewBox="0 0 ${width} ${height}" width="100%" height="${height}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" style="stop-color: var(--primary); stop-opacity: .3"></stop><stop offset="100%" style="stop-color: var(--primary); stop-opacity: 0"></stop></linearGradient></defs>${grid}<path class="chart-area" d="${area}"></path><path class="chart-line" d="${line}"></path>${circles}</svg><div class="history-foot"><span>${escapeHTML(firstDate)}</span><strong class="history-latest">${escapeHTML(latestText)}</strong><span>${escapeHTML(lastDate)}</span></div><div class="history-delta">${deltaHtml}</div>`;
+  chart.innerHTML = `<svg viewBox="0 0 ${width} ${height}" width="100%" height="${height}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" style="stop-color: var(--primary); stop-opacity: .3"></stop><stop offset="100%" style="stop-color: var(--primary); stop-opacity: 0"></stop></linearGradient></defs>${grid}<path class="chart-area" d="${area}"></path><path class="chart-line" d="${line}"></path>${circles}</svg><div class="history-foot"><span>${escapeHTML(lastDate)}</span><strong class="history-latest">${escapeHTML(latestText)}</strong><span>${escapeHTML(firstDate)}</span></div><div class="history-delta">${deltaHtml}</div>`;
   if (summaryEl) {
     const changeText = diff === 0
       ? 'دون تغيير'
@@ -5141,7 +5219,7 @@ function bindUI() {
 function init() {
   const todayEl = document.getElementById('today');
   if (todayEl) {
-    todayEl.innerText = new Date().toLocaleDateString('ar-SY', {weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'});
+    todayEl.innerText = new Date().toLocaleDateString('ar-EG', {numberingSystem: 'arab', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'});
   }
   const isLight = safeGetStorage('dark', '1') === '0';
   if (isLight) document.body.classList.add('light-mode');

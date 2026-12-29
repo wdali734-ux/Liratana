@@ -1,5 +1,5 @@
-// v17
-const CACHE_NAME = 'liratna-shell-v17';
+// v18
+const CACHE_NAME = 'liratna-shell-v18';
 const ALERTS_CACHE = 'liratna-alerts-v1';
 const ALERTS_SYNC_TAG = 'liratna-price-alerts';
 const ALERTS_URL = new URL('./alerts.json', self.location).href;
@@ -210,8 +210,8 @@ async function evaluatePriceAlerts() {
     if(ruleMatches(rule, current, previous)) {
       next.triggeredAt = new Date().toISOString();
       const unitText = rule.unit === 'SYP_NEW' ? 'ل.س جديدة' : 'ل.س قديمة';
-      const valueText = Number(rule.value).toLocaleString('ar-SY', {maximumFractionDigits: 2});
-      const currentText = current ? current.toLocaleString('ar-SY', {maximumFractionDigits: 2}) : '—';
+      const valueText = Number(rule.value).toLocaleString('ar-EG', {numberingSystem: 'arab', useGrouping: false, maximumFractionDigits: 2});
+      const currentText = current ? current.toLocaleString('ar-EG', {numberingSystem: 'arab', useGrouping: false, maximumFractionDigits: 2}) : '—';
       triggered.push({
         id: rule.id,
         title: 'ليرتنا — تنبيه سعر',
