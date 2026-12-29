@@ -23,11 +23,13 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>ليرتنا | أسعار الصرف والذهب والسلع في سوريا</title>
 <style>
 :root {
   /* Ultra-Luxury Obsidian Dark Palette (Default) */
+  --font-main: 'IBM Plex Sans Arabic', Tahoma, sans-serif;
+  --font-numeric: 'IBM Plex Sans Arabic', Tahoma, sans-serif;
   --bg-mesh: radial-gradient(at 85% 0%, rgba(212, 175, 55, 0.08) 0%, #121212 45%, #0A0A0A 100%);
   --surface: rgba(18, 18, 18, 0.88);
   --surface-elevated: rgba(24, 24, 27, 0.92);
@@ -80,7 +82,7 @@ body.light-mode {
 
 * {
   box-sizing: border-box;
-  font-family: 'Cairo', 'Plus Jakarta Sans', Tahoma, sans-serif;
+  font-family: var(--font-main);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -102,7 +104,7 @@ body.light-mode {
 h1,
 .history-head h2,
 .calc-t {
-  font-family: 'Cairo', sans-serif;
+  font-family: var(--font-main);
 }
 
 .tabular,
@@ -116,7 +118,7 @@ h1,
 .history-latest,
 .chart-axis-label,
 .update-line {
-  font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+  font-family: var(--font-numeric);
   font-variant-numeric: tabular-nums;
 }
 
@@ -2255,7 +2257,7 @@ body.light-mode .alert-delete { color: #b91c1c; background: rgba(220,38,38,.06);
   color: var(--text);
   font-size: 15px;
   font-weight: 700;
-  font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+  font-family: var(--font-numeric);
   font-variant-numeric: tabular-nums;
   transition: border-color .2s ease, box-shadow .2s ease;
 }
@@ -4869,21 +4871,21 @@ function buildPriceCardCanvas() {
   ctx.fillStyle = '#D4AF37';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = '800 92px Cairo, "Segoe UI", Tahoma, sans-serif';
+  ctx.font = '800 92px "IBM Plex Sans Arabic", Tahoma, sans-serif';
   ctx.fillText('ل', 153, 168);
 
   ctx.textAlign = 'right';
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = '#F5F5F7';
-  ctx.font = '800 64px Cairo, "Segoe UI", Tahoma, sans-serif';
+  ctx.font = '800 64px "IBM Plex Sans Arabic", Tahoma, sans-serif';
   ctx.fillText('ليراتنا', 1016, 172);
   ctx.fillStyle = '#D4AF37';
-  ctx.font = '700 30px Cairo, "Segoe UI", Tahoma, sans-serif';
+  ctx.font = '700 30px "IBM Plex Sans Arabic", Tahoma, sans-serif';
   ctx.fillText('أسعار الصرف والذهب في سوريا', 1016, 222);
 
   ctx.textAlign = 'center';
   ctx.fillStyle = '#A1A1AA';
-  ctx.font = '600 27px Cairo, "Segoe UI", Tahoma, sans-serif';
+  ctx.font = '600 27px "IBM Plex Sans Arabic", Tahoma, sans-serif';
   const cityText = getSelectedCity() || ALL_CITIES_LABEL;
   ctx.fillText(`${cityText} • ${updated ? formatDateTime(updated) : 'وقت التحديث غير متاح'}`, 540, 318);
 
@@ -4908,22 +4910,22 @@ function buildPriceCardCanvas() {
     ctx.textAlign = 'right';
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = '#F5F5F7';
-    ctx.font = '700 34px Cairo, "Segoe UI", Tahoma, sans-serif';
+    ctx.font = '700 34px "IBM Plex Sans Arabic", Tahoma, sans-serif';
     ctx.fillText(row.label, 968, y + 52);
     if (row.sub) {
       ctx.fillStyle = '#A1A1AA';
-      ctx.font = '600 23px Cairo, "Segoe UI", Tahoma, sans-serif';
+      ctx.font = '600 23px "IBM Plex Sans Arabic", Tahoma, sans-serif';
       ctx.fillText(row.sub, 968, y + 92);
     }
     ctx.textAlign = 'left';
     ctx.fillStyle = isHighlight ? '#F3D98B' : '#FFFFFF';
-    ctx.font = '800 42px Cairo, "Segoe UI", Tahoma, sans-serif';
+    ctx.font = '800 42px "IBM Plex Sans Arabic", Tahoma, sans-serif';
     ctx.fillText(row.value, 112, y + 74);
     if (row.old && sell && index === 0) {
       const pct = ((sell - row.old) / row.old) * 100;
       if (pct !== 0) {
         ctx.fillStyle = pct > 0 ? '#F87171' : '#4ADE80';
-        ctx.font = '700 24px Cairo, "Segoe UI", Tahoma, sans-serif';
+        ctx.font = '700 24px "IBM Plex Sans Arabic", Tahoma, sans-serif';
         ctx.fillText(`${pct > 0 ? '▲ +' : '▼ '}${formatNumber(pct, 2)}%`, 112, y + 104);
       }
     }
@@ -4932,10 +4934,10 @@ function buildPriceCardCanvas() {
 
   ctx.textAlign = 'center';
   ctx.fillStyle = '#D4AF37';
-  ctx.font = '700 28px Cairo, "Segoe UI", Tahoma, sans-serif';
+  ctx.font = '700 28px "IBM Plex Sans Arabic", Tahoma, sans-serif';
   ctx.fillText('الأسعار استرشادية — تابع آخر التحديثات عبر ليراتنا', 540, 1230);
   ctx.fillStyle = '#71717A';
-  ctx.font = '600 24px Cairo, "Segoe UI", Tahoma, sans-serif';
+  ctx.font = '600 24px "IBM Plex Sans Arabic", Tahoma, sans-serif';
   ctx.fillText(updated ? `آخر تحديث: ${formatDateTime(updated)}` : 'ليرتنا', 540, 1276);
   return canvas;
 }
