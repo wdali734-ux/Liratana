@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T05:51:17+03:00",
+  "updated_at": "2027-01-02T06:16:44+03:00",
   "source": "sp-today.com، prices.sy، Google Sheets (gviz CSV)، syria-ex.com",
   "base_currency": "SYP_OLD",
   "cities": [
@@ -3473,13 +3473,13 @@
       "sell": 3795,
       "old": null,
       "buy": 3775,
-      "updated_at": "2027-01-02T05:51:17+03:00"
+      "updated_at": "2027-01-02T06:16:44+03:00"
     },
     "AED": {
       "sell": 3880,
       "old": null,
       "buy": 3860,
-      "updated_at": "2027-01-02T05:51:17+03:00"
+      "updated_at": "2027-01-02T06:16:44+03:00"
     }
   },
   "sources": {
@@ -3488,31 +3488,31 @@
     "google-sheets": "ok",
     "syria-ex.com": "ok"
   },
-  "last_attempt_at": "2027-01-02T05:51:17+03:00",
+  "last_attempt_at": "2027-01-02T06:16:44+03:00",
   "sources_meta": {
     "sp-today.com": {
       "status": "ok",
-      "last_ok_at": "2027-01-02T05:51:17+03:00",
+      "last_ok_at": "2027-01-02T06:16:44+03:00",
       "last_hash": "ed8643609b41b6d12735901323379a2a5d317a1d9df15f0e3273413eeaa6523c",
-      "stale_runs": 1
+      "stale_runs": 2
     },
     "prices.sy": {
       "status": "ok",
-      "last_ok_at": "2027-01-02T05:51:17+03:00",
-      "last_hash": "755674d05522507cce33c6e3c6d7101d6d9472ae0a4ae3cf577bbee2836d1a9a",
+      "last_ok_at": "2027-01-02T06:16:44+03:00",
+      "last_hash": "a375a9901dda64f6f568a10730a1db61c6e53f90d8c8c601231dc865e3307524",
       "stale_runs": 0
     },
     "google-sheets": {
       "status": "stale",
-      "last_ok_at": "2027-01-02T05:51:17+03:00",
+      "last_ok_at": "2027-01-02T06:16:44+03:00",
       "last_hash": "43b24162f8f307002e000da194ee44dce959723f635a606b8513ce18ea65070b",
-      "stale_runs": 3
+      "stale_runs": 4
     },
     "syria-ex.com": {
       "status": "stale",
-      "last_ok_at": "2027-01-02T05:51:17+03:00",
+      "last_ok_at": "2027-01-02T06:16:44+03:00",
       "last_hash": "7d9249c5354fc20c38beeed93c25589771b423fc6df247928b6f2fb73149dafc",
-      "stale_runs": 3
+      "stale_runs": 4
     }
   }
 }
