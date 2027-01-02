@@ -2491,7 +2491,7 @@ body.light-mode .alert-delete { color: #b91c1c; background: rgba(220,38,38,.06);
       <svg class="ui-icon city-pin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>
       <select id="city" aria-label="اختر المدينة" onchange="changeCity()">
         <option value="دمشق">دمشق</option><option value="حلب">حلب</option><option value="حمص">حمص</option>
-        <option value="اللاذقية">اللاذقية</option><option value="طرطوس">طرطوس</option><option value="حماة">حماة</option>
+        <option value="اللاذقية">اللاذقية</option><option value="طرطوس">طرطوس</option><option value="حماة">حماة</option><option value="إدلب">إدلب</option>
       </select>
     </div>
     <button class="theme-btn" type="button" onclick="toggleDark()" id="tBtn"></button>
@@ -2771,7 +2771,7 @@ body.light-mode .alert-delete { color: #b91c1c; background: rgba(220,38,38,.06);
 <script>
 const PRICES_URL = 'data/prices.json';
 const HISTORY_URL = 'data/price-history.json';
-const DEFAULT_CITIES = ['دمشق', 'حلب', 'حمص', 'اللاذقية', 'طرطوس', 'حماة'];
+const DEFAULT_CITIES = ['دمشق', 'حلب', 'حمص', 'اللاذقية', 'طرطوس', 'حماة', 'إدلب'];
 const ALL_CITIES_LABEL = 'كل المحافظات';
 const SYP_OLD_PER_SYP_NEW = 100;
 const GRAMS_PER_OUNCE = 31.1035;
@@ -2781,7 +2781,9 @@ const CURRENCIES = {
   SYP_NEW: {label: 'ليرة سورية جديدة', symbol: 'ل.س جديدة', optionLabel: 'ل.س جديدة', decimals: 0},
   SYP_OLD: {label: 'ليرة سورية قديمة', symbol: 'ل.س قديمة', optionLabel: 'ل.س قديمة', decimals: 0},
   EUR: {label: 'يورو', symbol: '€', optionLabel: 'يورو €', decimals: 2},
-  TRY: {label: 'ليرة تركية', symbol: '₺', optionLabel: 'ليرة تركية ₺', decimals: 2}
+  TRY: {label: 'ليرة تركية', symbol: '₺', optionLabel: 'ليرة تركية ₺', decimals: 2},
+  SAR: {label: 'ريال سعودي', symbol: 'ر.س', optionLabel: 'ريال سعودي ر.س', decimals: 2},
+  AED: {label: 'درهم إماراتي', symbol: 'د.إ', optionLabel: 'درهم إماراتي د.إ', decimals: 2}
 };
 const CATEGORIES = ['الذهب', 'مواد غذائية', 'خضار وفواكه', 'لحوم', 'محروقات'];
 
@@ -2889,10 +2891,39 @@ function formatNumber(value, decimals) {
   const digits = Number.isInteger(decimals) ? decimals : 0;
   const rounded = roundTo(value, digits);
   try {
-    return rounded.toLocaleString('ar-SY', {minimumFractionDigits: digits, maximumFractionDigits: digits});
+    return rounded.toLocaleString('ar-SY', {
+      useGrouping: true,
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits
+    });
   } catch (e) {
     return rounded.toFixed(digits);
   }
+}
+
+function isScheduledUpdateStale(updatedAt, now = Date.now()) {
+  const updatedTime = updatedAt instanceof Date ? updatedAt.getTime() : new Date(updatedAt).getTime();
+  const nowTime = now instanceof Date ? now.getTime() : Number(now);
+  if (!Number.isFinite(updatedTime) || !Number.isFinite(nowTime)) return false;
+
+  const cutoff = nowTime - STALE_AFTER_MS;
+  const schedulesUtc = [[7, 7], [8, 47], [15, 11], [16, 31]];
+  const cutoffDate = new Date(cutoff);
+  let latestScheduledTime = null;
+  for (let dayOffset = -1; dayOffset <= 0; dayOffset += 1) {
+    const day = Date.UTC(
+      cutoffDate.getUTCFullYear(),
+      cutoffDate.getUTCMonth(),
+      cutoffDate.getUTCDate() + dayOffset
+    );
+    for (const [hour, minute] of schedulesUtc) {
+      const scheduledTime = day + (hour * 60 + minute) * 60000;
+      if (scheduledTime <= cutoff && (latestScheduledTime === null || scheduledTime > latestScheduledTime)) {
+        latestScheduledTime = scheduledTime;
+      }
+    }
+  }
+  return latestScheduledTime !== null && updatedTime < latestScheduledTime;
 }
 
 function formatDateTime(value) {
@@ -3370,7 +3401,7 @@ function updateStalenessIndicator() {
     return;
   }
   const age = Math.max(0, Date.now() - updatedDate.getTime());
-  if (age < STALE_AFTER_MS) {
+  if (!isScheduledUpdateStale(updatedDate, Date.now())) {
     bar.className = 'staleness-bar is-fresh';
     textEl.textContent = age < 60000
       ? 'الأسعار محدثة الآن'
@@ -3621,6 +3652,10 @@ function updateNewsTicker(selectedRate, g21, g18, city) {
   if (eur && validPositive(eur.sell)) addEntry('اليورو', eur.sell, eur.old, unit);
   const tryCurrency = state.currencies && state.currencies.TRY;
   if (tryCurrency && validPositive(tryCurrency.sell)) addEntry('الليرة التركية', tryCurrency.sell, tryCurrency.old, unit);
+  const sarCurrency = state.currencies && state.currencies.SAR;
+  if (sarCurrency && validPositive(sarCurrency.sell)) addEntry('الريال السعودي', sarCurrency.sell, sarCurrency.old, unit);
+  const aedCurrency = state.currencies && state.currencies.AED;
+  if (aedCurrency && validPositive(aedCurrency.sell)) addEntry('الدرهم الإماراتي', aedCurrency.sell, aedCurrency.old, unit);
   addEntry('غرام الذهب عيار 21', g21 && g21.p, g21 && g21.old, unit);
   addEntry('غرام الذهب عيار 18', g18 && g18.p, g18 && g18.old, unit);
   const key = entries.map(entry => `${entry.label}|${entry.value}|${entry.changeHtml}`).join('~');
@@ -3974,7 +4009,9 @@ function renderCurrencyCards() {
   const entries = [
     {label: 'دولار أمريكي', raw: selectedRate || usdEntry, updatedAt: usdEntry && usdEntry.updated_at},
     {label: 'يورو', raw: state.currencies && state.currencies.EUR},
-    {label: 'ليرة تركية', raw: state.currencies && state.currencies.TRY}
+    {label: 'ليرة تركية', raw: state.currencies && state.currencies.TRY},
+    {label: 'ريال سعودي', raw: state.currencies && state.currencies.SAR},
+    {label: 'درهم إماراتي', raw: state.currencies && state.currencies.AED}
   ];
   const cards = entries.map(entry => {
     const raw = entry.raw;
@@ -4014,7 +4051,7 @@ function renderCurrencyCards() {
 
 function availableCurrencyCodes() {
   const codes = ['USD', 'SYP_NEW', 'SYP_OLD'];
-  ['EUR', 'TRY'].forEach(code => {
+  ['EUR', 'TRY', 'SAR', 'AED'].forEach(code => {
     const currency = state.currencies && state.currencies[code];
     if (currency && validPositive(currency.sell)) codes.push(code);
   });
@@ -5030,11 +5067,12 @@ function copyReport() {
   const g18Price = g18 ? toDisplayValid(g18.p) : null;
   lines.push(`🟡 *ذهب عيار 21:* ${g21Price ? `${formatDisplayPrice(g21Price)} ${unit}` : '—'}`);
   lines.push(`🟡 *ذهب عيار 18:* ${g18Price ? `${formatDisplayPrice(g18Price)} ${unit}` : '—'}`);
-  ['EUR', 'TRY'].forEach(code => {
+  const shareFlags = {EUR: '🇪🇺', TRY: '🇹🇷', SAR: '🇸🇦', AED: '🇦🇪'};
+  ['EUR', 'TRY', 'SAR', 'AED'].forEach(code => {
     const currency = state.currencies && state.currencies[code];
     const currencyPrice = currency ? toDisplayValid(currency.sell) : null;
     if (currencyPrice) {
-      lines.push(`${code === 'EUR' ? '🇪🇺' : '🇹🇷'} *${CURRENCIES[code].label}:* ${formatDisplayPrice(currencyPrice)} ${unit}`);
+      lines.push(`${shareFlags[code] || '💱'} *${CURRENCIES[code].label}:* ${formatDisplayPrice(currencyPrice)} ${unit}`);
     }
   });
   const updated = safeGetStorage('cache_updated_at', '') || state.updated_at;

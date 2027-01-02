@@ -34,7 +34,7 @@
 | `data/price-history.json` | أرشيف اللقطات اليومية لرسوم التغيّر |
 | `scripts/fetch_prices.py` | سكربت جلب الأسعار وتحديث ملفات `data/` مع حماية Fallback |
 | `scripts/update_og.py` | تحديث وسوم المشاركة (Open Graph) من أحدث الأسعار وقت النشر |
-| `.github/workflows/update-prices.yml` | تشغيل تلقائي مرتين يومياً (10:00 و18:00 بتوقيت دمشق) |
+| `.github/workflows/update-prices.yml` | تشغيل تلقائي كل ساعة (بتوقيت دمشق) |
 
 ## مخطط البيانات
 
@@ -44,9 +44,9 @@
 {
   "updated_at": "ISO-8601 +03:00",
   "last_attempt_at": "ISO-8601 +03:00",
-  "source": "sp-today.com، prices.sy، Google Sheets (gviz CSV)",
+  "source": "sp-today.com، prices.sy، Google Sheets (gviz CSV)، syria-ex.com",
   "base_currency": "SYP_OLD",
-  "cities": ["دمشق", "حلب", "حمص", "اللاذقية", "طرطوس", "حماة"],
+  "cities": ["دمشق", "حلب", "حمص", "اللاذقية", "طرطوس", "حماة", "إدلب"],
   "items": [
     { "n": "الاسم", "c": "القسم", "p": 6500, "old": null, "buy": null, "unit": "k.g", "city": null }
   ],
@@ -55,9 +55,13 @@
   ],
   "gold": { "21": { "p": 1480000, "old": 1440000 }, "18": { "p": 1270000, "old": 1230000 } },
   "currencies": {
-    "USD": { "sell": 14200, "buy": 14100, "old": 14100, "updated_at": "ISO-8601" }
+    "USD": { "sell": 14200, "buy": 14100, "old": 14100, "updated_at": "ISO-8601" },
+    "EUR": { "sell": 15200, "buy": 15000, "old": 15000, "updated_at": "ISO-8601" },
+    "TRY": { "sell": 276, "buy": 273, "old": 273, "updated_at": "ISO-8601" },
+    "SAR": { "sell": 3795, "buy": 3775, "old": null, "updated_at": "ISO-8601" },
+    "AED": { "sell": 3880, "buy": 3860, "old": null, "updated_at": "ISO-8601" }
   },
-  "sources": { "sp-today.com": "ok", "prices.sy": "ok", "google-sheets": "ok" }
+  "sources": { "sp-today.com": "ok", "prices.sy": "ok", "google-sheets": "ok", "syria-ex.com": "ok" }
 }
 ```
 
@@ -91,7 +95,8 @@ python3 scripts/fetch_prices.py --dry-run  # جلب وفحص دون كتابة
 python3 scripts/fetch_prices.py --check    # فحص صحة الملفات فقط
 ```
 
-المصادر: `sp-today.com` (الدولار والذهب والعملات)، `prices.sy` (السلع حسب المحافظة)،
+المصادر: `sp-today.com` (الدولار واليورو والليرة التركية والذهب)، `prices.sy` (السلع حسب المحافظة)،
+`syria-ex.com` (الريال السعودي والدرهم الإماراتي وعملات أخرى، واحتياطي للذهب والليرة الذهبية والأونصة)،
 وجدول Google Sheets كاحتياطي. السكربت يتحقق من القيم، يرفض الصفر والسالبة والقيم الشاذة،
 ويحتفظ بآخر القيم الصالحة إذا فشل أي مصدر أو رجع فارغاً، ويكتب الملفات ذرّياً مع قفل تشغيل.
 وقت التحديث بتوقيت دمشق (+03:00).
@@ -105,8 +110,9 @@ python3 -m http.server 8080
 
 ## الأتمتة
 
-`.github/workflows/update-prices.yml` يعمل عبر cron `7 7 * * *` و`11 15 * * *` (07:07 و15:11 UTC =
-10:07 و18:11 بتوقيت دمشق UTC+3؛ دقائق غير مستديرة لتفادي تأخير الجدولة) + تشغيل يدوي `workflow_dispatch`، ثم:
+`.github/workflows/update-prices.yml` يعمل عبر cron كل ساعة: `7 * * * *` (أساسي) و`37 * * * *`
+(احتياطي) بتوقيت UTC = توقيت دمشق UTC+3؛ دقائق غير مستديرة لتفادي تأخير الجدولة + تشغيل يدوي
+`workflow_dispatch`، ثم:
 1. يجلب الأسعار ويحدّث `data/prices.json` و`data/price-history.json`.
 2. يتحقق من المخطط ومنع القيم الصفرية/السالبة/القفزات الشاذة (> 50%) عبر `fetch_prices.py --check`.
 3. يرفع تغييرات `data/` إلى المستودع.
@@ -123,7 +129,7 @@ python3 -m http.server 8080
    - Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 3. تأكد من أن سير العمل `.github/workflows/update-prices.yml` موجود بالصّلاحيات:
    `contents: write`, `pages: write`, `id-token: write` (مُضاف مسبقاً).
-4. يتم التحديث التلقائي مرتين يومياً (10:00 و18:00 بتوقيت دمشق) عبر GitHub Actions:
+4. يتم التحديث التلقائي كل ساعة (بتوقيت دمشق) عبر GitHub Actions:
    يجلب السكربت الأسعار، يُحدّث `data/prices.json` و`data/price-history.json`،
    ثم يُنشر الموقع على GitHub Pages.
 5. لمعاينة فورية، يمكنك تشغيل السير العمل يدوياً من تبويب **Actions** في المستودع

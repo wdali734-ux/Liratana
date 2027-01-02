@@ -3,13 +3,11 @@ name: تحديث الأسعار ونشر الموقع
 on:
   schedule:
     # سوريا UTC+3 على مدار السنة (لا تطبّق توقيت صيفي)
-    # أساسي: 10:07 و18:11 دمشق؛ احتياطي: 11:47 و19:31 دمشق
-    # GitHub Actions قد يُأخر أو يُسقط الجدول تحت الضغط، لذا توجد تشغيلات احتياطية
-    # بفاصل ساعة تقريباً وبالدقائق غير مستديرة لتفادي ازدحام بداية الساعة
-    - cron: '7 7 * * *'
-    - cron: '47 8 * * *'
-    - cron: '11 15 * * *'
-    - cron: '31 16 * * *'
+    # تحديث كل ساعة: أساسي في الدقيقة 07 من كل ساعة، واحتياطي في الدقيقة 37
+    # GitHub Actions قد يُأخر أو يُسقط الجدول تحت الضغط، لذا توجد تشغيلة احتياطية
+    # كل ساعة وبالدقائق غير مستديرة لتفادي ازدحام بداية الساعة
+    - cron: '7 * * * *'
+    - cron: '37 * * * *'
   workflow_dispatch:
   push:
     # لا نشغّل على تغييرات data/ لتفادي حلقات commits متكررة
@@ -42,10 +40,38 @@ jobs:
           python-version: '3.11'
 
       - name: جلب وتحديث الأسعار
-        run: python3 scripts/fetch_prices.py
+        run: |
+          set -o pipefail
+          python3 scripts/fetch_prices.py 2>&1 | tee fetch.log
 
       - name: التحقق من صحة ملفات JSON والمخطط
-        run: python3 scripts/fetch_prices.py --check
+        run: |
+          set -o pipefail
+          python3 scripts/fetch_prices.py --check 2>&1 | tee -a fetch.log
+
+      - name: ملخص القيم المرفوضة
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          log_path = Path("fetch.log")
+          lines = log_path.read_text(encoding="utf-8").splitlines() if log_path.exists() else []
+          rejected = [
+              line.split("PRICE_REJECTED:", 1)[1].strip()
+              for line in lines if "PRICE_REJECTED:" in line
+          ]
+          if rejected:
+              body = f"## القيم المرفوضة: {len(rejected)}\n\n"
+              safe_rejected = [line.replace("`", "'") for line in rejected]
+              body += "\n".join(f"- `{line}`" for line in safe_rejected)
+          else:
+              body = "## القيم المرفوضة\n\nلم تُرفض أي قيم في هذا التشغيل.\n"
+          summary_path = os.environ["GITHUB_STEP_SUMMARY"]
+          with open(summary_path, "a", encoding="utf-8") as summary:
+              summary.write(body + "\n")
+          PY
 
       - name: Commit and push changes in data/
         run: |
@@ -57,7 +83,8 @@ jobs:
             exit 0
           fi
           git commit -m "chore(data): تحديث أسعار الصرف والذهب والسلع"
-          git push
+          git pull --rebase origin ${{ github.ref_name }} || git rebase --abort
+          git push origin HEAD:${{ github.ref_name }}
 
   deploy:
     needs: update-prices
