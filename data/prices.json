@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T04:36:39+03:00",
+  "updated_at": "2027-01-02T04:37:33+03:00",
   "source": "sp-today.com، prices.sy، Google Sheets (gviz CSV)، syria-ex.com",
   "base_currency": "SYP_OLD",
   "cities": [
@@ -1317,13 +1317,13 @@
       "sell": 3795,
       "old": null,
       "buy": 3775,
-      "updated_at": "2027-01-02T04:36:39+03:00"
+      "updated_at": "2027-01-02T04:37:33+03:00"
     },
     "AED": {
       "sell": 3880,
       "old": null,
       "buy": 3860,
-      "updated_at": "2027-01-02T04:36:39+03:00"
+      "updated_at": "2027-01-02T04:37:33+03:00"
     }
   },
   "sources": {
@@ -1332,31 +1332,31 @@
     "google-sheets": "ok",
     "syria-ex.com": "ok"
   },
-  "last_attempt_at": "2027-01-02T04:36:39+03:00",
+  "last_attempt_at": "2027-01-02T04:37:33+03:00",
   "sources_meta": {
     "sp-today.com": {
       "status": "ok",
-      "last_ok_at": "2027-01-02T04:36:39+03:00",
+      "last_ok_at": "2027-01-02T04:37:33+03:00",
       "last_hash": "79f83f88cce180ae138600e5d2edf03e5b4733a8fac0e9b52269dcc76870434f",
-      "stale_runs": 0
+      "stale_runs": 1
     },
     "prices.sy": {
       "status": "ok",
-      "last_ok_at": "2027-01-02T04:36:39+03:00",
+      "last_ok_at": "2027-01-02T04:37:33+03:00",
       "last_hash": "523c73cf1f1e189b07dec48ec35be640d54c4d3491a537dfa8164cec5f75ddfa",
-      "stale_runs": 0
+      "stale_runs": 1
     },
     "google-sheets": {
       "status": "ok",
-      "last_ok_at": "2027-01-02T04:36:39+03:00",
+      "last_ok_at": "2027-01-02T04:37:33+03:00",
       "last_hash": "43b24162f8f307002e000da194ee44dce959723f635a606b8513ce18ea65070b",
-      "stale_runs": 0
+      "stale_runs": 1
     },
     "syria-ex.com": {
       "status": "ok",
-      "last_ok_at": "2027-01-02T04:36:39+03:00",
+      "last_ok_at": "2027-01-02T04:37:33+03:00",
       "last_hash": "7d9249c5354fc20c38beeed93c25589771b423fc6df247928b6f2fb73149dafc",
-      "stale_runs": 0
+      "stale_runs": 1
     }
   }
 }
