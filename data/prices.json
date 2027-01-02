@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T19:08:04+03:00",
+  "updated_at": "2027-01-02T19:32:58+03:00",
   "source": "sp-today.com، prices.sy، Google Sheets (gviz CSV)، syria-ex.com",
   "base_currency": "SYP_OLD",
   "cities": [
@@ -3737,13 +3737,13 @@
       "sell": 3803,
       "old": 3795,
       "buy": 3795,
-      "updated_at": "2027-01-02T19:08:04+03:00"
+      "updated_at": "2027-01-02T19:32:58+03:00"
     },
     "AED": {
       "sell": 3888,
       "old": 3880,
       "buy": 3880,
-      "updated_at": "2027-01-02T19:08:04+03:00"
+      "updated_at": "2027-01-02T19:32:58+03:00"
     }
   },
   "sources": {
@@ -3752,31 +3752,31 @@
     "google-sheets": "ok",
     "syria-ex.com": "ok"
   },
-  "last_attempt_at": "2027-01-02T19:08:04+03:00",
+  "last_attempt_at": "2027-01-02T19:32:58+03:00",
   "sources_meta": {
     "sp-today.com": {
       "status": "ok",
-      "last_ok_at": "2027-01-02T19:08:04+03:00",
+      "last_ok_at": "2027-01-02T19:32:58+03:00",
       "last_hash": "e290b33aada632682fd487cd0cef148ea3414a7fdadcc3fe23b2a1b5e892faac",
-      "stale_runs": 0
+      "stale_runs": 1
     },
     "prices.sy": {
       "status": "ok",
-      "last_ok_at": "2027-01-02T19:08:04+03:00",
-      "last_hash": "6a100f44b0838843da33397cac9073aa927ba89e34eab8060b04f04cd1b908fd",
+      "last_ok_at": "2027-01-02T19:32:58+03:00",
+      "last_hash": "a4f33d8b9a8d23d54ce3b94979da49425639a9aeec3b6100fa3c7137f602e018",
       "stale_runs": 0
     },
     "google-sheets": {
       "status": "stale",
-      "last_ok_at": "2027-01-02T19:08:04+03:00",
+      "last_ok_at": "2027-01-02T19:32:58+03:00",
       "last_hash": "43b24162f8f307002e000da194ee44dce959723f635a606b8513ce18ea65070b",
-      "stale_runs": 7
+      "stale_runs": 8
     },
     "syria-ex.com": {
-      "status": "ok",
-      "last_ok_at": "2027-01-02T19:08:04+03:00",
+      "status": "stale",
+      "last_ok_at": "2027-01-02T19:32:58+03:00",
       "last_hash": "8ad5c78aca7aa316dac03a01e8eca7f44002435ee5a60f3e661793d2ef7e2789",
-      "stale_runs": 2
+      "stale_runs": 3
     }
   }
 }
