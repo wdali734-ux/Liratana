@@ -1,5 +1,5 @@
-// v20
-const CACHE_NAME = 'liratna-shell-v20';
+// v21
+const CACHE_NAME = 'liratna-shell-v21';
 const ALERTS_CACHE = 'liratna-alerts-v1';
 const ALERTS_SYNC_TAG = 'liratna-price-alerts';
 const ALERTS_URL = new URL('./alerts.json', self.location).href;

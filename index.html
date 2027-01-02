@@ -86,6 +86,10 @@ body.light-mode {
   -webkit-tap-highlight-color: transparent;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   min-height: 100dvh;
   margin: 0;
@@ -95,6 +99,10 @@ body {
   background-attachment: fixed;
   color: var(--text);
   transition: background 0.35s var(--spring), color 0.3s ease;
+}
+
+body.has-cart {
+  padding-bottom: calc(184px + env(safe-area-inset-bottom));
 }
 
 body.light-mode {
@@ -1764,6 +1772,10 @@ tbody tr:hover td {
   transform: translateX(-50%) translateY(0);
 }
 
+body.has-cart .toast {
+  bottom: calc(158px + env(safe-area-inset-bottom));
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -2273,6 +2285,592 @@ body.light-mode .alert-delete { color: #b91c1c; background: rgba(220,38,38,.06);
   color: var(--muted);
   line-height: 1.7;
 }
+/* ===== Shopping cart ===== */
+.cart-control-slot {
+  margin-top: 8px;
+}
+
+.cart-add-btn,
+.cart-counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 13px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  transition: all 0.24s var(--spring);
+}
+
+.cart-add-btn {
+  width: 100%;
+  gap: 6px;
+  padding: 7px 8px;
+  color: var(--primary);
+  border-color: var(--border-glass);
+  cursor: pointer;
+}
+
+.cart-add-btn .ui-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.cart-add-btn:hover,
+.cart-add-btn:focus-visible {
+  border-color: var(--primary);
+  background: var(--surface-elevated);
+  transform: translateY(-1px);
+}
+
+.cart-add-btn:active {
+  transform: scale(0.98);
+}
+
+.cart-counter {
+  width: 100%;
+  justify-content: space-between;
+  gap: 2px;
+  padding: 2px;
+  border-color: var(--border-glass);
+  background: var(--surface-subtle);
+}
+
+.cart-step-btn {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface-elevated);
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s var(--spring);
+}
+
+.cart-step-btn:hover,
+.cart-step-btn:focus-visible {
+  background: var(--gold-soft);
+}
+
+.cart-step-btn:active {
+  transform: scale(0.94);
+}
+
+.cart-qty {
+  flex: 1 1 auto;
+  min-width: 26px;
+  padding: 0 4px;
+  text-align: center;
+  color: var(--text);
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* Floating cart bar */
+.cart-bar {
+  position: fixed;
+  bottom: calc(80px + env(safe-area-inset-bottom));
+  inset-inline: 12px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  max-width: 656px;
+  min-height: 60px;
+  margin-inline: auto;
+  padding: 10px 13px;
+  border-radius: 20px;
+  border: 1px solid var(--border-glass);
+  background: var(--surface-elevated);
+  color: var(--text);
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  font-family: inherit;
+  text-align: right;
+  cursor: pointer;
+  transition: all 0.28s var(--spring);
+}
+
+.cart-bar:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+.cart-bar:active {
+  transform: scale(0.99);
+}
+
+.cart-bar-icon {
+  position: relative;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--gold-soft);
+  color: var(--primary);
+}
+
+.cart-bar-icon .ui-icon {
+  width: 21px;
+  height: 21px;
+}
+
+.cart-bar-badge {
+  position: absolute;
+  top: -5px;
+  inset-inline-start: -5px;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #D4AF37 0%, #b8860b 100%);
+  color: #0A0A0A;
+  font-family: var(--font-numeric);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 21px;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+body.light-mode .cart-bar-badge {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+  color: #ffffff;
+}
+
+.cart-bar-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cart-bar-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cart-bar-total {
+  color: var(--primary);
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cart-bar-delta {
+  flex: 0 0 auto;
+  padding: 4px 7px;
+  border-radius: 999px;
+  font-family: var(--font-numeric);
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.cart-bar-delta.up,
+.cart-change-notice.up {
+  color: var(--red);
+  background: var(--red-soft);
+}
+
+.cart-bar-delta.down,
+.cart-change-notice.down {
+  color: var(--green);
+  background: var(--green-soft);
+}
+
+.cart-bar-open {
+  flex: 0 0 auto;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Cart sheet / dialog */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+  background: rgba(0, 0, 0, 0.58);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.cart-sheet {
+  width: 100%;
+  max-width: 620px;
+  max-height: min(84dvh, 720px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 24px;
+  border: 1px solid var(--border-glass);
+  background: var(--surface-elevated);
+  color: var(--text);
+  box-shadow: 0 24px 60px -10px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  animation: cartSheetIn 0.28s var(--spring);
+}
+
+@keyframes cartSheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cart-sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cart-sheet-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.cart-sheet-head p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cart-close {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 13px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-subtle);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.22s var(--spring);
+}
+
+.cart-close:hover,
+.cart-close:focus-visible {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.cart-close .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.cart-change-notice,
+.cart-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.65;
+}
+
+.cart-change-notice {
+  font-weight: 800;
+}
+
+.cart-warning {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+}
+
+body.light-mode .cart-warning {
+  color: #92400e;
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.25);
+}
+
+.cart-items {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-inline-end: 2px;
+  overscroll-behavior: contain;
+}
+
+.cart-empty {
+  padding: 22px 14px;
+  border-radius: 16px;
+  border: 1px dashed var(--border-subtle);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.cart-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 10px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.cart-row-main {
+  min-width: 0;
+}
+
+.cart-row-title {
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.cart-row-meta {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.cart-missing-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.12);
+  color: #fbbf24;
+  font-size: 10px;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+body.light-mode .cart-missing-badge {
+  color: #92400e;
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.cart-row-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cart-row-controls .cart-counter {
+  width: auto;
+  flex: 0 0 auto;
+}
+
+.cart-row-controls .cart-step-btn {
+  height: 44px;
+}
+
+.cart-remove-btn {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 13px;
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  background: var(--red-soft);
+  color: var(--red);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.22s var(--spring);
+}
+
+.cart-remove-btn:hover,
+.cart-remove-btn:focus-visible {
+  border-color: var(--red);
+}
+
+.cart-remove-btn:active {
+  transform: scale(0.95);
+}
+
+.cart-remove-btn .ui-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.cart-row-total {
+  grid-column: 1 / -1;
+  padding-top: 7px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.cart-row-total strong {
+  color: var(--primary);
+  font-family: var(--font-numeric);
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-sheet-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 2px;
+}
+
+.cart-total-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 15px;
+  border: 1px solid var(--border-glass);
+  background: linear-gradient(135deg, var(--gold-soft), var(--surface-subtle));
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.cart-total-row strong {
+  color: var(--primary);
+  font-family: var(--font-numeric);
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.cart-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.cart-actions .btn-primary,
+.cart-actions .btn-secondary {
+  min-height: 46px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+}
+
+.cart-actions .cart-copy-btn {
+  grid-column: 1 / -1;
+}
+
+.cart-actions .cart-clear-btn {
+  border-color: rgba(248, 113, 113, 0.25);
+  color: var(--red);
+  background: var(--red-soft);
+}
+
+.cart-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+body.cart-open {
+  overflow: hidden;
+}
+
+@media (max-width: 440px) {
+  body.has-cart {
+    padding-bottom: calc(176px + env(safe-area-inset-bottom));
+  }
+  body.has-cart .toast {
+    bottom: calc(150px + env(safe-area-inset-bottom));
+  }
+  .cart-bar {
+    gap: 8px;
+    padding: 9px 11px;
+    border-radius: 18px;
+  }
+  .cart-bar-open {
+    display: none;
+  }
+  .cart-bar-total {
+    font-size: 14px;
+  }
+  .cart-sheet {
+    padding: 14px 12px;
+    border-radius: 22px;
+    max-height: 88dvh;
+  }
+  .cart-row {
+    padding: 11px 10px;
+  }
+  .cart-actions {
+    grid-template-columns: 1fr;
+  }
+  .cart-actions .cart-copy-btn {
+    grid-column: auto;
+  }
+}
+
 /* ===== Responsive (Mobile First) ===== */
 @media (max-width: 440px) {
   body {
@@ -2767,6 +3365,56 @@ body.light-mode .alert-delete { color: #b91c1c; background: rgba(220,38,38,.06);
   </button>
 </nav>
 
+<button class="cart-bar" id="cartBar" type="button" hidden aria-label="عرض سلة المشتريات" aria-haspopup="dialog" aria-controls="cartPanel">
+  <span class="cart-bar-icon" aria-hidden="true">
+    <svg class="ui-icon" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>
+    <span class="cart-bar-badge" id="cartBarCount">0</span>
+  </span>
+  <span class="cart-bar-info">
+    <span class="cart-bar-label">سلة المشتريات · <span id="cartBarItems">0 مادة</span></span>
+    <strong class="cart-bar-total" id="cartBarTotal">0 ل.س جديدة</strong>
+  </span>
+  <span class="cart-bar-delta" id="cartBarDelta" hidden></span>
+  <span class="cart-bar-open" aria-hidden="true">عرض</span>
+</button>
+
+<div class="cart-overlay" id="cartOverlay" hidden>
+  <section class="cart-sheet" id="cartPanel" role="dialog" aria-modal="true" aria-labelledby="cartTitle" tabindex="-1">
+    <div class="cart-sheet-head">
+      <div>
+        <h2 id="cartTitle">سلة المشتريات</h2>
+        <p id="cartSubtitle">لا توجد مواد في السلة</p>
+      </div>
+      <button class="cart-close" id="cartClose" type="button" aria-label="إغلاق السلة">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="cart-change-notice" id="cartChangeNotice" hidden role="status"></div>
+    <div class="cart-warning" id="cartWarnings" hidden role="status"></div>
+    <div class="cart-items" id="cartItemsList"></div>
+    <div class="cart-sheet-foot">
+      <div class="cart-total-row">
+        <span>الإجمالي</span>
+        <strong id="cartPanelTotal">0 ل.س جديدة</strong>
+      </div>
+      <div class="cart-actions">
+        <button class="btn-primary cart-copy-btn" id="cartCopyBtn" type="button">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
+          <span>نسخ ملخص السلة</span>
+        </button>
+        <button class="btn-secondary" id="cartShareBtn" type="button">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+          <span>مشاركة</span>
+        </button>
+        <button class="btn-secondary cart-clear-btn" id="cartClearBtn" type="button">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg>
+          <span>تفريغ السلة</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const PRICES_URL = 'data/prices.json';
@@ -2790,11 +3438,15 @@ const CATEGORIES = ['الذهب', 'مواد غذائية', 'خضار وفواك�
 const ICON_MOON = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
 const ICON_SUN = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
 const ICON_STAR = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+const ICON_CART = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>';
+const ICON_TRASH = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg>';
 
 const FAVORITES_FILTER = '__favorites__';
 const HISTORY_METRICS = ['rate', 'gold21', 'gold18'];
 const HISTORY_TAB_IDS = {rate: 'rateHistoryTab', gold21: 'gold21HistoryTab', gold18: 'gold18HistoryTab'};
 const ALERTS_STORAGE_KEY = 'price_alerts';
+const CART_STORAGE_KEY = 'shopping_cart';
+const CART_MAX_QTY = 999;
 const ALERTS_SYNC_TAG = 'liratna-price-alerts';
 const STALE_AFTER_MS = 60 * 60 * 1000;
 const QUICK_FIELDS = ['qUsd', 'qSypNew', 'qSypOld', 'qGold21'];
@@ -2829,6 +3481,11 @@ let chartResizeTimer = null;
 let stalenessTimer = null;
 let activeQuickField = null;
 let priceAlerts = [];
+let cartItems = [];
+let cartVisitBaseline = null;
+let cartInitialCompareDone = false;
+let cartLastChange = null;
+let lastCartFocus = null;
 
 function loadFavorites() {
   const saved = safeParseJSON(safeGetStorage('favorites', ''), []);
@@ -2982,7 +3639,9 @@ function normalizeItem(raw) {
     old: validPositive(oldPrice) ? oldPrice : null,
     buy: validPositive(buyPrice) ? buyPrice : null,
     unit: typeof raw.unit === 'string' ? raw.unit.trim() : '',
-    city: typeof raw.city === 'string' && raw.city.trim() ? raw.city.trim() : null
+    city: typeof raw.city === 'string' && raw.city.trim() ? raw.city.trim() : null,
+    id: typeof raw.id === 'string' && raw.id.trim() ? raw.id.trim() : '',
+    slug: typeof raw.slug === 'string' && raw.slug.trim() ? raw.slug.trim() : ''
   };
 }
 
@@ -3689,6 +4348,13 @@ function applyNormalizedState(data, options) {
   safeSetStorage('cache_updated_at', data.updated_at || '');
   populateCitySelect();
   updateDataTimestamp();
+  reconcileCartWithState();
+  if (cartInitialCompareDone) {
+    const change = applyCartBaselineComparison('آخر تحديث');
+    if (change && (change.direction === 'up' || change.direction === 'down')) {
+      showToast(describeCartChange(cartLastChange, cartLastChange.reference));
+    }
+  }
   renderAll();
   evaluatePriceAlertsInPage();
 }
@@ -4363,7 +5029,7 @@ function renderTable(list) {
       ? `<div class="p-usd">$ ${formatNumber(price / usdDisplay, 2)}</div>`
       : '<div class="p-usd">$ —</div>';
     const badge = productBadge(item);
-    return `<tr><td class="item-cell"><div class="item-name"><span class="item-emoji ${badge.cls}" aria-hidden="true">${badge.svg}</span><div class="item-title-wrap"><span>${escapeHTML(item.n)}</span>${unit}${cityTag}</div><button class="favorite-toggle ${isFavorite ? 'is-active' : ''}" type="button" data-favorite-key="${escapeHTML(key)}" aria-label="${isFavorite ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'}" aria-pressed="${isFavorite}">${ICON_STAR}</button></div></td><td class="cat-cell">${escapeHTML(item.c || '')}</td><td class="p-syp"><div>${formatDisplayPrice(price)} <span class="price-unit">${escapeHTML(currencyUnit)}</span> ${priceChangeMarkup(price, oldPrice)}</div>${buyLine}${usdValue}</td></tr>`;
+    return `<tr><td class="item-cell"><div class="item-name"><span class="item-emoji ${badge.cls}" aria-hidden="true">${badge.svg}</span><div class="item-title-wrap"><span>${escapeHTML(item.n)}</span>${unit}${cityTag}</div><button class="favorite-toggle ${isFavorite ? 'is-active' : ''}" type="button" data-favorite-key="${escapeHTML(key)}" aria-label="${isFavorite ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'}" aria-pressed="${isFavorite}">${ICON_STAR}</button></div><div class="cart-control-slot">${renderCartControl(item)}</div></td><td class="cat-cell">${escapeHTML(item.c || '')}</td><td class="p-syp"><div>${formatDisplayPrice(price)} <span class="price-unit">${escapeHTML(currencyUnit)}</span> ${priceChangeMarkup(price, oldPrice)}</div>${buyLine}${usdValue}</td></tr>`;
   }).join('');
 }
 
@@ -4461,6 +5127,564 @@ function updateCards() {
   renderGoldSection();
   updateNewsTicker(selectedRate, getGoldPrice('21'), getGoldPrice('18'), getSelectedCity());
 }
+
+/* ===== Shopping cart ===== */
+function cartItemIdentity(item) {
+  if (!item || typeof item !== 'object') return '';
+  const id = typeof item.id === 'string' ? item.id.trim() : '';
+  return id || itemKey(item);
+}
+
+function normalizeCartQuantity(value, fallback = 1) {
+  const parsed = typeof value === 'number'
+    ? value
+    : (typeof value === 'string' && value.trim() !== '' ? Number(value.replace(/,/g, '').trim()) : NaN);
+  if (!Number.isFinite(parsed)) return fallback;
+  const integer = Math.trunc(parsed);
+  if (integer <= 0) return fallback;
+  return Math.min(CART_MAX_QTY, integer);
+}
+
+function normalizeCartItem(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const id = typeof raw.id === 'string' && raw.id.trim() ? raw.id.trim() : '';
+  const key = typeof raw.key === 'string' && raw.key.trim() ? raw.key.trim() : '';
+  const name = typeof raw.n === 'string' && raw.n.trim()
+    ? raw.n.trim()
+    : (typeof raw.name === 'string' ? raw.name.trim() : '');
+  const price = toFiniteNumber(raw.price !== undefined ? raw.price : raw.p);
+  if ((!id && !key) || !name || !validPositive(price)) return null;
+  const qty = normalizeCartQuantity(raw.qty !== undefined ? raw.qty : raw.quantity, 1);
+  return {
+    id: id || key,
+    key: key || id,
+    n: name,
+    c: typeof raw.c === 'string' ? raw.c.trim() : '',
+    unit: typeof raw.unit === 'string' ? raw.unit.trim() : '',
+    city: typeof raw.city === 'string' && raw.city.trim() ? raw.city.trim() : null,
+    price: price,
+    qty: qty,
+    missing: raw.missing === true
+  };
+}
+
+function createCartItem(item, qty) {
+  const price = toFiniteNumber(item && item.p);
+  if (!item || !item.n || !validPositive(price)) return null;
+  return normalizeCartItem({
+    id: cartItemIdentity(item),
+    key: itemKey(item),
+    n: item.n,
+    c: item.c,
+    unit: item.unit,
+    city: item.city,
+    price: price,
+    qty: normalizeCartQuantity(qty, 1),
+    missing: false
+  });
+}
+
+function loadCartState() {
+  const parsed = safeParseJSON(safeGetStorage(CART_STORAGE_KEY, ''), null);
+  if (!parsed) return {items: [], total: null};
+  const rawItems = Array.isArray(parsed)
+    ? parsed
+    : (parsed && Array.isArray(parsed.items) ? parsed.items : []);
+  const merged = [];
+  const indexById = new Map();
+  rawItems.forEach(raw => {
+    const item = normalizeCartItem(raw);
+    if (!item) return;
+    const lookup = item.id || item.key;
+    if (indexById.has(lookup)) {
+      const existing = merged[indexById.get(lookup)];
+      existing.qty = normalizeCartQuantity(existing.qty + item.qty, 1);
+      return;
+    }
+    indexById.set(lookup, merged.length);
+    merged.push(item);
+  });
+  const parsedTotal = parsed && !Array.isArray(parsed) ? toFiniteNumber(parsed.total) : null;
+  const total = parsedTotal !== null && parsedTotal >= 0
+    ? roundTo(parsedTotal, 2)
+    : (merged.length ? calculateCartTotal(merged) : null);
+  return {items: merged, total: total};
+}
+
+function saveCartState() {
+  const total = calculateCartTotal(cartItems);
+  safeSetStorage(CART_STORAGE_KEY, JSON.stringify({
+    version: 1,
+    items: cartItems,
+    total: total,
+    updatedAt: new Date().toISOString()
+  }));
+  return total;
+}
+
+function calculateCartLineTotal(item) {
+  if (!item || typeof item !== 'object') return 0;
+  const price = toFiniteNumber(item.price);
+  const qty = normalizeCartQuantity(item.qty, 0);
+  if (!validPositive(price) || qty <= 0) return 0;
+  return roundTo(price * qty, 2);
+}
+
+function calculateCartTotal(items) {
+  if (!Array.isArray(items)) return 0;
+  const total = items.reduce((sum, item) => sum + calculateCartLineTotal(item), 0);
+  return roundTo(total, 2);
+}
+
+function changeCartQuantity(items, id, delta) {
+  if (!Array.isArray(items) || !id) return Array.isArray(items) ? items.slice() : [];
+  const step = Number.isFinite(delta) ? Math.trunc(delta) : 0;
+  const next = [];
+  items.forEach(item => {
+    if (!item || (item.id !== id && item.key !== id)) {
+      next.push(item);
+      return;
+    }
+    const current = normalizeCartQuantity(item.qty, 1);
+    const qty = current + step;
+    if (qty <= 0) return;
+    next.push({...item, qty: normalizeCartQuantity(qty, 1)});
+  });
+  return next;
+}
+
+function setCartQuantity(items, id, quantity) {
+  if (!Array.isArray(items) || !id) return Array.isArray(items) ? items.slice() : [];
+  const next = [];
+  items.forEach(item => {
+    if (!item || (item.id !== id && item.key !== id)) {
+      next.push(item);
+      return;
+    }
+    const raw = typeof quantity === 'number'
+      ? quantity
+      : (typeof quantity === 'string' && quantity.trim() !== '' ? Number(quantity.replace(/,/g, '').trim()) : NaN);
+    if (!Number.isFinite(raw) || raw <= 0) return;
+    next.push({...item, qty: normalizeCartQuantity(raw, 1)});
+  });
+  return next;
+}
+
+function calculateCartTotalChange(currentTotal, previousTotal) {
+  const current = toFiniteNumber(currentTotal);
+  const previous = toFiniteNumber(previousTotal);
+  if (current === null || previous === null || current < 0 || previous < 0) {
+    return {direction: 'none', diff: 0, absDiff: 0, percentage: null};
+  }
+  const diff = roundTo(current - previous, 2);
+  if (Math.abs(diff) < 0.005) {
+    return {direction: 'same', diff: 0, absDiff: 0, percentage: 0};
+  }
+  return {
+    direction: diff > 0 ? 'up' : 'down',
+    diff: diff,
+    absDiff: Math.abs(diff),
+    percentage: previous > 0 ? roundTo((diff / previous) * 100, 2) : null
+  };
+}
+
+function findLiveCartItem(cartItem, items) {
+  if (!cartItem || !Array.isArray(items)) return null;
+  if (cartItem.id) {
+    const byId = items.find(item => item && item.id === cartItem.id);
+    if (byId) return byId;
+  }
+  if (cartItem.key) {
+    const byKey = items.find(item => item && itemKey(item) === cartItem.key);
+    if (byKey) return byKey;
+  }
+  if (cartItem.n) {
+    const byName = items.find(item =>
+      item && item.n === cartItem.n && (item.city || null) === (cartItem.city || null)
+    );
+    if (byName) return byName;
+  }
+  return null;
+}
+
+function reconcileCartItems(items, liveItems) {
+  if (!Array.isArray(items)) return [];
+  return items.map(cartItem => {
+    const live = findLiveCartItem(cartItem, liveItems);
+    if (!live || !validPositive(toFiniteNumber(live.p))) {
+      return {...cartItem, missing: true};
+    }
+    return {
+      ...cartItem,
+      id: cartItemIdentity(live),
+      key: itemKey(live),
+      n: live.n,
+      c: live.c || '',
+      unit: live.unit || '',
+      city: live.city || null,
+      price: toFiniteNumber(live.p),
+      missing: false
+    };
+  });
+}
+
+function buildCartSummaryText(items, total, options) {
+  const list = Array.isArray(items) ? items : [];
+  if (!list.length) return 'السلة فارغة — ليرتنا';
+  const opts = options || {};
+  const formatPrice = typeof opts.formatPrice === 'function'
+    ? opts.formatPrice
+    : function (value) { return formatDisplayPrice(value); };
+  const formatQty = typeof opts.formatQty === 'function'
+    ? opts.formatQty
+    : function (value) { return formatNumber(value, 0); };
+  const lines = ['🛒 *سلة مشترياتي — ليرتنا*', ''];
+  list.forEach(item => {
+    const qty = normalizeCartQuantity(item.qty, 1);
+    const price = toFiniteNumber(item.price);
+    const lineTotal = validPositive(price) ? roundTo(price * qty, 2) : 0;
+    const unitText = item.unit ? ` (${item.unit})` : '';
+    const missingText = item.missing ? ' — آخر سعر معروف' : '';
+    lines.push(`• *${item.n}*${unitText}: ${formatQty(qty)} × ${formatPrice(price)} = ${formatPrice(lineTotal)}${missingText}`);
+  });
+  const safeTotal = toFiniteNumber(total);
+  lines.push('', `*الإجمالي: ${formatPrice(safeTotal === null ? 0 : safeTotal)}*`);
+  lines.push(`عدد المواد: ${formatQty(list.length)}`);
+  if (opts.updatedAt) lines.push(`🕒 ${opts.updatedAt}`);
+  lines.push('— ليرتنا | الأسعار استرشادية');
+  return lines.join('\n');
+}
+
+function cartDisplayAmount(rawValue) {
+  const numeric = toFiniteNumber(rawValue);
+  if (numeric === null) return null;
+  if (numeric === 0) return 0;
+  const converted = toDisplayAmount(numeric);
+  return converted !== null && Number.isFinite(converted) ? converted : null;
+}
+
+function formatCartMoney(rawValue) {
+  const display = cartDisplayAmount(rawValue);
+  const unit = baseCurrencySymbol();
+  if (display === null) return `— ${unit}`;
+  if (display === 0) return `${formatNumber(0, 0)} ${unit}`;
+  const amountText = validPositive(display) ? formatDisplayPrice(display) : formatNumber(display, 0);
+  return `${amountText || '—'} ${unit}`;
+}
+
+function formatCartDeltaAmount(rawValue) {
+  const display = cartDisplayAmount(Math.abs(Number(rawValue) || 0));
+  if (!display) return formatNumber(0, 0);
+  return formatDisplayPrice(display);
+}
+
+function describeCartChange(change, reference) {
+  if (!change || (change.direction !== 'up' && change.direction !== 'down')) return '';
+  const ref = reference || 'آخر زيارة';
+  const amount = formatCartMoney(change.absDiff);
+  const pct = change.percentage !== null && Number.isFinite(change.percentage) && Math.abs(change.percentage) > 0
+    ? ` (${formatNumber(Math.abs(change.percentage), 2)}%)`
+    : '';
+  if (change.direction === 'up') return `ارتفع إجمالي السلة بمقدار ${amount}${pct} مقارنة مع ${ref}`;
+  return `انخفض إجمالي السلة بمقدار ${amount}${pct} مقارنة مع ${ref}`;
+}
+
+function formatCartItemCount(count) {
+  const n = Math.max(0, Math.trunc(Number(count) || 0));
+  if (n === 1) return 'مادة واحدة';
+  if (n === 2) return 'مادتان';
+  if (n >= 3 && n <= 10) return `${formatNumber(n, 0)} مواد`;
+  return `${formatNumber(n, 0)} مادة`;
+}
+
+function findCartEntry(id, key) {
+  return cartItems.find(item =>
+    item.id === id || item.key === id || (key && (item.key === key || item.id === key))
+  ) || null;
+}
+
+function renderCartControl(item) {
+  const entry = findCartEntry(cartItemIdentity(item), itemKey(item));
+  const name = escapeHTML(item.n);
+  if (!entry) {
+    const id = escapeHTML(cartItemIdentity(item));
+    const key = escapeHTML(itemKey(item));
+    return `<button class="cart-add-btn" type="button" data-cart-action="add" data-cart-id="${id}" data-cart-key="${key}" aria-label="أضف ${name} إلى السلة">${ICON_CART}<span>أضف للسلة</span></button>`;
+  }
+  const entryId = escapeHTML(entry.id);
+  return `<div class="cart-counter" role="group" aria-label="كمية ${name} في السلة">
+    <button class="cart-step-btn" type="button" data-cart-action="decrease" data-cart-id="${entryId}" aria-label="تقليل كمية ${name}">−</button>
+    <span class="cart-qty" aria-live="polite">${formatNumber(entry.qty, 0)}</span>
+    <button class="cart-step-btn" type="button" data-cart-action="increase" data-cart-id="${entryId}" aria-label="زيادة كمية ${name}">+</button>
+  </div>`;
+}
+
+function renderCartUI() {
+  const total = calculateCartTotal(cartItems);
+  const count = cartItems.length;
+  const hasItems = count > 0;
+  if (document.body) document.body.classList.toggle('has-cart', hasItems);
+
+  const bar = document.getElementById('cartBar');
+  if (bar) {
+    bar.hidden = !hasItems;
+    const countEl = document.getElementById('cartBarCount');
+    const itemsEl = document.getElementById('cartBarItems');
+    const totalEl = document.getElementById('cartBarTotal');
+    if (countEl) countEl.textContent = formatNumber(count, 0);
+    if (itemsEl) itemsEl.textContent = formatCartItemCount(count);
+    if (totalEl) totalEl.textContent = formatCartMoney(total);
+  }
+
+  const deltaEl = document.getElementById('cartBarDelta');
+  if (deltaEl) {
+    const change = cartLastChange;
+    if (change && (change.direction === 'up' || change.direction === 'down')) {
+      deltaEl.hidden = false;
+      deltaEl.className = `cart-bar-delta ${change.direction}`;
+      deltaEl.textContent = `${change.direction === 'up' ? '▲' : '▼'} ${formatCartDeltaAmount(change.absDiff)}`;
+      deltaEl.setAttribute('aria-label', describeCartChange(change, change.reference));
+    } else {
+      deltaEl.hidden = true;
+      deltaEl.textContent = '';
+      deltaEl.className = 'cart-bar-delta';
+    }
+  }
+
+  const subtitle = document.getElementById('cartSubtitle');
+  if (subtitle) subtitle.textContent = hasItems ? `${formatCartItemCount(count)} في السلة` : 'لا توجد مواد في السلة';
+
+  const changeNotice = document.getElementById('cartChangeNotice');
+  if (changeNotice) {
+    if (cartLastChange && (cartLastChange.direction === 'up' || cartLastChange.direction === 'down')) {
+      changeNotice.hidden = false;
+      changeNotice.className = `cart-change-notice ${cartLastChange.direction}`;
+      changeNotice.textContent = describeCartChange(cartLastChange, cartLastChange.reference);
+    } else {
+      changeNotice.hidden = true;
+      changeNotice.className = 'cart-change-notice';
+      changeNotice.textContent = '';
+    }
+  }
+
+  const warnings = document.getElementById('cartWarnings');
+  if (warnings) {
+    const missing = cartItems.filter(item => item.missing);
+    if (missing.length) {
+      warnings.hidden = false;
+      warnings.innerHTML = `<span aria-hidden="true">⚠️</span><span>بعض السلع لم تعد متوفرة في قائمة الأسعار الحالية؛ احتُسبت بآخر سعر معروف: ${missing.map(item => escapeHTML(item.n)).join('، ')}</span>`;
+    } else {
+      warnings.hidden = true;
+      warnings.innerHTML = '';
+    }
+  }
+
+  const list = document.getElementById('cartItemsList');
+  if (list) {
+    if (!hasItems) {
+      list.innerHTML = '<div class="cart-empty">سلتك فارغة حالياً. أضف مواد من قائمة السلع لحساب التكلفة الإجمالية.</div>';
+    } else {
+      list.innerHTML = cartItems.map(item => {
+        const entryId = escapeHTML(item.id);
+        const name = escapeHTML(item.n);
+        const lineTotal = calculateCartLineTotal(item);
+        const unitText = item.unit ? ` · ${escapeHTML(item.unit)}` : '';
+        const missingBadge = item.missing ? '<span class="cart-missing-badge">آخر سعر معروف</span>' : '';
+        return `<div class="cart-row" data-cart-id="${entryId}">
+          <div class="cart-row-main">
+            <div class="cart-row-title">${name}${missingBadge}</div>
+            <div class="cart-row-meta">${formatCartMoney(item.price)} للوحدة${unitText}</div>
+          </div>
+          <div class="cart-row-controls">
+            <div class="cart-counter" role="group" aria-label="كمية ${name}">
+              <button class="cart-step-btn" type="button" data-cart-action="decrease" data-cart-id="${entryId}" aria-label="تقليل كمية ${name}">−</button>
+              <span class="cart-qty" aria-live="polite">${formatNumber(item.qty, 0)}</span>
+              <button class="cart-step-btn" type="button" data-cart-action="increase" data-cart-id="${entryId}" aria-label="زيادة كمية ${name}">+</button>
+            </div>
+            <button class="cart-remove-btn" type="button" data-cart-action="remove" data-cart-id="${entryId}" aria-label="حذف ${name} من السلة">${ICON_TRASH}</button>
+          </div>
+          <div class="cart-row-total">المجموع: <strong>${formatCartMoney(lineTotal)}</strong></div>
+        </div>`;
+      }).join('');
+    }
+  }
+
+  const panelTotal = document.getElementById('cartPanelTotal');
+  if (panelTotal) panelTotal.textContent = formatCartMoney(total);
+  const copyBtn = document.getElementById('cartCopyBtn');
+  if (copyBtn) copyBtn.disabled = !hasItems;
+  const shareBtn = document.getElementById('cartShareBtn');
+  if (shareBtn) shareBtn.disabled = !hasItems;
+  const clearBtn = document.getElementById('cartClearBtn');
+  if (clearBtn) clearBtn.disabled = !hasItems;
+}
+
+function reconcileCartWithState() {
+  const liveItems = state && Array.isArray(state.items) ? state.items : [];
+  if (!cartItems.length || !liveItems.length) return;
+  cartItems = reconcileCartItems(cartItems, liveItems);
+}
+
+function commitCartMutation() {
+  cartVisitBaseline = calculateCartTotal(cartItems);
+  cartLastChange = null;
+  saveCartState();
+  renderCartUI();
+  filter();
+}
+
+function applyCartBaselineComparison(reference) {
+  if (!cartItems.length) {
+    cartVisitBaseline = 0;
+    cartLastChange = null;
+    return null;
+  }
+  const currentTotal = calculateCartTotal(cartItems);
+  if (cartVisitBaseline === null) {
+    cartVisitBaseline = currentTotal;
+    cartLastChange = null;
+    saveCartState();
+    return null;
+  }
+  const change = calculateCartTotalChange(currentTotal, cartVisitBaseline);
+  cartVisitBaseline = currentTotal;
+  if (change.direction === 'up' || change.direction === 'down') {
+    cartLastChange = {...change, reference: reference || 'آخر زيارة'};
+  } else {
+    cartLastChange = null;
+  }
+  saveCartState();
+  return change;
+}
+
+function finalizeCartComparison() {
+  if (cartInitialCompareDone) return;
+  cartInitialCompareDone = true;
+  const change = applyCartBaselineComparison('آخر زيارة');
+  renderCartUI();
+  if (change && (change.direction === 'up' || change.direction === 'down')) {
+    showToast(describeCartChange(cartLastChange, cartLastChange.reference));
+  } else if (cartItems.some(item => item.missing)) {
+    showToast('بعض السلع لم تعد متوفرة؛ احتُسبت بآخر سعر معروف');
+  }
+}
+
+function addItemToCart(item) {
+  const entry = createCartItem(item, 1);
+  if (!entry) return;
+  const existingIndex = cartItems.findIndex(saved =>
+    saved.id === entry.id || saved.key === entry.key || (item.id && saved.id === item.id)
+  );
+  if (existingIndex >= 0) {
+    const existing = cartItems[existingIndex];
+    cartItems[existingIndex] = {...entry, qty: normalizeCartQuantity(existing.qty + 1, 1)};
+  } else {
+    cartItems.push(entry);
+  }
+  commitCartMutation();
+  showToast(`تمت إضافة ${item.n} إلى السلة`);
+}
+
+function changeCartItemQuantity(id, delta) {
+  const entry = findCartEntry(id);
+  if (!entry) return;
+  const name = entry.n;
+  cartItems = changeCartQuantity(cartItems, id, delta);
+  const removed = !cartItems.some(item => item.id === entry.id || item.key === entry.key);
+  commitCartMutation();
+  if (removed) showToast(`تم حذف ${name} من السلة`);
+}
+
+function removeCartItem(id) {
+  const entry = findCartEntry(id);
+  if (!entry) return;
+  const name = entry.n;
+  cartItems = cartItems.filter(item => item.id !== entry.id && item.key !== entry.key);
+  commitCartMutation();
+  showToast(`تم حذف ${name} من السلة`);
+}
+
+function clearCart() {
+  if (!cartItems.length) {
+    showToast('السلة فارغة');
+    return;
+  }
+  if (typeof window !== 'undefined' && typeof window.confirm === 'function'
+    && !window.confirm('هل تريد تفريغ السلة بالكامل؟')) return;
+  cartItems = [];
+  commitCartMutation();
+  showToast('تم تفريغ السلة');
+}
+
+function handleCartAction(action, id, key) {
+  if (!action || (!id && !key)) return;
+  if (action === 'add') {
+    const live = findLiveCartItem({id: id, key: key, n: '', city: null}, state.items || []);
+    if (live) addItemToCart(live);
+    return;
+  }
+  if (action === 'increase') {
+    changeCartItemQuantity(id, 1);
+    return;
+  }
+  if (action === 'decrease') {
+    changeCartItemQuantity(id, -1);
+    return;
+  }
+  if (action === 'remove') removeCartItem(id);
+}
+
+function openCartPanel() {
+  const overlay = document.getElementById('cartOverlay');
+  if (!overlay) return;
+  lastCartFocus = document.activeElement;
+  renderCartUI();
+  overlay.hidden = false;
+  document.body.classList.add('cart-open');
+  const closeBtn = document.getElementById('cartClose');
+  if (closeBtn && typeof closeBtn.focus === 'function') closeBtn.focus();
+}
+
+function closeCartPanel() {
+  const overlay = document.getElementById('cartOverlay');
+  if (!overlay || overlay.hidden) return;
+  overlay.hidden = true;
+  document.body.classList.remove('cart-open');
+  if (lastCartFocus && typeof lastCartFocus.focus === 'function') lastCartFocus.focus();
+  lastCartFocus = null;
+}
+
+function getCartSummaryText() {
+  const total = calculateCartTotal(cartItems);
+  const updated = state.updated_at || safeGetStorage('cache_updated_at', '');
+  return buildCartSummaryText(cartItems, total, {
+    formatPrice: value => formatCartMoney(value),
+    formatQty: value => formatNumber(value, 0),
+    updatedAt: updated ? `آخر تحديث للأسعار: ${formatDateTime(updated)}` : ''
+  });
+}
+
+function copyCartSummary() {
+  if (!cartItems.length) {
+    showToast('السلة فارغة');
+    return;
+  }
+  copyTextSafe(getCartSummaryText(), 'تم نسخ ملخص السلة', 'تعذر النسخ؛ تحقق من صلاحيات الحافظة');
+}
+
+function shareCartSummary() {
+  if (!cartItems.length) {
+    showToast('السلة فارغة');
+    return;
+  }
+  const text = getCartSummaryText();
+  if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+    navigator.share({title: 'سلة مشترياتي — ليرتنا', text: text}).catch(() => {});
+  } else {
+    copyTextSafe(text, 'تم نسخ ملخص السلة', 'تعذر النسخ؛ تحقق من صلاحيات الحافظة');
+  }
+}
+
 
 /* ===== Price alerts ===== */
 function normalizeAlertRule(raw) {
@@ -5047,6 +6271,7 @@ function renderAll() {
   renderPriceAlerts();
   updateStalenessIndicator();
   updateSocialMeta();
+  renderCartUI();
 }
 
 /* ===== Report ===== */
@@ -5140,9 +6365,45 @@ function bindUI() {
   if (tBody) {
     tBody.addEventListener('click', event => {
       const button = event.target.closest('.favorite-toggle');
-      if (button) toggleFavorite(button.dataset.favoriteKey);
+      if (button) {
+        toggleFavorite(button.dataset.favoriteKey);
+        return;
+      }
+      const cartButton = event.target.closest('[data-cart-action]');
+      if (cartButton) {
+        handleCartAction(cartButton.dataset.cartAction, cartButton.dataset.cartId, cartButton.dataset.cartKey);
+      }
     });
   }
+  const cartBar = document.getElementById('cartBar');
+  if (cartBar) cartBar.addEventListener('click', openCartPanel);
+  const cartClose = document.getElementById('cartClose');
+  if (cartClose) cartClose.addEventListener('click', closeCartPanel);
+  const cartOverlay = document.getElementById('cartOverlay');
+  if (cartOverlay) {
+    cartOverlay.addEventListener('click', event => {
+      if (event.target === cartOverlay) closeCartPanel();
+    });
+  }
+  const cartItemsList = document.getElementById('cartItemsList');
+  if (cartItemsList) {
+    cartItemsList.addEventListener('click', event => {
+      const cartButton = event.target.closest('[data-cart-action]');
+      if (cartButton) handleCartAction(cartButton.dataset.cartAction, cartButton.dataset.cartId);
+    });
+  }
+  const cartCopyBtn = document.getElementById('cartCopyBtn');
+  if (cartCopyBtn) cartCopyBtn.addEventListener('click', copyCartSummary);
+  const cartShareBtn = document.getElementById('cartShareBtn');
+  if (cartShareBtn) {
+    if (typeof navigator === 'undefined' || typeof navigator.share !== 'function') cartShareBtn.hidden = true;
+    cartShareBtn.addEventListener('click', shareCartSummary);
+  }
+  const cartClearBtn = document.getElementById('cartClearBtn');
+  if (cartClearBtn) cartClearBtn.addEventListener('click', clearCart);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeCartPanel();
+  });
   const catBtns = document.getElementById('catBtns');
   if (catBtns) {
     catBtns.addEventListener('click', event => {
@@ -5188,6 +6449,11 @@ function init() {
   const isLight = safeGetStorage('dark', '1') === '0';
   if (isLight) document.body.classList.add('light-mode');
   renderThemeButton(isLight);
+  const savedCart = loadCartState();
+  cartItems = savedCart.items;
+  cartVisitBaseline = savedCart.total;
+  cartInitialCompareDone = false;
+  cartLastChange = null;
   priceAlerts = loadPriceAlerts();
   bindUI();
   updateAlertsPermissionBadge();
@@ -5206,7 +6472,7 @@ function init() {
     renderAll();
   }
   loadPriceHistory();
-  fetchPrices();
+  fetchPrices().then(finalizeCartComparison);
   syncAlertsToServiceWorker();
   if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
     requestBackgroundAlertSync();
