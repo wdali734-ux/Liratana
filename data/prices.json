@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T06:16:44+03:00",
+  "updated_at": "2027-01-02T11:59:13+03:00",
   "source": "sp-today.com، prices.sy، Google Sheets (gviz CSV)، syria-ex.com",
   "base_currency": "SYP_OLD",
   "cities": [
@@ -3455,31 +3455,31 @@
       "sell": 14250,
       "buy": 14175,
       "old": 14175,
-      "updated_at": "2027-01-02T00:11:42+03:00"
+      "updated_at": "2027-01-02T11:32:31+03:00"
     },
     "EUR": {
-      "sell": 15260,
+      "sell": 15030,
       "old": 15060,
-      "buy": 15060,
-      "updated_at": "2027-01-02T00:11:42+03:00"
+      "buy": 14830,
+      "updated_at": "2027-01-02T11:33:02+03:00"
     },
     "TRY": {
-      "sell": 276,
+      "sell": 275,
       "old": 273,
-      "buy": 273,
-      "updated_at": "2027-01-02T00:11:42+03:00"
+      "buy": 272,
+      "updated_at": "2027-01-02T11:33:02+03:00"
     },
     "SAR": {
-      "sell": 3795,
-      "old": null,
-      "buy": 3775,
-      "updated_at": "2027-01-02T06:16:44+03:00"
+      "sell": 3803,
+      "old": 3795,
+      "buy": 3795,
+      "updated_at": "2027-01-02T11:59:13+03:00"
     },
     "AED": {
-      "sell": 3880,
-      "old": null,
-      "buy": 3860,
-      "updated_at": "2027-01-02T06:16:44+03:00"
+      "sell": 3888,
+      "old": 3880,
+      "buy": 3880,
+      "updated_at": "2027-01-02T11:59:13+03:00"
     }
   },
   "sources": {
@@ -3488,31 +3488,31 @@
     "google-sheets": "ok",
     "syria-ex.com": "ok"
   },
-  "last_attempt_at": "2027-01-02T06:16:44+03:00",
+  "last_attempt_at": "2027-01-02T11:59:13+03:00",
   "sources_meta": {
     "sp-today.com": {
       "status": "ok",
-      "last_ok_at": "2027-01-02T06:16:44+03:00",
-      "last_hash": "ed8643609b41b6d12735901323379a2a5d317a1d9df15f0e3273413eeaa6523c",
-      "stale_runs": 2
+      "last_ok_at": "2027-01-02T11:59:13+03:00",
+      "last_hash": "8210989f9f344af59b2d5b1804e616d7199cc2debb11235437bff6397b6602d0",
+      "stale_runs": 0
     },
     "prices.sy": {
       "status": "ok",
-      "last_ok_at": "2027-01-02T06:16:44+03:00",
-      "last_hash": "a375a9901dda64f6f568a10730a1db61c6e53f90d8c8c601231dc865e3307524",
+      "last_ok_at": "2027-01-02T11:59:13+03:00",
+      "last_hash": "0ae85e590e287b150e81a9f1ffef30162bd4e9a6d3a34a100bbaba5240ed5dcb",
       "stale_runs": 0
     },
     "google-sheets": {
       "status": "stale",
-      "last_ok_at": "2027-01-02T06:16:44+03:00",
+      "last_ok_at": "2027-01-02T11:59:13+03:00",
       "last_hash": "43b24162f8f307002e000da194ee44dce959723f635a606b8513ce18ea65070b",
-      "stale_runs": 4
+      "stale_runs": 5
     },
     "syria-ex.com": {
-      "status": "stale",
-      "last_ok_at": "2027-01-02T06:16:44+03:00",
-      "last_hash": "7d9249c5354fc20c38beeed93c25589771b423fc6df247928b6f2fb73149dafc",
-      "stale_runs": 4
+      "status": "ok",
+      "last_ok_at": "2027-01-02T11:59:13+03:00",
+      "last_hash": "8ad5c78aca7aa316dac03a01e8eca7f44002435ee5a60f3e661793d2ef7e2789",
+      "stale_runs": 0
     }
   }
 }
