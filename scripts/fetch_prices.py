@@ -99,6 +99,16 @@ SP_TODAY_CURRENCY_PAGES = {
 }
 SP_TODAY_GOLD_URL = SP_TODAY_BASE + "/gold/21k/syp"
 SP_TODAY_GOLD_FALLBACK_URL = SP_TODAY_BASE + "/gold"
+SP_TODAY_ENERGY_URL = SP_TODAY_BASE + "/energy"
+# (الاسم المعروض، نص العنوان في الصفحة، الوحدة)
+SP_TODAY_ENERGY_SPECS = (
+    ("بنزين 90", "بنزين 90", "لتر"),
+    ("بنزين 95", "بنزين 95", "لتر"),
+    ("مازوت", "مازوت", "لتر"),
+    ("غاز منزلي 10 كغ", "غاز", "أسطوانة"),
+    ("كهرباء منازل أقل من 300 ك.و.س", "منازل (أقل من 300 ك.و.س)", "ك.و.س"),
+    ("كهرباء منازل أكثر من 300 ك.و.س", "منازل (أكثر من 300 ك.و.س)", "ك.و.س"),
+)
 
 # syria-ex.com يوفر أسعار عملات إضافية (الريال السعودي، الدرهم الإماراتي، إلخ)
 # بمقياس الليرة السورية الجديدة (يُضرب في 100 للتحويل إلى SYP_OLD).
@@ -107,8 +117,78 @@ SYRIA_EX_URL = SYRIA_EX_BASE
 
 PRICES_SY_BASE = "https://prices.sy"
 # فئات أساسية: مواد غذائية، لحومات، لحوم، محروقات، فواكه، خضار،
-# بقوليات ومعكرونة، منظفات، اندومي، حليب بودرة.
-PRICES_SY_CATEGORIES = [1, 2, 3, 5, 8, 9, 10, 14, 22, 26, 28]
+# بقوليات ومعكرونة، منظفات، اندومي، حليب بودرة، خدمات (11)،
+# سوبر ماركت (17)، مخابز (32).
+PRICES_SY_CATEGORIES = [1, 2, 3, 5, 8, 9, 10, 14, 22, 26, 28, 11, 17, 32]
+# استعلامات بحث إضافية على prices.sy
+PRICES_SY_SEARCHES = ("متة", "خبز")
+# الفئات التي تُحوَّل أسعارها من مقياس الليرة الجديدة إلى القديمة (×100)
+# دون استثناء، حتى لو تجاوزت القيمة الخام حدّ PRICES_SY_NEW_SCALE_LIMIT.
+PRICES_SY_FORCE_SCALE_CATEGORIES = frozenset({17})
+
+# قيم احتياطية تُستخدم تلقائياً عند غياب البيانات من المصادر الحية.
+FALLBACK_ITEMS = (
+    {
+        "n": "ربطة الخبز التمويني", "c": "مخابز", "p": 4000,
+        "old": None, "buy": None, "unit": "ربطة", "city": None,
+    },
+    {
+        "n": "خبز سياحي", "c": "مخابز", "p": 21300,
+        "old": None, "buy": None, "unit": "ربطة", "city": "حماة",
+    },
+    {
+        "n": "خبز تنور سياحي حلب", "c": "مخابز", "p": 7000,
+        "old": None, "buy": None, "unit": "قطعة", "city": "حلب",
+    },
+    {
+        "n": "خارطة الخضراء متة 200 غ", "c": "مواد غذائية", "p": 16500,
+        "old": None, "buy": None, "unit": "قطعة", "city": "حلب",
+    },
+    {
+        "n": "خارطة الخضراء متة 25 غ", "c": "مواد غذائية", "p": 2500,
+        "old": None, "buy": None, "unit": "قطعة", "city": "حلب",
+    },
+    {
+        "n": "باقة سيريتل 15GB", "c": "خدمات واتصالات", "p": 87000,
+        "old": None, "buy": None, "unit": "باقة", "city": None,
+    },
+    {
+        "n": "باقة سيريتل 30GB", "c": "خدمات واتصالات", "p": 133000,
+        "old": None, "buy": None, "unit": "باقة", "city": None,
+    },
+    {
+        "n": "باقة سيريتل 100GB", "c": "خدمات واتصالات", "p": 200000,
+        "old": None, "buy": None, "unit": "باقة", "city": None,
+    },
+    {
+        "n": "باقة MTN 3GB ساعية", "c": "خدمات واتصالات", "p": 3000,
+        "old": None, "buy": None, "unit": "باقة", "city": None,
+    },
+    {
+        "n": "باقة MTN 5GB ساعية", "c": "خدمات واتصالات", "p": 4500,
+        "old": None, "buy": None, "unit": "باقة", "city": None,
+    },
+    {
+        "n": "باقة MTN إضافية 1", "c": "خدمات واتصالات", "p": 48000,
+        "old": None, "buy": None, "unit": "باقة", "city": None,
+    },
+    {
+        "n": "باقة MTN إضافية 2", "c": "خدمات واتصالات", "p": 84000,
+        "old": None, "buy": None, "unit": "باقة", "city": None,
+    },
+    {
+        "n": "إنترنت منزلي ADSL", "c": "خدمات واتصالات", "p": 185800,
+        "old": None, "buy": None, "unit": "ADSL", "city": None,
+    },
+    {
+        "n": "إنترنت موبايل", "c": "خدمات واتصالات", "p": 21800,
+        "old": None, "buy": None, "unit": "موبايل", "city": None,
+    },
+)
+# أسماء بديلة تُطابق عناصر المصادر الحية حتى لا يتكرر العنصر نفسه.
+FALLBACK_ITEM_ALIASES = {
+    "إنترنت منزلي ADSL": ("إنترنت منزلي",),
+}
 
 GOOGLE_SHEET_CSV_URL = (
     "https://docs.google.com/spreadsheets/d/"
@@ -558,17 +638,19 @@ def _clean_product_name(raw: str) -> str:
     return name
 
 
-def normalize_prices_sy_price(raw: object) -> tuple[int | float | None, bool]:
+def normalize_prices_sy_price(raw: object, *,
+                              force_new_scale: bool = False) -> tuple[int | float | None, bool]:
     """يحوّل سعر prices.sy إلى مقياس SYP_OLD.
 
     يعيد (السعر، هل حُوِّل من مقياس الليرة الجديدة). أي قيمة أقل من
     PRICES_SY_NEW_SCALE_LIMIT تُعامل كأنها بالليرة الجديدة وتُضرب في
-    SYP_OLD_PER_SYP_NEW (100).
+    SYP_OLD_PER_SYP_NEW (100). عند force_new_scale تُضرب القيمة دائماً في 100
+    مهما كان حجمها (يُستخدم لفئة السوبر ماركت 17).
     """
     price = parse_positive_number(raw)
     if price is None:
         return None, False
-    if price < PRICES_SY_NEW_SCALE_LIMIT:
+    if force_new_scale or price < PRICES_SY_NEW_SCALE_LIMIT:
         converted = int(round(float(price) * SYP_OLD_PER_SYP_NEW))
         if converted > MAX_PRICE:
             return None, False
@@ -576,7 +658,17 @@ def normalize_prices_sy_price(raw: object) -> tuple[int | float | None, bool]:
     return price, False
 
 
-def _parse_prices_sy_card(card: dict) -> tuple[dict | None, bool]:
+def _canonical_prices_sy_category(category: str, name: str) -> str:
+    """يوحّد أسماء التصنيفات القادمة من prices.sy مع تصنيفات الواجهة."""
+    if category == "خدمات":
+        return "خدمات واتصالات"
+    if category in ("قسم المعجنات", "مواد غذائية") and re.search(r"(?:^|\s)خبز(?:\s|$)", name):
+        return "مخابز"
+    return category
+
+
+def _parse_prices_sy_card(card: dict, *,
+                          force_new_scale: bool = False) -> tuple[dict | None, bool]:
     """يحلّل بطاقة prices.sy ويعيد (العنصر أو None، هل حُوِّل السعر من مقياس جديد)."""
     name = _clean_product_name(card.get("name", ""))
     if not name or len(name) > 200:
@@ -593,8 +685,11 @@ def _parse_prices_sy_card(card: dict) -> tuple[dict | None, bool]:
         category = parts[1].replace("🏷️", "").strip()
     if not category:
         return None, False
+    category = _canonical_prices_sy_category(category, name)
 
-    price, converted = normalize_prices_sy_price(card.get("price_text", ""))
+    price, converted = normalize_prices_sy_price(
+        card.get("price_text", ""), force_new_scale=force_new_scale
+    )
     if price is None:
         return None, False
     meta = card.get("meta") or []
@@ -617,14 +712,29 @@ def fetch_prices_sy(*, timeout: float, retries: int,
     categories_ok = 0
     categories_failed = 0
     scale_converted = 0
-    for cat_id in PRICES_SY_CATEGORIES:
-        url = f"{PRICES_SY_BASE}/index.php?gov=&cat={cat_id}&search="
+    requests: list[tuple[str, bool, str]] = [
+        (
+            f"{PRICES_SY_BASE}/index.php?gov=&cat={cat_id}&search=",
+            cat_id in PRICES_SY_FORCE_SCALE_CATEGORIES,
+            f"الفئة {cat_id}",
+        )
+        for cat_id in PRICES_SY_CATEGORIES
+    ]
+    requests.extend(
+        (
+            f"{PRICES_SY_BASE}/index.php?gov=&cat=&search={urlparse.quote(term)}",
+            False,
+            f"البحث «{term}»",
+        )
+        for term in PRICES_SY_SEARCHES
+    )
+    for url, force_new_scale, label in requests:
         try:
             html = fetch_url(url, timeout=timeout, retries=retries, limiter=limiter)
         except FetchError as exc:
             categories_failed += 1
             result.errors.append(str(exc))
-            logging.warning("prices.sy: تعذر جلب الفئة %s", cat_id)
+            logging.warning("prices.sy: تعذر جلب %s", label)
             continue
         categories_ok += 1
         parser = PricesSyParser()
@@ -633,11 +743,13 @@ def fetch_prices_sy(*, timeout: float, retries: int,
             parser.close()
         except Exception as exc:  # noqa: BLE001 - نحمي التشغيل من HTML شاذ
             categories_failed += 1
-            result.errors.append(f"فئة {cat_id}: خطأ تحليل HTML: {exc}")
-            logging.warning("prices.sy: خطأ تحليل الفئة %s: %s", cat_id, exc)
+            result.errors.append(f"{label}: خطأ تحليل HTML: {exc}")
+            logging.warning("prices.sy: خطأ تحليل %s: %s", label, exc)
             continue
         for card in parser.cards:
-            item, converted = _parse_prices_sy_card(card)
+            item, converted = _parse_prices_sy_card(
+                card, force_new_scale=force_new_scale
+            )
             if item is None:
                 continue
             key = (item["n"], item["city"])
@@ -786,11 +898,79 @@ def _parse_sp_gold_fallback(html: str) -> dict | None:
     return out if len(out) == 2 else None
 
 
+def _rsc_number_after_label(payload: str, label: str,
+                            max_gap: int = 1500) -> int | float | None:
+    """يبحث عن أول قيمة رقمية ``"value"`` بعد عنوان عربي داخل حِزم RSC."""
+    needle = f'"children":"{label}"'
+    start = 0
+    while True:
+        idx = payload.find(needle, start)
+        if idx < 0:
+            return None
+        match = re.search(
+            r'"value":\s*([0-9]+(?:\.[0-9]+)?)',
+            payload[idx + len(needle): idx + len(needle) + max_gap],
+        )
+        if match:
+            return parse_positive_number(match.group(1))
+        start = idx + len(needle)
+
+
+def _parse_sp_energy_items(html: str) -> list[dict]:
+    """يستخرج أسعار الوقود والكهرباء الرسمية من صفحة sp-today.com/energy."""
+    payload = extract_rsc_payload(html)
+    if not payload:
+        return []
+    items: list[dict] = []
+    for display_name, label, unit in SP_TODAY_ENERGY_SPECS:
+        value = _rsc_number_after_label(payload, label)
+        if value is None:
+            continue
+        items.append({
+            "n": display_name,
+            "c": "محروقات",
+            "p": value,
+            "old": None,
+            "buy": None,
+            "unit": unit,
+            "city": None,
+        })
+    return items
+
+
+def fetch_sp_today_energy(*, timeout: float, retries: int,
+                          limiter: RateLimiter | None = None) -> SourceResult:
+    """يجلب أسعار الطاقة والكهرباء من sp-today.com/energy ويصنّفها كمحروقات."""
+    result = SourceResult()
+    try:
+        html = fetch_url(
+            SP_TODAY_ENERGY_URL, timeout=timeout, retries=retries, limiter=limiter
+        )
+    except FetchError as exc:
+        result.errors.append(str(exc))
+        logging.warning("sp-today.com: تعذر جلب صفحة الطاقة: %s", exc)
+        return result
+    items = _parse_sp_energy_items(html)
+    if not items:
+        result.errors.append("لم يتم العثور على أسعار الطاقة في الصفحة")
+        logging.warning("sp-today.com: لم تُعثر على أسعار طاقة قابلة للتحليل")
+        return result
+    result.items = items
+    if len(items) >= len(SP_TODAY_ENERGY_SPECS):
+        result.status = "ok"
+    else:
+        result.status = "partial"
+        result.errors.append(
+            f"نتائج الطاقة جزئية ({len(items)}/{len(SP_TODAY_ENERGY_SPECS)})"
+        )
+    return result
+
+
 def fetch_sp_today(*, timeout: float, retries: int,
                    limiter: RateLimiter | None = None) -> SourceResult:
     result = SourceResult()
     components_ok = 0
-    components_total = len(SP_TODAY_CURRENCY_PAGES) + 1
+    components_total = len(SP_TODAY_CURRENCY_PAGES) + 2
 
     for code, path in SP_TODAY_CURRENCY_PAGES.items():
         url = SP_TODAY_BASE + path
@@ -851,6 +1031,16 @@ def fetch_sp_today(*, timeout: float, retries: int,
             gold = None
     if gold:
         result.gold = gold
+        components_ok += 1
+
+    energy_result = fetch_sp_today_energy(
+        timeout=timeout, retries=retries, limiter=limiter
+    )
+    if energy_result.items:
+        result.items.extend(energy_result.items)
+    if energy_result.errors:
+        result.errors.extend(f"energy: {err}" for err in energy_result.errors)
+    if energy_result.status == "ok":
         components_ok += 1
 
     if components_ok == 0:
@@ -1293,6 +1483,35 @@ def _migrate_prices_sy_scale(items: list[dict]) -> int:
                     if key == "p":
                         migrated += 1
     return migrated
+
+
+def _ensure_fallback_items(items: list[dict]) -> bool:
+    """يضيف القيم الاحتياطية للعناصر الغائبة عن نتائج المصادر الحية."""
+    changed = False
+    for entry in FALLBACK_ITEMS:
+        name = entry["n"]
+        city = entry.get("city")
+        aliases = (name, *FALLBACK_ITEM_ALIASES.get(name, ()))
+        exists = False
+        for item in items:
+            if not isinstance(item, dict) or item.get("n") not in aliases:
+                continue
+            if city is None or item.get("city") == city:
+                exists = True
+                break
+        if exists:
+            continue
+        items.append({
+            "n": name,
+            "c": entry["c"],
+            "p": entry["p"],
+            "old": entry.get("old"),
+            "buy": entry.get("buy"),
+            "unit": entry.get("unit", ""),
+            "city": city,
+        })
+        changed = True
+    return changed
 
 
 def _merge_item(items: list[dict], incoming: dict, source_label: str,
@@ -1913,6 +2132,10 @@ def merge_prices(existing: dict | None, sheet_result: SourceResult,
             continue
         _merge_item(new["items"], item, "syria-ex.com", rejected=rejected)
 
+    for item in sp_result.items:
+        _merge_item(new["items"], item, "sp-today.com", rejected=rejected)
+
+    _ensure_fallback_items(new["items"])
     _sync_usd_from_rate(new, now_iso, rejected)
     _ensure_gold_items(new["items"], new["gold"], sp_result.gold)
 

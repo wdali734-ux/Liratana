@@ -2785,7 +2785,7 @@ const CURRENCIES = {
   SAR: {label: 'ريال سعودي', symbol: 'ر.س', optionLabel: 'ريال سعودي ر.س', decimals: 2},
   AED: {label: 'درهم إماراتي', symbol: 'د.إ', optionLabel: 'درهم إماراتي د.إ', decimals: 2}
 };
-const CATEGORIES = ['الذهب', 'مواد غذائية', 'خضار وفواكه', 'لحوم', 'محروقات'];
+const CATEGORIES = ['الذهب', 'مواد غذائية', 'خضار وفواكه', 'لحوم', 'محروقات', 'مخابز', 'خدمات واتصالات'];
 
 const ICON_MOON = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
 const ICON_SUN = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
@@ -2953,13 +2953,17 @@ function normalizeCategory(rawCategory, name) {
   if (CATEGORIES.includes(raw)) return raw;
   if (/ذهب|عيار|فضة|أونصة/.test(raw)) return 'الذهب';
   if (/لحم|لحوم|دجاج|سمك|شرحات/.test(raw)) return 'لحوم';
-  if (/محروق|وقود|بنزين|مازوت|غاز/.test(raw)) return 'محروقات';
+  if (/محروق|وقود|بنزين|مازوت|غاز|كهرباء/.test(raw)) return 'محروقات';
+  if (/خدمات|اتصال|إنترنت|انترنت|موبايل|سيريتل|MTN|ADSL/.test(raw)) return 'خدمات واتصالات';
+  if (/مخابز|معجنات/.test(raw)) return 'مخابز';
   if (/خضار|فواكه|فاكه/.test(raw)) return 'خضار وفواكه';
   if (/غذائ|بقول|معكرون|اندومي|حليب|سكر|رز|طحين|زيت|معلب/.test(raw)) return 'مواد غذائية';
   const text = `${raw} ${name || ''}`;
   if (/ذهب|عيار|فضة|أونصة/.test(text)) return 'الذهب';
   if (/لحم|دجاج|سمك|شرحات/.test(text)) return 'لحوم';
-  if (/بنزين|مازوت|غاز|أسطوانة|وقود/.test(text)) return 'محروقات';
+  if (/بنزين|مازوت|غاز|أسطوانة|وقود|كهرباء/.test(text)) return 'محروقات';
+  if (/خدمات|اتصال|إنترنت|انترنت|موبايل|سيريتل|MTN|ADSL|باقة/.test(text)) return 'خدمات واتصالات';
+  if (/خبز|مخابز|معجنات|تنور/.test(text)) return 'مخابز';
   if (/بندورة|بطاطا|بصل|خيار|كوسا|باذنجان|تفاح|برتقال|موز|ليمون|خضار|فواكه/.test(text)) return 'خضار وفواكه';
   return 'مواد غذائية';
 }

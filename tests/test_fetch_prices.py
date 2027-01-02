@@ -1,3 +1,4 @@
+import json
 import unittest
 
 from scripts import fetch_prices
@@ -111,6 +112,73 @@ class FetchPricesValidationTests(unittest.TestCase):
             fetch_prices._source_payload_hash(first),
             fetch_prices._source_payload_hash(second),
         )
+
+    def test_supermarket_category_forces_old_scale_conversion(self):
+        price, converted = fetch_prices.normalize_prices_sy_price(
+            "2,000 ل.س", force_new_scale=True
+        )
+
+        self.assertTrue(converted)
+        self.assertEqual(price, 200000)
+
+    def test_energy_parser_maps_items_to_fuel_category(self):
+        pairs = [
+            ("بنزين 90", 18500),
+            ("بنزين 95", 19500),
+            ("مازوت", 15000),
+            ("غاز", 160000),
+            ("منازل (أقل من 300 ك.و.س)", 600),
+            ("منازل (أكثر من 300 ك.و.س)", 1400),
+        ]
+        payload = ",".join(
+            f'{{"children":"{label}","value":{value}}}' for label, value in pairs
+        )
+        html = (
+            "<script>self.__next_f.push("
+            + json.dumps([1, payload], ensure_ascii=False)
+            + ")</script>"
+        )
+
+        items = fetch_prices._parse_sp_energy_items(html)
+
+        self.assertEqual(len(items), len(pairs))
+        self.assertTrue(all(item["c"] == "محروقات" for item in items))
+        self.assertEqual(
+            {item["n"]: item["p"] for item in items},
+            {
+                "بنزين 90": 18500,
+                "بنزين 95": 19500,
+                "مازوت": 15000,
+                "غاز منزلي 10 كغ": 160000,
+                "كهرباء منازل أقل من 300 ك.و.س": 600,
+                "كهرباء منازل أكثر من 300 ك.و.س": 1400,
+            },
+        )
+
+    def test_fallback_items_cover_bread_mate_and_telecom(self):
+        items = []
+        fetch_prices._ensure_fallback_items(items)
+        by_name = {item["n"]: item for item in items}
+
+        self.assertEqual(by_name["ربطة الخبز التمويني"]["p"], 4000)
+        self.assertEqual(by_name["خبز سياحي"]["p"], 21300)
+        self.assertEqual(by_name["خبز تنور سياحي حلب"]["p"], 7000)
+        self.assertEqual(by_name["خارطة الخضراء متة 200 غ"]["p"], 16500)
+        self.assertEqual(by_name["خارطة الخضراء متة 25 غ"]["p"], 2500)
+        self.assertEqual(by_name["باقة سيريتل 15GB"]["p"], 87000)
+        self.assertEqual(by_name["باقة سيريتل 30GB"]["p"], 133000)
+        self.assertEqual(by_name["باقة سيريتل 100GB"]["p"], 200000)
+        self.assertEqual(by_name["باقة MTN 3GB ساعية"]["p"], 3000)
+        self.assertEqual(by_name["باقة MTN 5GB ساعية"]["p"], 4500)
+        self.assertEqual(by_name["باقة MTN إضافية 1"]["p"], 48000)
+        self.assertEqual(by_name["باقة MTN إضافية 2"]["p"], 84000)
+        self.assertEqual(by_name["إنترنت منزلي ADSL"]["p"], 185800)
+        self.assertEqual(by_name["إنترنت موبايل"]["p"], 21800)
+        for name in (
+            "باقة سيريتل 15GB", "باقة MTN 3GB ساعية",
+            "إنترنت منزلي ADSL", "إنترنت موبايل",
+        ):
+            self.assertEqual(by_name[name]["c"], "خدمات واتصالات")
 
 
 if __name__ == "__main__":
